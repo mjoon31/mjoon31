@@ -44,43 +44,7 @@ export const projects = [
     "thumbnail": "assets/media/slime-raising/app-icon.png",
     "thumbnailAlt": "슬라임키우기 앱 아이콘",
     "placeholder": false,
-    "screenshots": [
-      {
-        "src": "assets/media/slime-raising/screenshot-1.jpg",
-        "alt": "슬라임을 원하는 스타일로 키우세요!",
-        "caption": "슬라임 육성",
-        "width": 720,
-        "height": 1560
-      },
-      {
-        "src": "assets/media/slime-raising/screenshot-2.jpg",
-        "alt": "몰려오는 적들을 사냥하세요!",
-        "caption": "몰려오는 적",
-        "width": 720,
-        "height": 1560
-      },
-      {
-        "src": "assets/media/slime-raising/screenshot-4.jpg",
-        "alt": "시간 내에 미션을 달성하세요!",
-        "caption": "미션 도전",
-        "width": 720,
-        "height": 1560
-      },
-      {
-        "src": "assets/media/slime-raising/screenshot-5.jpg",
-        "alt": "보스에 도전하세요!",
-        "caption": "보스 도전",
-        "width": 720,
-        "height": 1560
-      },
-      {
-        "src": "assets/media/slime-raising/screenshot-6.png",
-        "alt": "다음 전투를 위해 능력을 강화하세요!",
-        "caption": "영구 강화",
-        "width": 720,
-        "height": 1560
-      }
-    ],
+    "screenshots": [],
     "cardDescription": "전투와 스킬 조합, 영구 성장을 연결한 Android 액션 로그라이크.",
     "description": "몬스터를 처치하고, 스킬을 조합하고, 더 강한 슬라임으로 성장합니다. 매번의 전투와 영구 성장을 연결한 모바일 로그라이크 RPG입니다.",
     "overview": "지속적으로 등장하는 몬스터를 처치해 경험치를 얻고, 무작위로 제공되는 액티브 스킬과 패시브 능력을 조합합니다. 웨이브와 라운드별 전투, 이벤트, 보스전에서 얻은 보상은 영구 성장에 사용합니다.",
@@ -222,7 +186,10 @@ export const projects = [
         "title": "성장 장면"
       }
     ],
-    "cardArtwork": true
+    "cardArtwork": {
+      "scene": "assets/media/slime-raising/screenshot-1.jpg",
+      "screen": "assets/media/slime-raising/screenshot-2.jpg"
+    }
   },
   {
     "id": "02",
