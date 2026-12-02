@@ -359,8 +359,8 @@ export const projects = [
       "poster": "assets/media/ham-pocha/store-45sec-full-frame.jpg?v=e33633d55556"
     },
     "gameplayLinks": [
-      { "label": "itch.io에서 게임 소개 보기", "url": "https://hipebbles.itch.io/ham-pocha" },
-      { "label": "YouTube에서 플레이 영상 보기", "url": site.youtube }
+      { "label": "itch.io", "url": "https://hipebbles.itch.io/ham-pocha" },
+      { "label": "YouTube", "url": site.youtube }
     ],
     "featureVideo": {
       "title": "기능 소개 영상",

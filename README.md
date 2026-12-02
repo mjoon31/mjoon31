@@ -144,8 +144,10 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 
 ## 📫 Contact
 
-- **Website:** [mjoon31.github.io/mjoon31](https://mjoon31.github.io/mjoon31)
-- **GitHub:** [github.com/mjoon31](https://github.com/mjoon31)
-- **YouTube:** [youtube.com/@hipebbles](https://www.youtube.com/@hipebbles)
-- **Itch.io:** [hipebbles.itch.io](https://hipebbles.itch.io)
-- **Email:** [xxmj96@gmail.com](mailto:xxmj96@gmail.com)
+<p>
+  <a href="https://mjoon31.github.io/mjoon31"><kbd>Website</kbd></a>
+  <a href="https://github.com/mjoon31"><kbd>GitHub</kbd></a>
+  <a href="https://www.youtube.com/@hipebbles"><kbd>YouTube</kbd></a>
+  <a href="https://hipebbles.itch.io"><kbd>itch.io</kbd></a>
+  <a href="mailto:xxmj96@gmail.com"><kbd>Email</kbd></a>
+</p>
