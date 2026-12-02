@@ -230,3 +230,26 @@ button,input,select,textarea{font-family:var(--font)}
 }
 
 #overview > .lead + .flow-diagram{margin-block-start:1.5rem}
+
+/* 카드의 두 이동 링크는 같은 행에서 시작합니다. */
+.home-page .project-card .project-actions{margin-top:auto;padding-top:7px}
+.home-page .project-actions a.repository-link{width:100%}
+.home-page .project-actions a.repository-link>span[aria-hidden]{margin-left:auto}
+.case-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.case-links .small-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #51616d;border-radius:8px;background:#303c47;color:#e9eff4;font-size:14px;line-height:1.5;text-decoration:none}
+.case-links .small-link:hover{background:#394853;border-color:#77949d}
+
+/* 메인에서도 현재 섹션과 같은 순서로 목차를 읽습니다. */
+.home-page .home-toc{position:sticky;top:0;z-index:40;margin:0;padding:5px 12px;background:var(--bg)}
+.home-toc>.mono{display:none}
+.home-toc nav{display:flex;flex-flow:row wrap;justify-content:center;margin:0;gap:2px}
+.home-toc nav a{white-space:nowrap;min-height:44px;gap:5px;padding:6px 8px}
+.home-page main>section[id]{scroll-margin-top:56px}
+@media(min-width:1200px){
+  .home-page{display:grid;grid-template-columns:160px minmax(0,1fr)}
+  .home-page .home-toc{top:40px;padding:0 0 0 18px}
+  .home-toc>.mono{display:block}
+  .home-toc nav{flex-direction:column;gap:2px}
+  .home-toc nav a{gap:12px;padding:8px 10px}
+  .home-page main>section[id]{scroll-margin-top:0}
+}

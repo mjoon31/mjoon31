@@ -29,6 +29,7 @@ export const projects = [
     "slug": "slime-raising",
     "title": "슬라임키우기",
     "subtitle": "Slime Raising",
+    "cardSubtitle": "Slime Raising",
     "genre": "2D 액션 로그라이크 RPG",
     "platform": "Android",
     "engine": "Unity 2022.3.60f1",
@@ -118,6 +119,7 @@ export const projects = [
       },
       {
         "title": "게임 진행",
+        "links": [["전투 진행과 성장 구조","https://github.com/mjoon31/slime-raising/wiki/02-Core-Loop"],["씬 진입과 UI 수정 사례","https://github.com/mjoon31/slime-raising/wiki/19-Troubleshooting"]],
         "text": "웨이브, 라운드, 이벤트, 보스 전투를 하나의 진행 흐름으로 연결했습니다.",
         "stage": "구현 이력"
       },
@@ -138,7 +140,8 @@ export const projects = [
       },
       {
         "title": "오브젝트 풀링",
-        "text": "오브젝트 풀링을 적용해 리소스 관리를 고려했습니다. 성능 측정 수치는 공개 자료에 없습니다."
+        "links": [["몬스터, 경험치 잼, 피해량 표시의 풀링 구조","https://github.com/mjoon31/slime-raising/wiki/12-Memory-and-Pooling"]],
+        "text": "몬스터는 ID별 풀에서 가져오고, 경험치 잼은 종류별 큐에서 꺼냅니다. 피해량을 표시하는 텍스트도 회수해 다음 타격에 다시 사용합니다."
       }
     ],
     "architectureLabel": "플레이 흐름",
@@ -192,120 +195,6 @@ export const projects = [
   },
   {
     "id": "02",
-    "cardTags": ["2인 팀", "3인 협동", "Steam", "NGO (Netcode for GameObjects)"],
-    "additionalTechnologies": ["NGO (Netcode for GameObjects)", "Steam P2P", "Steamworks.NET"],
-    "resources": [{"src": "assets/resources/house-haulers/development-plan.pdf", "label": "개발기획서 PDF", "filename": "하우스홀러스_기획서.pdf"}],
-    "slug": "house-haulers",
-    "title": "하우스 훌러스",
-    "subtitle": "House Haulers",
-    "cardSubtitle": "House Haulers",
-    "genre": "온라인 협동 생존 어드벤처",
-    "platform": "Steam P2P 개발 목표",
-    "engine": "Unity",
-    "language": "C#",
-    "developmentPeriod": "개발 진행 중 | 시작일 미공개",
-    "teamSize": "2명 | 팀 프로젝트",
-    "role": "게임 클라이언트 | 상호작용 | 협동 시스템 담당 영역",
-    "status": "개발 진행 중",
-    "statusKind": "progress",
-    "statusNote": "공개 소개의 담당 영역에는 구현 예정 기능이 포함됩니다. 개별 기능의 완료 상태는 추가 확인이 필요합니다.",
-    "thumbnail": "assets/images/house-placeholder.svg",
-    "thumbnailAlt": "하우스 훌러스 임시 커버. 실제 게임 화면이 아닌 세 플레이어의 협동을 표현한 그래픽.",
-    "placeholder": true,
-    "screenshots": [],
-    "cardDescription": "운전, 수리, 자원 수집으로 집을 함께 옮기는 3인 온라인 협동 게임.",
-    "description": "세 명이 함께, 한 채의 집을 목적지까지. 기계 다리가 달린 집을 운전하고 수리하며 자원을 모으는 온라인 협동 게임을 개발하고 있습니다.",
-    "overview": "세 명의 플레이어가 기계 다리가 달린 집을 함께 운반합니다. 운전, 수리, 자원 수집을 나눠 맡으며 목적지로 이동하는 협동 게임을 2인 팀으로 만들고 있습니다.",
-    "features": [
-      "3인 플레이어의 역할 분담과 협동",
-      "집 운전, 수리, 상태 관리",
-      "상호작용과 도구 활용",
-      "온라인 통신과 음성 소통 목표"
-    ],
-    "technologies": [
-      "Unity",
-      "C#",
-      "Visual Studio"
-    ],
-    "tags": [
-      "2인 팀",
-      "3인 협동",
-      "NGO (Netcode for GameObjects)",
-      "Steamworks.NET"
-    ],
-    "githubUrl": null,
-    "gameplayVideoUrl": null,
-    "downloadUrl": null,
-    "contributionsTitle": "협동 플레이를 위한 담당 영역과 목표",
-    "contributionsNote": "캐릭터 상호작용과 집의 협동 시스템, 멀티플레이를 담당하고 있습니다. 아래에는 개발 목표가 포함됩니다.",
-    "contributions": [
-      {
-        "title": "캐릭터와 상호작용",
-        "text": "캐릭터 조작, 상호작용, 도구 장착과 애니메이션 시스템.",
-        "stage": "담당 영역 | 목표 포함"
-      },
-      {
-        "title": "멀티플레이",
-        "text": "NGO (Netcode for GameObjects) 기반 동기화와 Steam P2P 연동.",
-        "stage": "담당 영역 | 목표 포함"
-      },
-      {
-        "title": "집과 협동 시스템",
-        "text": "집 운전, 상태 관리, 수리와 물리 기반 협동 시스템.",
-        "stage": "담당 영역 | 목표 포함"
-      },
-      {
-        "title": "소통과 게임 콘텐츠",
-        "text": "거리 기반 보이스 채팅과 무전기, UI, 콘텐츠 기획, 밸런스 관리.",
-        "stage": "담당 영역 | 목표 포함"
-      }
-    ],
-    "systems": [
-      {
-        "title": "네트워크 동기화",
-        "text": "Unity NGO (Netcode for GameObjects) 기반 멀티플레이 동기화와 Steamworks.NET을 이용한 Steam P2P 연동을 개발 범위로 두고 있습니다."
-      },
-      {
-        "title": "공유되는 집의 상태",
-        "text": "집의 운전, 수리, 상태 관리를 협동 플레이에 연결하는 것이 목표입니다."
-      },
-      {
-        "title": "플레이어 간 소통",
-        "text": "거리 기반 보이스 채팅과 무전기를 개발 목표로 두고 있습니다. 사용 라이브러리와 구현 상태는 미공개입니다."
-      }
-    ],
-    "architectureLabel": "협동 플레이 흐름",
-    "flow": [
-      "운전",
-      "집의 이동과 상태 공유",
-      "수리",
-      "자원 수집",
-      "함께 목적지로"
-    ],
-    "problem": {
-      "title": "한 채의 집, 여러 플레이어의 상호작용",
-      "context": "운전, 수리, 자원 수집이 하나의 집을 중심으로 이어지는 협동 플레이를 목표로 합니다.",
-      "approach": "캐릭터 상호작용, 집 상태 관리, 온라인 동기화를 담당 개발 영역으로 정리했습니다. 구체적인 권한 구조와 데이터 흐름은 아직 공개되지 않았습니다.",
-      "result": "현재 개발 진행 중입니다. 해결된 오류나 검증된 개선 성과는 자료를 확인한 뒤 추가할 예정입니다."
-    },
-    "testing": {
-      "summary": "개발 진행 상태를 소개합니다. 멀티플레이 테스트 로그, 지연 및 연결 해제 시나리오, 기능별 검증 결과는 아직 공개되지 않았습니다.",
-      "items": [
-        "개별 기능의 구현 상태와 계획 구분",
-        "협동 플레이 화면과 네트워크 검증 자료 추가",
-        "팀 내 기여 범위와 공개 자료 확정"
-      ],
-      "label": "개발 진행 중"
-    },
-    "sources": [
-      {
-        "label": "담당 영역, 개발 목표, 진행 상태",
-        "url": "https://github.com/mjoon31/mjoon31/blob/main/README.md"
-      }
-    ]
-  },
-  {
-    "id": "03",
     "resources": [
       {"src":"assets/resources/ham-pocha/introduction.pdf","label":"소개문서 PDF","filename":"햄포차_소개문서.pdf"},
       {"src":"assets/resources/ham-pocha/introduction.pptx","label":"소개문서 PPTX","previewSrc":"assets/resources/ham-pocha/introduction.pdf","filename":"햄포차_소개문서.pptx"},
@@ -318,6 +207,7 @@ export const projects = [
     "subtitle": "Ham Pocha",
     "cardSubtitle": "Ham Pocha",
     "genre": "캐주얼 | 경영 | 시뮬레이션",
+    "cardGenre": "캐주얼 경영 시뮬레이션",
     "platform": "Android | 가로 화면 | 싱글 플레이",
     "engine": "Unity 2022.3.62f3",
     "language": "C#",
@@ -398,24 +288,27 @@ export const projects = [
         "title": "대표 사례",
         "cases": [
           {
-            "title": "공개 동기화 기준을 다시 정하고 자동화",
+            "title": "비공개 개발과 공개 동기화 설계",
+            "links": [["관련 작업 기록","https://github.com/mjoon31/ham-pocha/wiki/AI-Automation"]],
             "paragraphs": [
-              "초기에는 AI가 공개용 문서와 커밋 메시지를 따로 만드는 방법을 제안했습니다. 저는 개발 원본을 한 곳에 두고, 승인된 파일만 원본과 같은 작업 단위와 커밋 메시지로 공개하도록 기준을 바꿨습니다. 초기 원격 권한 설정과 push는 제가 직접 했습니다.",
+              "비공개 저장소에서 개발하고 승인된 파일만 공개 저장소에 자동 반영하도록 두 저장소의 역할과 승인 절차를 설계했습니다.\nAI에 동기화 구축을 지시한 뒤, 초기 구현을 검토해 원본과 같은 작업 단위와 커밋 메시지를 유지하도록 기준을 바로잡았습니다.\n초기 원격 권한 설정과 푸시를 직접 진행했습니다.",
               "AI는 이 기준에 맞춰 GitHub Actions와 비교 검사를 구현했습니다. 첫 실행 실패를 수정한 뒤 공개 dev 동기화에 성공했고, 당시 승인한 31개 파일이 가림 처리한 원본과 모두 일치했습니다. 공개용 기록을 별도로 작성하는 단계도 줄였습니다."
             ]
           },
           {
             "title": "프리팹 격자 등록을 한 번에 처리",
+            "links": [["관련 작업 기록","https://github.com/mjoon31/ham-pocha/wiki/AI-Editor-Tools"]],
             "paragraphs": [
-              "새 소품과 건물을 등록할 때마다 점유 칸과 바닥 기준점을 계산해야 했습니다. 저는 이 계산과 일괄 등록을 자동화하고, 기존 도구를 먼저 확인해 사용 안내와 함께 관리하도록 정했습니다.",
-              "AI는 기존 등록 창에 계산과 일괄 등록을 추가했습니다. 집 입구 방향은 사람이 지정할 때까지 등록을 보류하도록 했습니다.",
-              "Unity 격리 검사에서 유효한 새 규칙 3개를 저장했고, 같은 요청을 다시 실행했을 때 추가된 규칙은 0개였습니다. Undo 한 번으로 기존 규칙을 유지하면서 이번 추가분만 되돌렸습니다."
+              "새 소품과 건물을 등록할 때마다 격자 규격을 계산해 등록해야 했습니다.\n이 작업을 자동화하도록 요청하고, 기존 도구를 먼저 확인해 재사용하며 사용 안내도 함께 갱신하도록 정했습니다.",
+              "AI는 기존 등록 창에 점유 칸과 바닥 기준점 계산, 일괄 등록을 추가했습니다. 집 입구 방향은 사람이 지정할 때까지 등록을 보류하도록 했습니다.",
+              "Unity 격리 검사에서 유효한 새 규칙 3개를 저장했고, 같은 요청을 다시 실행했을 때 추가된 규칙은 0개였습니다.\nUndo 한 번으로 기존 규칙을 유지하면서 이번 추가분만 되돌렸습니다."
             ]
           },
           {
             "title": "토큰 로그로 대화 배분과 인계 기준 개선",
+            "links": [["토큰 집계와 대화 인계 기준","https://github.com/mjoon31/ham-pocha/wiki/AI-Workflow#토큰-로그와-대화-인계"]],
             "paragraphs": [
-              "처음에는 제가 기능별 대화를 열고 공용 작업 메모로 기준과 진행 상태를 공유했습니다. 비교를 위해 HUD와 UI 수정은 한 대화에서 길게 이어갔습니다. 마무리 단계에는 우선순위와 작업 범위를 총괄 대화에 전달하고, 총괄이 기능별 대화를 만들어 지시를 나눴습니다."
+              "처음에는 기능별 대화를 직접 열고 공용 작업 메모로 기준과 진행 상태를 공유했습니다.\n비교를 위해 HUD와 UI 수정은 한 대화에서 길게 이어갔습니다.\n마무리 단계에는 우선순위와 작업 범위를 총괄 대화에 전달하고, 총괄이 기능별 대화를 만들어 지시를 나눴습니다."
             ],
             "table": {
               "caption": "대화 구간별 입력 토큰 비교",
@@ -439,7 +332,7 @@ export const projects = [
                   "42.61만"
                 ],
                 [
-                  "제가 나눈 기능별 대화 5개의 초반",
+                  "직접 나눈 기능별 대화 5개의 초반",
                   "100회",
                   "약 662만",
                   "6.62만"
@@ -453,8 +346,8 @@ export const projects = [
               ]
             },
             "after": [
-              "긴 UI 대화의 후반 20회와 총괄이 나눈 기능별 대화의 초반 100회가 비슷한 양의 입력을 처리했습니다. 제가 직접 나눈 기능별 대화도 초반 호출당 입력이 작았습니다. 표의 횟수는 모델 호출 기준입니다. 작업 범위와 단계가 달라 전체 토큰 절감률과 작업 시간은 따로 측정하지 않았습니다.",
-              "기능별 대화는 작업 맥락을 관리하는 데 쓰고, 총괄 대화는 우선순위와 업무 배분, 의존성을 조율하는 데 썼습니다. 같은 화면의 검수는 기존 대화에서 이어가고, 대상이 바뀌면 확정 기준과 변경 파일, 남은 검수만 넘기도록 지침을 보완했습니다."
+              "긴 UI 대화의 후반 20회와 총괄이 나눈 기능별 대화의 초반 100회가 비슷한 양의 입력을 처리했습니다.\n직접 나눈 기능별 대화도 초반 호출당 입력이 작았습니다. 표의 횟수는 모델 호출 기준입니다.\n작업 범위와 단계가 달라 전체 토큰 절감률과 작업 시간은 따로 측정하지 않았습니다.",
+              "기능별 대화는 작업 맥락을 관리하는 데 쓰고, 총괄 대화는 우선순위와 업무 배분, 의존성을 조율하는 데 썼습니다.\n같은 화면의 검수는 기존 대화에서 이어가고, 대상이 바뀌면 확정 기준과 변경 파일, 남은 검수만 넘기도록 지침을 보완했습니다."
             ]
           }
         ]
@@ -490,7 +383,7 @@ export const projects = [
       },
       {
         "title": "실내에서 주문받고 서빙하기",
-        "text": "냉장고에 모아 둔 재료를 주문에 맞춰 조리대에 하나씩 넣습니다.\n여러 조리대의 진행 상황과 손님이 기다리는 시간을 보고 어떤 주문부터 완성할지 정합니다. 완성한 음식은 한 접시씩 들고 손님에게 전달합니다."
+        "text": "냉장고에 모아 둔 재료를 주문에 맞춰 조리대에 하나씩 넣습니다.\n여러 조리대의 진행 상황과 손님이 기다리는 시간을 보고 어떤 주문부터 완성할지 정합니다.\n완성한 음식은 한 접시씩 들고 손님에게 전달합니다."
       },
       {
         "title": "메뉴 강화와 야시장 영업",
@@ -498,7 +391,7 @@ export const projects = [
       },
       {
         "title": "마을 산책과 집 꾸미기",
-        "text": "마을에서 집과 포차, 계절 숲을 오갑니다. 밤이 되면 주민이 집으로 돌아가고, 햄스터도 침대에서 쉬며 피로를 회복합니다.\n가구 창고에서 가구를 꺼내 옮기거나 회전합니다. 벽 마감과 현관 카페트도 바꿀 수 있습니다."
+        "text": "마을에서 집과 포차, 계절 숲을 오갑니다.\n밤이 되면 주민이 집으로 돌아가고, 햄스터도 침대에서 쉬며 피로를 회복합니다.\n가구 창고에서 가구를 꺼내 옮기거나 회전합니다. 벽 마감과 현관 카페트도 바꿀 수 있습니다."
       }
     ],
     "technologies": [
@@ -518,7 +411,7 @@ export const projects = [
     "gameplayVideoUrl": null,
     "downloadUrl": null,
     "contributionsTitle": "AI 협업 과정과 주요 사례",
-    "contributionsNote": "1인 개발자로서 게임 방향과 우선순위를 정하고, AI에 조사와 대안 제시, 구현과 검사를 맡겼습니다. 작업을 요청할 때 현재 동작과 변경 범위, 유지할 조건, 완료 기준을 함께 전달했습니다.\n확정된 규칙은 공통 지침에 남겼습니다. 이슈별로 AI가 제안한 방법과 제가 선택한 방향, 실제 수정 내용과 재검증 범위를 기록했습니다. 플레이로 확인한 결과에 따라 다음 수정을 결정했습니다.",
+    "contributionsNote": "1인 개발자로서 게임 방향과 우선순위를 정하고, AI에 조사와 대안 제시, 구현과 검사를 맡겼습니다.\n작업을 요청할 때 현재 동작과 변경 범위, 유지할 조건, 완료 기준을 함께 전달했습니다.\n확정된 규칙은 공통 지침에 남겼습니다.\n이슈별로 AI의 제안, 채택한 방향, 실제 수정 내용과 재검증 범위를 기록했습니다.\n플레이로 확인한 결과에 따라 다음 수정을 결정했습니다.",
     "contributions": [],
     "architectureLabel": "햄포차의 하루",
     "flow": [
@@ -531,19 +424,21 @@ export const projects = [
     "systems": [
       {
         "title": "씬이 바뀌어도 이어지는 진행",
+        "links": [["씬을 유지하는 구조","https://github.com/mjoon31/ham-pocha/wiki/System-Architecture"],["영업 마감과 야외 예약 검증","https://github.com/mjoon31/ham-pocha/wiki/First-Business-Day"]],
         "text": "공통 시스템은 Main 씬에 두고, 집과 마을, 숲을 필요에 따라 불러옵니다.\n영업 중에는 마을과 포차 실내를 함께 유지합니다. 카메라와 조작 대상을 바꿔도 기존 조리와 손님 행동이 이어집니다."
       },
       {
         "title": "공용 시계와 조리대별 상태",
-        "text": "WorldClock에서 경과 시간을 누적해 게임 시각을 계산하고, 야간 전투와 영업 마감에 같은 시계를 사용했습니다.\n조리대마다 선택 메뉴, 넣은 재료, 남은 시간을 따로 보관합니다. 실내외는 냉장고 재고를 공유하고, 야외 화로는 시작과 예약 시 재료를 차감합니다."
+        "text": "WorldClock에서 경과 시간을 누적해 게임 시각을 계산하고, 야간 전투와 영업 마감에 같은 시계를 사용했습니다.\n조리대마다 선택 메뉴, 넣은 재료, 남은 시간을 따로 보관합니다.\n실내외는 냉장고 재고를 공유하고, 야외 화로는 시작과 예약 시 재료를 차감합니다."
       },
       {
         "title": "레시피와 성장 데이터 연결",
-        "text": "재료, 조리 시간, 가격과 아이콘을 ScriptableObject로 관리합니다.\n조리 화면과 성장 화면은 같은 콘텐츠 정의를 참조합니다. 실내 서빙 때 주문과 전달한 음식의 ID를 비교하고 정상 판매와 오배송을 구분합니다."
+
+        "text": "재료, 조리 시간, 가격과 아이콘을 ScriptableObject로 관리합니다.\n조리 화면과 성장 화면은 같은 콘텐츠 정의를 참조합니다.\n실내 서빙 때 주문과 전달한 음식의 ID를 비교하고 정상 판매와 오배송을 구분합니다."
       },
       {
         "title": "숲 배치와 미니맵 좌표",
-        "text": "숲에 들어갈 때 난수 시드로 배치 후보를 만들고 구조물이 점유한 칸을 제외합니다. 필요한 칸을 확보하지 못하면 이전 배치를 복원합니다.\n월드 좌표를 미니맵 좌표로 변환해 위치를 표시하고, 획득한 대상의 표식은 숨깁니다."
+        "text": "숲에 들어갈 때 난수 시드로 배치 후보를 만들고 구조물이 점유한 칸을 제외합니다.\n필요한 칸을 확보하지 못하면 이전 배치를 복원합니다.\n월드 좌표를 미니맵 좌표로 변환해 위치를 표시하고, 획득한 대상의 표식은 숨깁니다."
       },
       {
         "title": "가구 배치와 동선 검사",
@@ -561,6 +456,122 @@ export const projects = [
       "Firebase"
     ],
     "systemsTitle": "플레이를 받치는 구조"
+  },
+  {
+    "id": "03",
+    "cardTags": ["2인 팀", "3인 협동", "Steam", "NGO (Netcode for GameObjects)"],
+    "additionalTechnologies": ["NGO (Netcode for GameObjects)", "Steam P2P", "Steamworks.NET"],
+    "resources": [{"src": "assets/resources/house-haulers/development-plan.pdf", "label": "개발기획서 PDF", "filename": "하우스홀러스_기획서.pdf"}],
+    "slug": "house-haulers",
+    "title": "하우스 홀러스",
+    "subtitle": "House Haulers",
+    "cardSubtitle": "House Haulers",
+    "genre": "온라인 협동 생존 어드벤처",
+    "platform": "Steam P2P 개발 목표",
+    "engine": "Unity",
+    "language": "C#",
+    "developmentPeriod": "개발 진행 중 | 시작일 미공개",
+    "teamSize": "2명 | 팀 프로젝트",
+    "role": "게임 클라이언트 | 상호작용 | 협동 시스템 담당 영역",
+    "status": "개발 진행 중",
+    "statusKind": "progress",
+    "statusNote": "공개 소개의 담당 영역에는 구현 예정 기능이 포함됩니다. 개별 기능의 완료 상태는 추가 확인이 필요합니다.",
+    "thumbnail": "assets/images/house-placeholder.svg",
+    "thumbnailAlt": "하우스 홀러스 임시 커버. 실제 게임 화면이 아닌 세 플레이어의 협동을 표현한 그래픽.",
+    "placeholder": true,
+    "screenshots": [],
+    "cardDescription": "운전, 수리, 자원 수집으로 집을 함께 옮기는 3인 온라인 협동 게임.",
+    "description": "세 명이 함께, 한 채의 집을 목적지까지. 기계 다리가 달린 집을 운전하고 수리하며 자원을 모으는 온라인 협동 게임을 개발하고 있습니다.",
+    "overview": "세 명의 플레이어가 기계 다리가 달린 집을 함께 운반합니다. 운전, 수리, 자원 수집을 나눠 맡으며 목적지로 이동하는 협동 게임을 2인 팀으로 만들고 있습니다.",
+    "features": [
+      "3인 플레이어의 역할 분담과 협동",
+      "집 운전, 수리, 상태 관리",
+      "상호작용과 도구 활용",
+      "온라인 통신과 음성 소통 목표"
+    ],
+    "technologies": [
+      "Unity",
+      "C#",
+      "Visual Studio"
+    ],
+    "tags": [
+      "2인 팀",
+      "3인 협동",
+      "NGO (Netcode for GameObjects)",
+      "Steamworks.NET"
+    ],
+    "githubUrl": null,
+    "gameplayVideoUrl": null,
+    "downloadUrl": null,
+    "contributionsTitle": "협동 플레이를 위한 담당 영역과 목표",
+    "contributionsNote": "캐릭터 상호작용과 집의 협동 시스템, 멀티플레이를 담당하고 있습니다. 아래에는 개발 목표가 포함됩니다.",
+    "contributions": [
+      {
+        "title": "캐릭터와 상호작용",
+        "text": "캐릭터 조작, 상호작용, 도구 장착과 애니메이션 시스템.",
+        "stage": "담당 영역 | 목표 포함"
+      },
+      {
+        "title": "멀티플레이",
+
+        "text": "NGO (Netcode for GameObjects) 기반 동기화와 Steam P2P 연동.",
+        "stage": "담당 영역 | 목표 포함"
+      },
+      {
+        "title": "집과 협동 시스템",
+
+        "text": "집 운전, 상태 관리, 수리와 물리 기반 협동 시스템.",
+        "stage": "담당 영역 | 목표 포함"
+      },
+      {
+        "title": "소통과 게임 콘텐츠",
+        "text": "거리 기반 보이스 채팅과 무전기, UI, 콘텐츠 기획, 밸런스 관리.",
+        "stage": "담당 영역 | 목표 포함"
+      }
+    ],
+    "systems": [
+      {
+        "title": "네트워크 동기화",
+        "text": "Unity NGO (Netcode for GameObjects) 기반 멀티플레이 동기화와 Steamworks.NET을 이용한 Steam P2P 연동을 개발 범위로 두고 있습니다."
+      },
+      {
+        "title": "공유되는 집의 상태",
+        "text": "집의 운전, 수리, 상태 관리를 협동 플레이에 연결하는 것이 목표입니다."
+      },
+      {
+        "title": "플레이어 간 소통",
+        "text": "거리 기반 보이스 채팅과 무전기를 개발 목표로 두고 있습니다. 사용 라이브러리와 구현 상태는 미공개입니다."
+      }
+    ],
+    "architectureLabel": "협동 플레이 흐름",
+    "flow": [
+      "운전",
+      "집의 이동과 상태 공유",
+      "수리",
+      "자원 수집",
+      "함께 목적지로"
+    ],
+    "problem": {
+      "title": "한 채의 집, 여러 플레이어의 상호작용",
+      "context": "운전, 수리, 자원 수집이 하나의 집을 중심으로 이어지는 협동 플레이를 목표로 합니다.",
+      "approach": "캐릭터 상호작용, 집 상태 관리, 온라인 동기화를 담당 개발 영역으로 정리했습니다. 구체적인 권한 구조와 데이터 흐름은 아직 공개되지 않았습니다.",
+      "result": "현재 개발 진행 중입니다. 해결된 오류나 검증된 개선 성과는 자료를 확인한 뒤 추가할 예정입니다."
+    },
+    "testing": {
+      "summary": "개발 진행 상태를 소개합니다. 멀티플레이 테스트 로그, 지연 및 연결 해제 시나리오, 기능별 검증 결과는 아직 공개되지 않았습니다.",
+      "items": [
+        "개별 기능의 구현 상태와 계획 구분",
+        "협동 플레이 화면과 네트워크 검증 자료 추가",
+        "팀 내 기여 범위와 공개 자료 확정"
+      ],
+      "label": "개발 진행 중"
+    },
+    "sources": [
+      {
+        "label": "담당 영역, 개발 목표, 진행 상태",
+        "url": "https://github.com/mjoon31/mjoon31/blob/main/README.md"
+      }
+    ]
   }
 ];
 
@@ -597,20 +608,20 @@ export const experience = [
     "slug": "slime-raising"
   },
   {
-    "time": "개발 진행 중",
-    "type": "팀 프로젝트",
-    "title": "하우스 훌러스",
-    "summary": "2인 팀으로 만드는 3인 온라인 협동 게임.",
-    "text": "2인 팀으로 3인 온라인 협동 게임을 개발하고 있습니다. 캐릭터 상호작용과 멀티플레이, 집의 협동 시스템을 담당 영역으로 두고 있습니다.",
-    "slug": "house-haulers"
-  },
-  {
     "time": "2026.11",
     "type": "개인 프로젝트 | AI 협업",
     "title": "햄포차",
-    "summary": "숲 탐험과 포차 운영을 연결한 Android 경영 게임을 설계했습니다.\nAI 작업의 범위와 검수 기준을 정하고, 실기기에서 첫날 안내와 숲 탐험을 확인했습니다.",
+    "summary": "포차 경영 시스템 설계부터 AI 협업과 실기기 검수까지.",
     "text": "게임과 포차 운영 규칙을 설계하고 AI와 함께 구현했습니다. Android 실기기에서 플레이와 저장 복원을 확인하고 Unity Profiler로 지역 전환 구간을 측정했습니다.",
     "slug": "ham-pocha"
+  },
+  {
+    "time": "개발 진행 중",
+    "type": "팀 프로젝트",
+    "title": "하우스 홀러스",
+    "summary": "2인 팀으로 만드는 3인 온라인 협동 게임.",
+    "text": "2인 팀으로 3인 온라인 협동 게임을 개발하고 있습니다. 캐릭터 상호작용과 멀티플레이, 집의 협동 시스템을 담당 영역으로 두고 있습니다.",
+    "slug": "house-haulers"
   },
   {
     "time": "지속 학습",

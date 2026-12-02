@@ -114,26 +114,34 @@
   }
   reduced.addEventListener('change', event => { if (event.matches) clearMotion(); });
 
-  const sections = [...document.querySelectorAll('main section[id]')];
-  const localLinks = [...document.querySelectorAll('nav a[href*="#"]')].filter(a=> {
-    const url = new URL(a.href);
-    return url.pathname === location.pathname && document.getElementById(url.hash.slice(1));
-  });
-  const visible = new Map();
-  const updateCurrent = () => {
-    const ordered = sections.filter(s=>visible.get(s.id)).sort((a,b)=>Math.abs(a.getBoundingClientRect().top - 110)-Math.abs(b.getBoundingClientRect().top - 110));
-    const current = ordered[0];
-    if (!current) return;
-    localLinks.forEach(link=> {
-      if (new URL(link.href).hash === `#${current.id}`) link.setAttribute('aria-current','location');
+  const links = [...document.querySelectorAll('.detail-toc nav a')];
+  const entries = links.map(link => ({link, section:document.getElementById(link.hash.slice(1))}))
+    .filter(entry => entry.section);
+  if (!entries.length) return;
+  let activeLink;
+  function updateCurrent() {
+    const root = document.scrollingElement;
+    const atEnd = root.scrollHeight > root.clientHeight && root.scrollTop + root.clientHeight >= root.scrollHeight - 2;
+    const current = atEnd ? entries[entries.length - 1] :
+      entries.findLast(entry => entry.section.getBoundingClientRect().top <= 112) || entries[0];
+    if (current.link === activeLink) return;
+    for (const {link} of entries) {
+      if (link === current.link) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
-    });
-  };
-  const sectionObserver = new IntersectionObserver(entries=> {
-    entries.forEach(entry=>visible.set(entry.target.id, entry.isIntersecting));
-    updateCurrent();
-  }, {rootMargin:'-100px 0px -40% 0px',threshold:0});
-  sections.forEach(s=>sectionObserver.observe(s));
+    }
+    activeLink = current.link;
+  }
+  let scheduled = false;
+  function queueUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { scheduled = false; updateCurrent(); });
+  }
+  window.addEventListener('scroll', queueUpdate, {passive:true});
+  window.addEventListener('resize', queueUpdate);
+  window.addEventListener('pageshow', queueUpdate);
+  if ('ResizeObserver' in window) new ResizeObserver(queueUpdate).observe(document.querySelector('main'));
+  updateCurrent();
 })();
 // 영상 주소는 HTML에 직접 두어 지연 로딩 코드 없이도 재생할 수 있습니다.
 const clips=[...document.querySelectorAll('video[data-gameplay]')];
@@ -174,7 +182,7 @@ if(document.body.classList.contains('home-page')){
   let wheelTotal=0;
   let lastWheel=0;
   window.addEventListener('wheel',event=>{
-    if(event.ctrlKey||motionPreference.matches||Math.abs(event.deltaX)>Math.abs(event.deltaY)||event.target.closest('#primary-nav'))return;
+    if(event.ctrlKey||motionPreference.matches||Math.abs(event.deltaX)>Math.abs(event.deltaY)||event.target.closest('.home-toc'))return;
     if(moving){event.preventDefault();return;}
     const current=panels.reduce((best,panel)=>Math.abs(panel.getBoundingClientRect().top)<Math.abs(best.getBoundingClientRect().top)?panel:best,panels[0]);
     // 작은 화면의 긴 섹션은 일반 스크롤로 끝까지 읽을 수 있습니다.
