@@ -32,6 +32,8 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 
 ### 01. 슬라임키우기 | Slime Raising
 
+**담당 역할** | 개인 개발 | 전투, 성장, 게임 진행 클라이언트 직접 구현
+
 **2D 모바일 액션 로그라이크 RPG**
 
 `Unity` `C#` `Android`
@@ -54,7 +56,7 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 - ScriptableObject 기반 스킬, 전투 데이터 관리
 - 몬스터 ID별 오브젝트 풀 관리, 마지막 몬스터 반환 후 풀 정리. [몬스터 생성 코드](https://github.com/mjoon31/slime-raising/blob/main/Assets/02_Scripts/Manager/SpawnManager.cs) | [풀링 구조](https://github.com/mjoon31/slime-raising/wiki/12-Memory-and-Pooling)
 
-**[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/slime-raising)** | **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/slime-raising/)** | **[프로젝트 자료](https://mjoon31.github.io/mjoon31/projects/slime-raising/#resources)** | **[개발 위키](https://github.com/mjoon31/slime-raising/wiki)** | **[수정 기록](https://github.com/mjoon31/slime-raising/wiki/19-Troubleshooting)**
+**[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/slime-raising/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/slime-raising)** | **[프로젝트 자료](https://mjoon31.github.io/mjoon31/projects/slime-raising/#resources)** | **[개발 위키](https://github.com/mjoon31/slime-raising/wiki)** | **[수정 기록](https://github.com/mjoon31/slime-raising/wiki/19-Troubleshooting)** | [첫 실행 이슈](https://github.com/mjoon31/slime-raising/issues/4)
 
 ---
 
@@ -65,9 +67,11 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 
 ### 02. 햄포차 | Ham Pocha
 
+**담당 역할** | 개인 개발 | 게임 설계, AI 작업 지시와 Android 검수
+
 **캐주얼 경영 시뮬레이션**
 
-`Unity` `C#` `Android` `AI` `URP` `Firebase`
+`Unity` `C#` `Android` `URP` `Firebase`
 
 **개인 프로젝트 | AI 협업** | **개발 기간** 2026.11.05 ~ 11.06, 11.11 ~ 11.23 | **출시 준비 중**
 
@@ -91,11 +95,13 @@ Codex와 Unity를 MCP로 연결하고, `AGENTS.md`에 참고 문서와 코드 �
 기능을 따로 검수할 수 있는 단위로 나눠 역할별 대화에 기대 동작과 완료 기준을 전달하고, 결정 사항과 변경 파일, 검사 결과는 공용 메모에 남겨 중복 작업을 줄였습니다.
 AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서 첫날 안내와 숲 탐험을 직접 플레이해 검수한 뒤 변경 내역과 이슈를 대조해 승인된 파일만 GitHub Actions로 공개했습니다.
 
-**[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/ham-pocha)** | **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/ham-pocha/)** | **[프로젝트 자료](https://mjoon31.github.io/mjoon31/projects/ham-pocha/#resources)** | **[개발 위키](https://github.com/mjoon31/ham-pocha/wiki)** | **[공개 코드](https://github.com/mjoon31/ham-pocha/tree/dev)**
+**[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/ham-pocha/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/ham-pocha)** | **[프로젝트 자료](https://mjoon31.github.io/mjoon31/projects/ham-pocha/#resources)** | **[개발 위키](https://github.com/mjoon31/ham-pocha/wiki)** | **[공개 코드](https://github.com/mjoon31/ham-pocha/tree/main/Assets/02_Scripts)** | [영업 검증 이슈](https://github.com/mjoon31/ham-pocha/issues/16)
 
 ---
 
 ### 03. 하우스 홀러스 | House Haulers
+
+**담당 역할** | 2인 팀 | Unity 클라이언트, NGO 동기화와 Steam 연동
 
 **3인 온라인 협동 캐주얼 생존 어드벤처**
 
@@ -103,7 +109,7 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 
 **2인 팀 프로젝트 | 개발 진행 중**
 
-**담당** Unity 클라이언트, Steam 네트워크 | **기획 기록** 2026.10
+**기획 기록** 2026.10
 
 세 명의 플레이어가 기계 다리가 달린 집을 함께 운반하며 운전, 수리, 자원 수집을 통해 목적지까지 이동하는 온라인 협동 게임입니다.
 

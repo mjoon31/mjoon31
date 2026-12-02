@@ -24,7 +24,7 @@ export const projects = [
   {
     "id": "01",
     "cardTags": ["Solo", "ScriptableObject", "Object Pooling"],
-    "resources": [{"src": "assets/resources/slime-raising/introduction.pdf", "label": "소개문서 PDF", "filename": "슬라임키우기_소개문서.pdf"}, {"src": "assets/resources/slime-raising/introduction.pptx", "label": "소개문서 PPTX", "previewSrc": "assets/resources/slime-raising/introduction.pdf", "filename": "슬라임키우기_소개문서.pptx"}, {"src": "assets/resources/slime-raising/game-design.pdf", "label": "기획서 PDF", "filename": "슬라임키우기_기획서.pdf"}, {"src": "assets/resources/slime-raising/technical-development.pdf", "label": "기술개발문서 PDF", "filename": "슬라임키우기_기술개발문서.pdf"}, {"src": "assets/resources/slime-raising/data-tables.pdf", "label": "데이터테이블 PDF", "filename": "슬라임키우기_데이터테이블.pdf"}, {"src": "assets/resources/slime-raising/gameplay.mp4", "label": "플레이 영상 MP4", "filename": "슬라임키우기_플레이영상.mp4"}],
+    "resources": [{"src": "assets/resources/slime-raising/introduction.pdf", "label": "소개문서 PDF", "filename": "슬라임키우기_소개문서.pdf"}, {"src": "assets/resources/slime-raising/game-design.pdf", "label": "기획서 PDF", "filename": "슬라임키우기_기획서.pdf"}, {"src": "assets/resources/slime-raising/technical-development.pdf", "label": "기술개발문서 PDF", "filename": "슬라임키우기_기술개발문서.pdf"}, {"src": "assets/resources/slime-raising/data-tables.pdf", "label": "데이터테이블 PDF", "filename": "슬라임키우기_데이터테이블.pdf"}, {"src": "assets/resources/slime-raising/gameplay.mp4", "label": "플레이 영상 MP4", "filename": "슬라임키우기_플레이영상.mp4"}],
     "fullVideo": {"src":"assets/resources/slime-raising/gameplay.mp4","poster":"assets/resources/slime-raising/gameplay-poster.jpg"},
     "slug": "slime-raising",
     "title": "슬라임키우기",
@@ -36,7 +36,7 @@ export const projects = [
     "language": "C#",
     "developmentPeriod": "2026.03.18 — 2026.09.30",
     "teamSize": "1명 | 개인 프로젝트",
-    "cardTeamSize": "개인 프로젝트",
+    "cardTeamSize": "1인 개발 | 기획과 클라이언트 직접 구현",
     "role": "기획 | 게임플레이 시스템 | 클라이언트 개발",
     "status": "개발 이력",
     "statusKind": "history",
@@ -153,19 +153,42 @@ export const projects = [
       "다음 전투"
     ],
     "problem": {
-      "title": "반복되는 전투를, 이어지는 성장으로",
-      "context": "이 게임은 한 번의 전투뿐 아니라 보상과 영구 성장이 다음 전투로 이어지는 구조를 갖습니다.",
-      "approach": "전투, 스킬, 진행 기능을 분리하고 데이터 관리와 풀링을 적용했습니다.",
-      "result": "타이틀에서 로비로 들어간 뒤 전투, 결과 확인, 보상을 거쳐 다음 전투로 이어지는 흐름을 구현했습니다. 구체적인 오류 재현 기록과 개선 전후 측정은 추가 자료가 필요합니다."
+      "title": "로딩 씬 진입과 마지막 몬스터 반환",
+      "cases": [
+        {
+          "title": "첫 실행에서 로딩 화면을 건너뛰는 문제",
+          "context": "첫 설치 후 배틀 씬으로 넘어갈 때 로딩 화면을 거치지 않는 현상이 기록됐습니다.",
+          "approach": "로딩 코루틴에서 번역 초기화와 팁 준비를 기다리고, 비동기 로드가 준비된 뒤 씬을 활성화하도록 순서를 정리했습니다.",
+          "result": "수정 커밋과 현재 코드에서 대기 순서를 확인할 수 있습니다. 최신 Android 빌드의 재현 검사는 기록에 없습니다.",
+          "links": [
+            [
+              "첫 실행 이슈",
+              "https://github.com/mjoon31/slime-raising/issues/4"
+            ]
+          ]
+        },
+        {
+          "title": "마지막 몬스터 반환과 풀 정리",
+          "context": "마지막 몬스터를 반환하는 도중 같은 종류의 풀을 지우면 반환과 정리가 겹칠 수 있습니다.",
+          "approach": "생성이 끝난 종류의 활성 수가 0이면 정리를 예약하고, 다음 프레임에 종료 조건과 활성 수를 다시 검사합니다.",
+          "result": "코드상 중복 예약을 막고 조건이 유지된 경우에만 풀을 정리합니다. 프레임 비용이나 개선률은 측정하지 않았습니다.",
+          "links": [
+            [
+              "몬스터 풀 반환과 정리",
+              "https://github.com/mjoon31/slime-raising/wiki/12-Memory-and-Pooling#몬스터-풀"
+            ]
+          ]
+        }
+      ]
     },
     "testing": {
-      "summary": "공개 README에서 기능 구현 범위와 게임 진행 흐름을 확인했습니다. 기기별 플레이 테스트 결과, 자동화 테스트 로그, 성능 측정 자료는 아직 제공되지 않았습니다.",
+      "summary": "씬 진입 수정은 이슈와 커밋에서, 풀 정리 순서는 공개 코드에서 확인할 수 있습니다. 기기별 재검사와 성능 측정 결과는 공개 기록에 없습니다.",
       "items": [
         "기능별 검증 기록과 재현 조건 정리",
         "Android 실기기 플레이 영상과 화면 추가",
         "출시 및 다운로드 상태 확인"
       ],
-      "label": "공개 자료 추가 예정"
+      "label": "커밋과 정적 확인"
     },
     "sources": [
       {
@@ -176,19 +199,27 @@ export const projects = [
     "videos": [
       {
         "src": "assets/media/slime-raising/gameplay-1.mp4",
-        "title": "플레이 영상 1"
+        "webSrc": "assets/media/slime-raising/gameplay-1-web.mp4",
+        "poster": "assets/media/slime-raising/gameplay-1-poster.jpg",
+        "title": "전투 장면"
       },
       {
         "src": "assets/media/slime-raising/gameplay-2.mp4",
-        "title": "플레이 영상 2"
+        "webSrc": "assets/media/slime-raising/gameplay-2-web.mp4",
+        "poster": "assets/media/slime-raising/gameplay-2-poster.jpg",
+        "title": "미션 장면"
       },
       {
         "src": "assets/media/slime-raising/gameplay-3.mp4",
-        "title": "플레이 영상 3"
+        "webSrc": "assets/media/slime-raising/gameplay-3-web.mp4",
+        "poster": "assets/media/slime-raising/gameplay-3-poster.jpg",
+        "title": "승리 장면"
       },
       {
         "src": "assets/media/slime-raising/gameplay-4.mp4",
-        "title": "플레이 영상 4"
+        "webSrc": "assets/media/slime-raising/gameplay-4-web.mp4",
+        "poster": "assets/media/slime-raising/gameplay-4-poster.jpg",
+        "title": "성장 장면"
       }
     ],
     "cardArtwork": true
@@ -197,7 +228,6 @@ export const projects = [
     "id": "02",
     "resources": [
       {"src":"assets/resources/ham-pocha/introduction.pdf","label":"소개문서 PDF","filename":"햄포차_소개문서.pdf"},
-      {"src":"assets/resources/ham-pocha/introduction.pptx","label":"소개문서 PPTX","previewSrc":"assets/resources/ham-pocha/introduction.pdf","filename":"햄포차_소개문서.pptx"},
       {"src":"assets/resources/ham-pocha/game-design.pdf","label":"기획서 PDF","filename":"햄포차_기획서.pdf"},
       {"src":"assets/resources/ham-pocha/technical-development.pdf","label":"기술개발문서 PDF","filename":"햄포차_기술개발문서.pdf"},
       {"src":"assets/resources/ham-pocha/data-tables.pdf","label":"데이터테이블 PDF","filename":"햄포차_데이터테이블.pdf"}
@@ -215,8 +245,9 @@ export const projects = [
       "Firebase",
       "URP"
     ],
-    "developmentPeriod": "2026년 11/5~11/6, 11/11~11/23\n(Google Play 비공개 테스트 준비 중)",
+    "developmentPeriod": "2026년 11/5~11/6, 11/11~11/23",
     "teamSize": "개인 프로젝트 | AI 협업",
+    "cardTeamSize": "1인 개발 | 게임 설계와 AI 협업 검수",
     "role": "게임 설계 | AI 작업 지시와 검수 | Android 실기기 테스트",
     "status": "출시 준비 중",
     "showDetailStatus": false,
@@ -373,7 +404,7 @@ export const projects = [
       "poster": "assets/media/ham-pocha/techniques-5min.jpg"
     },
     "cardDescription": "숲에서 재료를 모으고, 직접 요리하고 서빙하며 나만의 포차를 키우는 3D 경영 게임.",
-    "description": "숲에서 탐험과 영업으로 가게 성장이 햄스터의 일상인 3D 경영 게임입니다.",
+    "description": "햄스터가 숲에서 모은 재료로 음식을 만들고 손님에게 서빙하며 포차를 키우는 3D 경영 게임입니다.",
     "overview": "낮에는 숲에 들어가 저녁 장사에 쓸 재료를 모읍니다.\n정오부터 포차를 열어 주문을 받고, 자정이 되면 남은 주문을 마무리합니다.\n장사로 번 골드와 경험치로 메뉴를 강화하고, 더 넓은 숲과 야시장을 엽니다. 밤에는 집에서 쉬며 다음 날을 준비합니다.",
     "features": [],
     "gameplayContent": [
@@ -424,7 +455,7 @@ export const projects = [
     "systems": [
       {
         "title": "씬이 바뀌어도 이어지는 진행",
-        "links": [["씬을 유지하는 구조","https://github.com/mjoon31/ham-pocha/wiki/System-Architecture"],["영업 마감과 야외 예약 검증","https://github.com/mjoon31/ham-pocha/wiki/First-Business-Day"]],
+        "links": [["씬을 유지하는 구조","https://github.com/mjoon31/ham-pocha/wiki/System-Architecture"],["첫 영업일의 플레이 흐름","https://github.com/mjoon31/ham-pocha/wiki/First-Business-Day"]],
         "text": "공통 시스템은 Main 씬에 두고, 집과 마을, 숲을 필요에 따라 불러옵니다.\n영업 중에는 마을과 포차 실내를 함께 유지합니다. 카메라와 조작 대상을 바꿔도 기존 조리와 손님 행동이 이어집니다."
       },
       {
@@ -467,15 +498,16 @@ export const projects = [
     "subtitle": "House Haulers",
     "cardSubtitle": "House Haulers",
     "genre": "온라인 협동 생존 어드벤처",
-    "platform": "Steam P2P 개발 목표",
+    "platform": "PC | Steam",
     "engine": "Unity",
     "language": "C#",
-    "developmentPeriod": "개발 진행 중 | 시작일 미공개",
+    "developmentPeriod": "2026.10 기획 및 2인 검증 기록",
     "teamSize": "2명 | 팀 프로젝트",
-    "role": "게임 클라이언트 | 상호작용 | 협동 시스템 담당 영역",
+    "cardTeamSize": "2인 팀 | 클라이언트와 네트워크",
+    "role": "Unity 클라이언트 | Steam 연동 | NGO 동기화",
     "status": "개발 진행 중",
     "statusKind": "progress",
-    "statusNote": "공개 소개의 담당 영역에는 구현 예정 기능이 포함됩니다. 개별 기능의 완료 상태는 추가 확인이 필요합니다.",
+    "statusNote": "로비 연결과 캐릭터 동작은 2인으로 확인했습니다. 3인 원정 전체는 통합 검증 전입니다.",
     "thumbnail": "assets/images/house-placeholder.svg",
     "thumbnailAlt": "하우스 홀러스 임시 커버. 실제 게임 화면이 아닌 세 플레이어의 협동을 표현한 그래픽.",
     "placeholder": true,
@@ -504,29 +536,29 @@ export const projects = [
     "gameplayVideoUrl": null,
     "downloadUrl": null,
     "contributionsTitle": "협동 플레이를 위한 담당 영역과 목표",
-    "contributionsNote": "캐릭터 상호작용과 집의 협동 시스템, 멀티플레이를 담당하고 있습니다. 아래에는 개발 목표가 포함됩니다.",
+    "contributionsNote": "Unity 클라이언트, Steam 연동, NGO 동기화를 담당합니다. 팀원은 백엔드와 영구 데이터 저장을 담당하며 API 명세와 통합 검증은 함께 진행합니다.",
     "contributions": [
       {
         "title": "캐릭터와 상호작용",
-        "text": "캐릭터 조작, 상호작용, 도구 장착과 애니메이션 시스템.",
-        "stage": "담당 영역 | 목표 포함"
+        "text": "2026.10.22 두 명이 접속해 다른 사람이 고른 외형의 중복 선택이 차단되고, 이동과 점프, 애니메이션 동작과 전환이 이어지는 것을 확인했습니다.",
+        "stage": "2인 검증"
       },
       {
         "title": "멀티플레이",
 
-        "text": "NGO (Netcode for GameObjects) 기반 동기화와 Steam P2P 연동.",
-        "stage": "담당 영역 | 목표 포함"
+        "text": "PC 두 대에서 Steam 로비 생성, 참가, 친구 초대를 확인했습니다. Steamworks.NET은 로비와 P2P 연결을, NGO는 호스트와 클라이언트 간 게임 상태 동기화를 담당합니다.",
+        "stage": "2인 검증"
       },
       {
         "title": "집과 협동 시스템",
 
         "text": "집 운전, 상태 관리, 수리와 물리 기반 협동 시스템.",
-        "stage": "담당 영역 | 목표 포함"
+        "stage": "개발 목표"
       },
       {
         "title": "소통과 게임 콘텐츠",
         "text": "거리 기반 보이스 채팅과 무전기, UI, 콘텐츠 기획, 밸런스 관리.",
-        "stage": "담당 영역 | 목표 포함"
+        "stage": "개발 목표"
       }
     ],
     "systems": [
@@ -555,10 +587,10 @@ export const projects = [
       "title": "한 채의 집, 여러 플레이어의 상호작용",
       "context": "운전, 수리, 자원 수집이 하나의 집을 중심으로 이어지는 협동 플레이를 목표로 합니다.",
       "approach": "캐릭터 상호작용, 집 상태 관리, 온라인 동기화를 담당 개발 영역으로 정리했습니다. 구체적인 권한 구조와 데이터 흐름은 아직 공개되지 않았습니다.",
-      "result": "현재 개발 진행 중입니다. 해결된 오류나 검증된 개선 성과는 자료를 확인한 뒤 추가할 예정입니다."
+      "result": "2인 접속과 캐릭터 동작까지 확인했습니다. 3인 원정에서 운전, 수리, 자원 수집, 저장이 이어지는 전체 플레이는 통합 검증 전입니다."
     },
     "testing": {
-      "summary": "개발 진행 상태를 소개합니다. 멀티플레이 테스트 로그, 지연 및 연결 해제 시나리오, 기능별 검증 결과는 아직 공개되지 않았습니다.",
+      "summary": "2PC 로비 연결과 2인 캐릭터 동작을 확인했습니다. 3인 전체 플레이와 연결 해제 시나리오는 검증 전입니다.",
       "items": [
         "개별 기능의 구현 상태와 계획 구분",
         "협동 플레이 화면과 네트워크 검증 자료 추가",
@@ -579,22 +611,26 @@ export const skills = [
   {
     "title": "Unity",
     "icon": "unity",
-    "text": "캐릭터, 전투, 성장 시스템 구현.\nScriptableObject와 오브젝트 풀링으로 게임 데이터를 관리합니다."
+    "url": "https://github.com/mjoon31/slime-raising/blob/main/Assets/02_Scripts/Scene%20Manager/SceneLoading.cs",
+    "text": "캐릭터 제어, UI, 비동기 씬 전환\nScriptableObject, 오브젝트 풀링"
   },
   {
     "title": "C#",
     "icon": "csharp",
-    "text": "게임플레이 로직과 데이터 처리 구현.\n객체지향 설계, 자료구조, 알고리즘 학습."
+    "url": "https://github.com/mjoon31/slime-raising/wiki/07-Patterns-and-Code#상태-변경과-자료구조",
+    "text": "객체지향 설계, 상태 관리, 이벤트 처리\n자료구조, 알고리즘"
   },
   {
     "title": "NGO (Netcode for GameObjects), Steam P2P",
     "icon": "network",
-    "text": "온라인 협동 게임의 동기화와 Steam P2P 연동 개발 중.\n세부 기능은 개발 목표를 포함합니다."
+    "url": "./projects/house-haulers/#contributions",
+    "text": "Steamworks.NET 연동, 로비 관리\n캐릭터 이동과 애니메이션 동기화"
   },
   {
     "title": "이해와 검증",
     "icon": "spark",
-    "text": "AI를 활용한 학습 환경 구축.\n코드 구현, 자동 채점, 오류 분석을 반복하며 학습합니다."
+    "url": "https://github.com/mjoon31/gamedev-lab/blob/main/09_%EC%B2%B4%EB%A0%A5%20%EC%83%81%ED%83%9C%EC%99%80%20%EB%B3%80%EA%B2%BD%20%EC%95%8C%EB%A6%BC%20%EC%8B%A4%EC%8A%B5%20(2026-11-20)/03_%EC%B2%B4%EB%A0%A5%EB%B3%80%EA%B2%BD%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%B0%9C%ED%96%89.md",
+    "text": "AI 협업, 코드 자동 채점\nUnity 프로파일링, Android 실기기 테스트"
   }
 ];
 

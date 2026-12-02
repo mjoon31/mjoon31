@@ -58,20 +58,14 @@ function artwork(p,prefix){
 }
 
 function card(p, prefix='./') {
-  return `<article class="project-card reveal" aria-labelledby="project-${p.slug}"><a class="project-cover" href="${prefix}projects/${p.slug}/" tabindex="-1" aria-hidden="true">${artwork(p,prefix)}${p.placeholder?'<span class="cover-label">임시 커버, 실제 게임 화면 준비 중</span>':''}</a><div class="project-card-body"><div class="project-overline"><span>${e(p.cardGenre || p.genre)}</span><span class="status ${p.statusKind}">${e(p.status)}</span></div><div class="card-title-row"><h3 id="project-${p.slug}"><a href="${prefix}projects/${p.slug}/">${e(p.title)}${p.cardSubtitle?`<span class="project-english-name" lang="en">${e(p.cardSubtitle)}</span>`:''}</a></h3>${tools(p)}</div><p class="project-description">${e(p.cardDescription || p.description)}</p><p class="project-role">${e(p.cardTeamSize ?? p.teamSize)}</p>${badges(p.cardTags||p.tags.slice(0,3))}<div class="project-actions">${p.githubUrl?ext(p.githubUrl,`${icon('github')} GitHub Repository`,'repository-link'):'<span class="repository-link unavailable" aria-disabled="true">'+icon('github')+' 공개 저장소 준비 중</span>'}<a class="view-project" href="${prefix}projects/${p.slug}/" aria-label="${e(p.title)} 상세 페이지 보기">View Project <span aria-hidden="true">→</span></a></div></div></article>`;
+  return `<article class="project-card reveal" aria-labelledby="project-${p.slug}"><a class="project-cover" href="${prefix}projects/${p.slug}/" tabindex="-1" aria-hidden="true">${artwork(p,prefix)}${p.placeholder?'<span class="cover-label">임시 커버, 실제 게임 화면 준비 중</span>':''}</a><div class="project-card-body"><div class="project-overline"><span>${e(p.cardGenre || p.genre)}</span><span class="status ${p.statusKind}">${e(p.status)}</span></div><div class="card-title-row"><h3 id="project-${p.slug}"><a href="${prefix}projects/${p.slug}/">${e(p.title)}${p.cardSubtitle?`<span class="project-english-name" lang="en">${e(p.cardSubtitle)}</span>`:''}</a></h3>${tools(p)}</div><p class="project-description">${e(p.cardDescription || p.description)}</p><p class="project-role">${e(p.cardTeamSize ?? p.teamSize)}</p>${badges(p.cardTags||p.tags.slice(0,3))}<div class="project-actions">${p.githubUrl?ext(p.githubUrl,`${icon('github')} GitHub Repository`,'repository-link'):'<span class="repository-link unavailable" aria-disabled="true">'+icon('github')+' 게임 코드 비공개</span>'}<a class="view-project" href="${prefix}projects/${p.slug}/" aria-label="${e(p.title)} 상세 페이지 보기">View Project <span aria-hidden="true">→</span></a></div></div></article>`;
 }
 
 function home() {
   return shell({title: `${site.name} - ${site.role}`, description: 'Unity와 C#으로 게임플레이 시스템을 설계하고 구현하는 김명준의 개인 포트폴리오.', body:`<main id="main"><section id="about" class="about-section" aria-labelledby="hero-title"><div class="about-panel"><h1 id="hero-title" class="hero-entry">${e(site.role)}</h1><div class="profile-row"><figure class="profile-picture hero-entry"><button type="button" class="profile-toggle" aria-label="${e(site.name)} 프로필 정보" aria-controls="profile-identity" aria-expanded="false"><img src="./${site.portrait}" alt="${e(site.portraitAlt)}" width="240" height="240"><span id="profile-identity" class="profile-overlay"><strong>${e(site.name)}</strong><span>${e(site.birthDate)}</span></span></button>${site.portraitPlaceholder ? '<figcaption>프로필 사진 준비 중</figcaption>' : ''}</figure><div class="profile-links hero-entry"><div class="profile-name">${e(site.name)} ${e(site.englishName)}</div><button type="button" class="email-copy" data-email="${e(site.email)}" aria-label="이메일 주소 복사: ${e(site.email)}"><span class="email-value">${e(site.email)}</span></button><a href="${e(site.github)}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (새 탭)</span></a><a href="${e(site.youtube)}" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (새 탭)</span></a><a href="#projects">대표 프로젝트 보기</a><p id="email-copy-status" class="copy-status" role="status" aria-live="polite"></p></div></div><div class="about-copy hero-entry"><p><strong>${e(site.introduction)}</strong></p>${site.introductionDetails.map(text=>`<p>${e(text)}</p>`).join('')}</div></div></section>
 <section id="projects" class="section container" aria-labelledby="projects-heading"><h2 id="projects-heading" class="section-title reveal">프로젝트</h2><div class="project-grid">${projects.map(p=>card(p)).join('')}</div></section>
-<section id="skills" class="section container" aria-labelledby="skills-heading"><h2 id="skills-heading" class="section-title reveal">기술 역량</h2><div class="skills-grid">${skills.map(s=>`<article class="skill-item reveal${s.title.includes('Netcode for GameObjects')?' skill-expanded-title':''}"><h3>${icon(s.icon)}${e(s.title)}</h3><p>${s.text.split('\n').map(sentence=>`<span class="skill-sentence">${e(sentence)}</span>`).join('')}</p><a class="small-link" href="${s.icon==='network'?'./projects/house-haulers/#contributions':s.icon==='spark'?experience.at(-1).url:'./projects/slime-raising/#systems'}">적용 사례 보기 →</a></article>`).join('')}</div></section>
+<section id="skills" class="section container" aria-labelledby="skills-heading"><h2 id="skills-heading" class="section-title reveal">기술 역량</h2><div class="skills-grid">${skills.map(s=>`<article class="skill-item reveal${s.title.includes('Netcode for GameObjects')?' skill-expanded-title':''}"><h3>${icon(s.icon)}${e(s.title)}</h3><p>${s.text.split('\n').map(sentence=>`<span class="skill-sentence">${e(sentence)}</span>`).join('')}</p><a class="small-link" href="${e(s.url)}">적용 사례 보기 →</a></article>`).join('')}</div></section>
 <section id="experience" class="section experience-section container" aria-labelledby="experience-heading"><h2 id="experience-heading" class="section-title reveal">개발 경험</h2><div class="experience-list">${experience.map(x=>{const inner=`<span class="experience-time">${e(x.time)}</span><div><h3>${e(x.title)}<span>${e(x.type)}</span></h3><p>${e(x.summary || x.text).replaceAll('\n', '<br>')}</p></div><span class="experience-arrow" aria-hidden="true">→</span>`;return x.url?ext(x.url,inner,'experience-item reveal'):`<a class="experience-item reveal" href="./projects/${x.slug}/">${inner}</a>`;}).join('')}</div></section></main>`});
-}
-
-function media(p, prefix) {
-  const shots=p.screenshots.map(s=>`<figure class="gameplay-shot"><a href="${prefix}${e(s.src)}" target="_blank" rel="noopener noreferrer" aria-label="${e(s.alt)} 원본 보기"><img src="${prefix}${e(s.src)}" alt="${e(s.alt)}" width="${s.width}" height="${s.height}" loading="eager" decoding="async"></a><figcaption>${e(s.caption)}</figcaption></figure>`).join('');
-  const videos=(p.videos||[]).map(v=>`<figure class="gameplay-clip"><video data-gameplay src="${prefix}${e(v.src)}" width="1080" height="2340" muted loop playsinline autoplay preload="metadata" tabindex="0" role="button" aria-label="${e(p.title)} 플레이 영상 일시정지 또는 재생"><a href="${prefix}${e(v.src)}">영상 열기</a></video></figure>`).join('');
-  return shots||videos ? `<div class="screenshot-gallery">${shots}</div>${videos?`<div class="video-gallery" aria-label="짧은 플레이 영상">${videos}</div>`:''}` : '<p>플레이 화면 준비 중</p>';
 }
 
 
@@ -95,28 +89,43 @@ function optionalVideo(video, prefix) {
   </details>` : '';
 }
 
-function landscapeGameplay(p, prefix) {
+function gameplayCarousel(p, prefix) {
+  const clips = p.videos ?? [];
+  const heading = clips.length ? '플레이 영상과 스크린샷' : '스크린샷';
+  const clipCards = clips.map(clip => `
+    <figure class="gameplay-carousel-card gameplay-clip">
+      <video data-gameplay poster="${prefix}${e(clip.poster)}" width="1080" height="2340" muted loop playsinline preload="none" tabindex="0" role="button" aria-label="${e(clip.title)} 일시정지 또는 재생">
+        <source src="${prefix}${e(clip.webSrc)}" type="video/mp4">
+        <source src="${prefix}${e(clip.src)}" type="video/mp4">
+        <a href="${prefix}${e(clip.src)}">영상 열기</a>
+      </video>
+      <figcaption>${e(clip.title)}</figcaption>
+    </figure>`).join('');
   const shotCards = p.screenshots.map(shot => `
     <figure class="gameplay-carousel-card">
-      <a href="${prefix}${e(shot.src)}" target="_blank" rel="noopener noreferrer" aria-label="${e(shot.caption)} 원본 보기">
+      <a href="${prefix}${e(shot.src)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.highlightVideo ? shot.caption : shot.alt)} 원본 보기">
         <img src="${prefix}${e(shot.src)}" alt="${e(shot.alt)}" width="${shot.width}" height="${shot.height}" loading="lazy" decoding="async">
       </a>
       <figcaption>${e(shot.caption)}</figcaption>
     </figure>`).join('');
-  return `<div class="full-gameplay-landscape full-gameplay-wide">
-    <h3>${e(p.highlightVideo.title)}</h3>
-    ${landscapePlayer(p.highlightVideo, prefix)}
-  </div>
-  <div class="gameplay-carousel">
-    <h3>스크린샷</h3>
-    <div class="gameplay-carousel-track" role="region" aria-label="스크린샷 갤러리" tabindex="0">
-      ${shotCards.trimStart()}
+  return `<div class="gameplay-carousel${clips.length ? ' portrait-gallery' : ''}">
+    <h3>${heading}</h3>
+    <div class="gameplay-carousel-track" role="region" aria-label="${heading} 갤러리" tabindex="0">
+      ${clipCards}${shotCards}
     </div>
     <div class="gameplay-carousel-controls">
       <button type="button" data-gallery-previous aria-label="이전 화면" disabled>←</button>
       <button type="button" data-gallery-next aria-label="다음 화면">→</button>
     </div>
+  </div>`;
+}
+
+function landscapeGameplay(p, prefix) {
+  return `<div class="full-gameplay-landscape full-gameplay-wide">
+    <h3>${e(p.highlightVideo.title)}</h3>
+    ${landscapePlayer(p.highlightVideo, prefix)}
   </div>
+  ${gameplayCarousel(p,prefix)}
   ${p.gameplayLinks?.length ? `<div class="gameplay-external-links">${p.gameplayLinks.map(link => ext(link.url, e(link.label), 'detail-button', false)).join('')}</div>` : ''}
   ${optionalVideo(p.featureVideo, prefix)}`;
 }
@@ -172,14 +181,14 @@ function detail(p, index) {
       label: hasGameplayContent ? '핵심 플레이' : '게임 개요',
       eyebrow: 'GAME OVERVIEW',
       title: hasGameplayContent ? '숲에서 포차까지, 햄스터의 하루' : '어떤 게임인가요?',
-      body: `<p class="lead">${hasGameplayContent ? detailCopy(p.overview) : lines(p.overview)}</p>${hasGameplayContent ? flow : `<ul class="feature-list">${p.features.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`}${badges(p.tags)}`,
+      body: `<p class="lead">${hasGameplayContent ? detailCopy(p.overview) : lines(p.overview)}</p>${hasGameplayContent ? flow : `<ul class="feature-list">${p.features.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`}${hasGameplayContent ? '' : badges(p.tags)}`,
     },
     {
       id: 'gameplay',
       label: '플레이 화면',
       eyebrow: 'GAMEPLAY',
       title: '플레이 들여다보기',
-      body: p.highlightVideo ? landscapeGameplay(p, prefix) : `${media(p,prefix)}${p.fullVideo?`<div class="full-gameplay"><h3>전체 플레이 영상</h3>${fullPlayer(p.fullVideo, prefix, `${p.title} 전체 플레이 영상`)}<p class="film-help">화면 오른쪽을 누르고 있는 동안 2배속으로 재생됩니다.</p></div>`:''}`,
+      body: p.highlightVideo ? landscapeGameplay(p, prefix) : `${p.screenshots.length || p.videos?.length ? gameplayCarousel(p,prefix) : '<p>플레이 화면 준비 중</p>'}${p.fullVideo?`<div class="full-gameplay"><h3>전체 플레이 영상</h3>${fullPlayer(p.fullVideo, prefix, `${p.title} 전체 플레이 영상`)}<p class="film-help">화면 오른쪽을 누르고 있는 동안 2배속으로 재생됩니다.</p></div>`:''}`,
     },
     ...(hasGameplayContent ? [{
       id: 'gameplay-content',
@@ -193,19 +202,19 @@ function detail(p, index) {
       label: '개발과 문제 해결',
       eyebrow: 'DEVELOPMENT & PROBLEM SOLVING',
       title: p.problem.title,
-      body: `<dl class="problem-steps">${[['맥락',p.problem.context],['접근',p.problem.approach],['현재 결과',p.problem.result]].map(([k,v])=>`<div><dt>${k}</dt><dd>${lines(v)}</dd></div>`).join('')}</dl>`,
+      body: p.problem.cases ? p.problem.cases.map(item => `<article class="problem-case"><h3>${e(item.title)}</h3><dl class="problem-steps">${[['문제 상황',item.context],['원인과 접근',item.approach],['변경과 확인 결과',item.result]].map(([label,text])=>`<div><dt>${label}</dt><dd>${e(text)}</dd></div>`).join('')}</dl>${evidence(item.links)}</article>`).join('') : `<dl class="problem-steps">${[['맥락',p.problem.context],['접근',p.problem.approach],['현재 결과',p.problem.result]].map(([k,v])=>`<div><dt>${k}</dt><dd>${lines(v)}</dd></div>`).join('')}</dl>`,
     }] : []),
     {
       id: 'resources',
       label: '프로젝트 자료',
       eyebrow: 'PROJECT RESOURCES',
       title: '프로젝트 자료',
-      body: `<div class="resource-list">${p.githubUrl?`<a class="resource-link" href="${e(p.githubUrl)}" target="_blank" rel="noopener noreferrer">${icon('github')} GitHub Repository<span class="sr-only"> (새 탭)</span></a>`:'<p>공개 저장소 준비 중</p>'}${projectResources(p,prefix)}`,
+      body: `<div class="resource-list">${p.githubUrl?`<a class="resource-link" href="${e(p.githubUrl)}" target="_blank" rel="noopener noreferrer">${icon('github')} GitHub Repository<span class="sr-only"> (새 탭)</span></a>`:'<p>게임 코드 비공개</p>'}${projectResources(p,prefix)}`,
     },
   ];
   const sectionNumber = index => String(index + 1).padStart(2, '0');
   const iconCover = p.cardArtwork || p.cardIllustration;
-  return shell({title:`${p.title} - 김명준의 게임 개발 포트폴리오`,description:p.description,route:`projects/${p.slug}/`,prefix,detail:true,image:p.thumbnail,hamPochaAssets:Boolean(p.highlightVideo),body:`<main id="main" class="detail-main"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="../../#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">${e(p.title)}</span></nav><section class="project-hero" aria-labelledby="detail-title"><div class="detail-title-row hero-entry"><div><p class="eyebrow">PROJECT ${p.id} <span>/ ${e(p.subtitle)}</span></p><h1 id="detail-title">${e(p.title)}</h1><p class="detail-subtitle">${lines(p.description)}</p>${p.highlightVideo ? '<a class="detail-button ham-pocha-case-link" href="#contributions">AI 협업 사례 바로 보기 <span aria-hidden="true">↓</span></a>' : ''}</div>${p.showDetailStatus===false||p.statusKind==='history'?'':`<span class="status ${p.statusKind}"><i aria-hidden="true"></i>${e(p.status)}</span>`}</div><figure class="detail-cover hero-entry${iconCover?' detail-app-icon':''}${p.placeholder?' detail-placeholder':''}">${iconCover?`<img src="${prefix}${p.thumbnail}" alt="${e(p.thumbnailAlt)}" width="1254" height="1254">`:artwork(p,prefix)}<figcaption>${p.placeholder?'임시 커버, 실제 게임 스크린샷 준비 중':iconCover?'앱 아이콘':'게임 대표 화면'}</figcaption></figure><dl class="project-facts">${[['장르',p.genre],['플랫폼',p.platform],['개발 기간',p.developmentPeriod],['개발 인원',p.teamSize],['담당 역할',p.role],['기술',[p.engine,p.language,...(p.additionalTechnologies||[])].join(' | ')]].map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${detailCopy(v)}</dd></div>`).join('')}</dl></section></div>
+  return shell({title:`${p.title} - 김명준의 게임 개발 포트폴리오`,description:p.description,route:`projects/${p.slug}/`,prefix,detail:true,image:p.thumbnail,hamPochaAssets:Boolean(p.screenshots.length),body:`<main id="main" class="detail-main"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="../../#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">${e(p.title)}</span></nav><section class="project-hero" aria-labelledby="detail-title"><div class="detail-title-row hero-entry"><div><p class="eyebrow">PROJECT ${p.id} <span>/ ${e(p.subtitle)}</span></p><h1 id="detail-title">${e(p.title)}</h1><p class="detail-subtitle">${lines(p.description)}</p>${p.highlightVideo ? '<a class="detail-button ham-pocha-case-link" href="#contributions">AI 협업 사례 바로 보기 <span aria-hidden="true">↓</span></a>' : ''}</div>${p.showDetailStatus===false||p.statusKind==='history'?'':`<span class="status ${p.statusKind}"><i aria-hidden="true"></i>${e(p.status)}</span>`}</div><figure class="detail-cover hero-entry${iconCover?' detail-app-icon':''}${p.placeholder?' detail-placeholder':''}">${iconCover?`<img src="${prefix}${p.thumbnail}" alt="${e(p.thumbnailAlt)}" width="1254" height="1254">`:artwork(p,prefix)}<figcaption>${p.placeholder?'임시 커버, 실제 게임 스크린샷 준비 중':iconCover?'앱 아이콘':'게임 대표 화면'}</figcaption></figure><dl class="project-facts">${[['장르',p.genre],['플랫폼',p.platform],['개발 기간',p.developmentPeriod],['개발 인원',p.teamSize],['담당 역할',p.role],['기술',[p.engine,p.language,...(p.additionalTechnologies||[])].join(' | ')]].map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${detailCopy(v)}</dd></div>`).join('')}</dl></section></div>
 <div class="detail-body container"><aside class="detail-toc"><p class="mono">IN THIS PROJECT</p><nav aria-label="프로젝트 목차">${sections.map(({id,label},i)=>`<a href="#${id}"><span>${sectionNumber(i)}</span>${e(label)}</a>`).join('')}</nav><a class="detail-button" href="../../#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a></aside><div class="detail-content">
 ${sections.map(({id,eyebrow,title,body},i) =>
   `<section id="${id}" class="detail-section reveal"><p class="eyebrow">${sectionNumber(i)} / ${eyebrow}</p><h2>${e(title)}</h2>${body}</section>`
