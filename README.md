@@ -19,7 +19,6 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 | Networking | NGO(Netcode for GameObjects), Steamworks.NET |
 | Backend | Firebase |
 
-[기술별 적용 사례](https://mjoon31.github.io/mjoon31/#skills)
 
 ---
 
