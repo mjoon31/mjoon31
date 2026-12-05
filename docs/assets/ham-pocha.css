@@ -80,6 +80,14 @@
 .ai-case-table thead { background: #303c47; }
 .ai-case-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) {
+  #gameplay .full-gameplay-landscape .film-player:not(:fullscreen) .film-controls {
+    position: relative;
+    padding-top: 4px;
+    background: #11171e;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #gameplay .full-gameplay-landscape .film-player:not(:fullscreen) .film-center { top: calc(50% - 36px); }
   .gameplay-carousel-track { padding-right: 26px; gap: 10px; }
   .gameplay-carousel-card { flex-basis: calc(100% - 10px); }
 }

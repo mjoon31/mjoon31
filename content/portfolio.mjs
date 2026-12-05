@@ -346,7 +346,7 @@ export const projects = [
       { "label": "YouTube", "url": site.youtube }
     ],
     "featureVideo": {
-      "title": "기능 소개 영상",
+      "title": "플레이 소개 영상",
       "src": "assets/media/ham-pocha/overview-5min.mp4",
       "poster": "assets/media/ham-pocha/overview-5min.jpg"
     },

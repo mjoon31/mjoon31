@@ -101,6 +101,12 @@ function gameplayCarousel(p, prefix) {
       </video>
       <figcaption>${e(clip.title)}</figcaption>
     </figure>`).join('');
+  const highlight = p.highlightVideo;
+  const highlightCard = highlight ? `
+    <figure class="gameplay-carousel-card full-gameplay-landscape full-gameplay-wide">
+      ${landscapePlayer(highlight, prefix)}
+      <figcaption>${e(highlight.title)}</figcaption>
+    </figure>` : '';
   const shotCards = p.screenshots.map(shot => `
     <figure class="gameplay-carousel-card">
       <a href="${prefix}${e(shot.src)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.highlightVideo ? shot.caption : shot.alt)} 원본 보기">
@@ -111,7 +117,7 @@ function gameplayCarousel(p, prefix) {
   return `<div class="gameplay-carousel${clips.length ? ' portrait-gallery' : ''}">
     <h3>${heading}</h3>
     <div class="gameplay-carousel-track" role="region" aria-label="${heading} 갤러리" tabindex="0">
-      ${clipCards}${shotCards}
+      ${highlightCard}${clipCards}${shotCards}
     </div>
     <div class="gameplay-carousel-controls">
       <button type="button" data-gallery-previous aria-label="이전 화면" disabled>←</button>
@@ -121,13 +127,12 @@ function gameplayCarousel(p, prefix) {
 }
 
 function landscapeGameplay(p, prefix) {
-  return `<div class="full-gameplay-landscape full-gameplay-wide">
-    <h3>${e(p.highlightVideo.title)}</h3>
-    ${landscapePlayer(p.highlightVideo, prefix)}
+  return `<div class="full-gameplay-landscape">
+    <h3>${e(p.featureVideo.title)}</h3>
+    ${landscapePlayer(p.featureVideo, prefix)}
   </div>
   ${gameplayCarousel(p,prefix)}
-  ${p.gameplayLinks?.length ? `<div class="gameplay-external-links">${p.gameplayLinks.map(link => ext(link.url, e(link.label), 'detail-button', false)).join('')}</div>` : ''}
-  ${optionalVideo(p.featureVideo, prefix)}`;
+  ${p.gameplayLinks?.length ? `<div class="gameplay-external-links">${p.gameplayLinks.map(link => ext(link.url, e(link.label), 'detail-button', false)).join('')}</div>` : ''}`;
 }
 
 function evidence(links) {

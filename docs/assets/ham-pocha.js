@@ -35,6 +35,7 @@ if (carousel) {
   viewport.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     cancelClick = false;
+    if (event.target.closest('.film-controls')) return;
     pointer = { id: event.pointerId, x: event.clientX, scroll: viewport.scrollLeft, dragging: false };
   });
   viewport.addEventListener('pointermove', event => {
