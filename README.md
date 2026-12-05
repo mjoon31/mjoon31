@@ -76,7 +76,7 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 
 <br clear="left" />
 
-햄포차는 햄스터가 숲에서 재료를 모아, 마을의 포차를 운영하는 캐주얼 경영 시뮬레이션 게임입니다.
+햄포차는 햄스터가 숲에서 재료를 모아, 마을의 포차를 운영하는 캐주얼 경영 시뮬레이션 게임입니다.  
 영업으로 얻은 골드와 경험치로 레시피를 강화하고, 새 탐험 지역과 레시피를 엽니다.
 
 **핵심 플레이**
@@ -91,7 +91,7 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 **AI 협업과 검수**
 
 Codex와 Unity를 MCP로 연결하고, `AGENTS.md`에 참고 문서와 코드 규칙, 수정 범위를 정리했습니다.
-기능을 따로 검수할 수 있는 단위로 나눠 역할별 대화에 기대 동작과 완료 기준을 전달하고, 결정 사항과 변경 파일, 검사 결과는 공용 메모에 남겨 중복 작업을 줄였습니다.
+기능을 따로 검수할 수 있는 단위로 나눠 역할별 대화에 기대 동작과 완료 기준을 전달하고, 결정 사항과 변경 파일, 검사 결과는 공용 메모에 남겨 중복 작업을 줄였습니다.  
 AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서 첫날 안내와 숲 탐험을 직접 플레이해 검수한 뒤 변경 내역과 이슈를 대조해 승인된 파일만 GitHub Actions로 공개했습니다.
 
 **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/ham-pocha/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/ham-pocha)** | **[프로젝트 자료](https://mjoon31.github.io/mjoon31/projects/ham-pocha/#resources)** | **[개발 위키](https://github.com/mjoon31/ham-pocha/wiki)** | **[공개 코드](https://github.com/mjoon31/ham-pocha/tree/main/Assets/02_Scripts)**
