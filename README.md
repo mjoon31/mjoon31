@@ -125,8 +125,6 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 - 집 운전과 연료 관리, 자원 채집, 도구 장착, 집 수리의 협동 흐름
 - 체크포인트 저장과 복원, 거리 기반 음성 채팅과 무전기 통신
 
-*3인 원정 전체 흐름은 통합 검증 예정입니다.*
-
 **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/house-haulers/)** | **[개발기획서](https://mjoon31.github.io/mjoon31/assets/resources/house-haulers/development-plan.pdf)**
 
 ---
