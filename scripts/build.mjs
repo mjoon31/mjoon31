@@ -91,7 +91,7 @@ function optionalVideo(video, prefix) {
 
 function gameplayCarousel(p, prefix) {
   const clips = p.videos ?? [];
-  const heading = clips.length ? '플레이 장면' : '스크린샷';
+  const heading = p.galleryTitle ?? (clips.length ? '플레이 장면' : '스크린샷');
   const clipCards = clips.map(clip => `
     <figure class="gameplay-carousel-card gameplay-clip">
       <video data-gameplay poster="${prefix}${e(clip.poster)}" width="1080" height="2340" muted loop playsinline preload="none" tabindex="0" role="button" aria-label="${e(clip.title)} 일시정지 또는 재생">
