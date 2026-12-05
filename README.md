@@ -4,7 +4,7 @@
 
 Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니다.
 
-개인 모바일 게임 개발 경험을 바탕으로, 현재는 **NGO(Netcode for GameObjects)와 Steam P2P를 활용한 온라인 협동 게임**을 개발하고 있습니다.
+개인 모바일 게임 개발 경험을 바탕으로, 현재는 **NGO와 Steam P2P를 활용한 온라인 협동 게임**을 개발하고 있습니다.
 
 🌐 **[My Website](https://mjoon31.github.io/mjoon31/)** | **[대표 프로젝트 보기](https://mjoon31.github.io/mjoon31/#projects)**
 
