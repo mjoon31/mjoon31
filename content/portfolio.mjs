@@ -59,12 +59,7 @@ export const projects = [
       "C#",
       "Visual Studio"
     ],
-    "tags": [
-      "Android",
-      "개인 개발",
-      "ScriptableObject",
-      "Object Pooling"
-    ],
+    "tags": [],
     "githubUrl": "https://github.com/mjoon31/slime-raising",
     "gameplayVideoUrl": null,
     "downloadUrl": null,
@@ -83,7 +78,7 @@ export const projects = [
       },
       {
         "title": "게임 진행",
-        "links": [["전투 진행과 성장 구조","https://github.com/mjoon31/slime-raising/wiki/02-Core-Loop"],["씬 진입과 UI 수정 사례","https://github.com/mjoon31/slime-raising/wiki/19-Troubleshooting"]],
+        "links": [["전투 진행과 성장 구조","https://github.com/mjoon31/slime-raising/wiki/02-Core-Loop"]],
         "text": "웨이브, 라운드, 이벤트, 보스 전투를 하나의 진행 흐름으로 연결했습니다.",
         "stage": "구현 이력"
       },
@@ -117,7 +112,7 @@ export const projects = [
       "다음 전투"
     ],
     "problem": {
-      "title": "로딩 씬 진입과 마지막 몬스터 반환",
+      "title": "첫 실행의 로딩 씬 진입 수정",
       "cases": [
         {
           "title": "첫 실행에서 로딩 화면을 건너뛰는 문제",
@@ -128,18 +123,10 @@ export const projects = [
             [
               "첫 실행 이슈",
               "https://github.com/mjoon31/slime-raising/issues/4"
-            ]
-          ]
-        },
-        {
-          "title": "마지막 몬스터 반환과 풀 정리",
-          "context": "마지막 몬스터를 반환하는 도중 같은 종류의 풀을 지우면 반환과 정리가 겹칠 수 있습니다.",
-          "approach": "생성이 끝난 종류의 활성 수가 0이면 정리를 예약하고, 다음 프레임에 종료 조건과 활성 수를 다시 검사합니다.",
-          "result": "코드상 중복 예약을 막고 조건이 유지된 경우에만 풀을 정리합니다.",
-          "links": [
+            ],
             [
-              "몬스터 풀 반환과 정리",
-              "https://github.com/mjoon31/slime-raising/wiki/12-Memory-and-Pooling#몬스터-풀"
+              "씬 진입 순서 수정 커밋",
+              "https://github.com/mjoon31/slime-raising/commit/cb94828abd37adfc49d1c7e11b77d157d4ae0343"
             ]
           ]
         }
@@ -462,6 +449,7 @@ export const projects = [
     "resources": [{"src": "assets/resources/house-haulers/development-plan.pdf", "label": "개발기획서 PDF", "filename": "하우스홀러스_기획서.pdf"}],
     "slug": "house-haulers",
     "title": "하우스 홀러스",
+    "repositoryStatus": "공개 저장소 준비중",
     "subtitle": "House Haulers",
     "cardSubtitle": "House Haulers",
     "genre": "온라인 협동 생존 어드벤처",
