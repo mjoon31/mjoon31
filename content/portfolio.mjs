@@ -8,6 +8,7 @@ export const site = {
   "portraitAlt": "김명준 프로필 사진",
   "email": "xxmj96@gmail.com",
   "github": "https://github.com/mjoon31",
+  "blog": "https://mjoon31.tistory.com",
   "youtube": "https://www.youtube.com/@hipebbles",
   "url": "https://mjoon31.github.io/mjoon31/",
   "verifiedOn": "2026-11-06",
