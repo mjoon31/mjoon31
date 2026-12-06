@@ -343,10 +343,6 @@ export const projects = [
       "src": "assets/media/ham-pocha/store-45sec-full-frame.mp4?v=f86a071c2d69",
       "poster": "assets/media/ham-pocha/store-45sec-full-frame.jpg?v=e33633d55556"
     },
-    "gameplayLinks": [
-      { "label": "itch.io", "url": "https://hipebbles.itch.io/ham-pocha" },
-      { "label": "YouTube", "url": site.youtube }
-    ],
     "featureVideo": {
       "title": "플레이 소개 영상",
       "src": "assets/media/ham-pocha/overview-5min.mp4",
