@@ -187,6 +187,7 @@ export const projects = [
       {"src":"assets/resources/ham-pocha/data-tables.pdf","label":"데이터테이블 PDF","filename":"햄포차_데이터테이블.pdf"}
     ],
     "slug": "ham-pocha",
+    "developmentFocus": ["가장 공들인 부분은 숲 탐험과 재료 채집, 포장마차 운영과 성장으로 이어지는 플레이 구조입니다.", "직접 수집한 재료로 음식을 만들어 판매하는 과정에서 성취감을 느끼도록 기획했습니다.", "영업을 통해 성장하며 새로운 메뉴와 탐험 지역을 기대하는 재미를 느끼도록 했습니다.", "기능별 동작 조건과 다른 기능과의 연관성을 정리한 뒤 AI를 활용해 구현했습니다.", "직접 플레이하며 전체적인 진행 흐름을 검수하고 개선했습니다."],
     "title": "햄포차",
     "subtitle": "Ham Pocha",
     "cardSubtitle": "Ham Pocha",

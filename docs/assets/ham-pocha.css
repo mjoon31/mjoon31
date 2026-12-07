@@ -91,3 +91,10 @@
   .gameplay-carousel-track { padding-right: 26px; gap: 10px; }
   .gameplay-carousel-card { flex-basis: calc(100% - 10px); }
 }
+
+.development-focus {
+  margin-top: 28px;
+}
+.development-focus h3 {
+  margin-bottom: 12px;
+}

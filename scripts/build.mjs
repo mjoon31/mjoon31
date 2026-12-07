@@ -186,7 +186,7 @@ function detail(p, index) {
       label: hasGameplayContent ? '핵심 플레이' : '게임 개요',
       eyebrow: 'GAME OVERVIEW',
       title: hasGameplayContent ? '숲에서 포차까지, 햄스터의 하루' : '어떤 게임인가요?',
-      body: `<p class="lead">${hasGameplayContent ? detailCopy(p.overview) : lines(p.overview)}</p>${hasGameplayContent ? flow : `<ul class="feature-list">${p.features.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`}${hasGameplayContent ? '' : badges(p.tags)}`,
+      body: `<p class="lead">${hasGameplayContent ? detailCopy(p.overview) : lines(p.overview)}</p>${hasGameplayContent ? flow : `<ul class="feature-list">${p.features.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`}${hasGameplayContent ? '' : badges(p.tags)}${p.developmentFocus ? `<div class="development-focus"><h3>제작 시 가장 공들인 부분</h3><p>${p.developmentFocus.map(e).join('<br>')}</p></div>` : ''}`,
     },
     ...(p.highlightVideo || p.screenshots.length || p.videos?.length || p.fullVideo ? [{
       id: 'gameplay',
