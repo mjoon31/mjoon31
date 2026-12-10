@@ -38,7 +38,7 @@ export const projects = [
     "developmentPeriod": "2026.03.18 ~ 2026.09.30",
     "teamSize": "개인 프로젝트",
     "cardTeamSize": "1인 개발 | 기획과 클라이언트 직접 구현",
-    "role": "기획 | 게임플레이 시스템 | 클라이언트 개발",
+    "role": "기획 | 클라이언트 개발",
     "status": "개발 이력",
     "statusKind": "history",
     "statusNote": "핵심 시스템 구현 이력을 소개합니다. 스토어 출시 여부와 배포 빌드는 아직 확인되지 않았습니다.",
