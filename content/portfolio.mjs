@@ -592,7 +592,7 @@ export const experience = [
     "slug": "slime-raising"
   },
   {
-    "time": "2026.11",
+    "time": "2026.11 ~ 2026.12",
     "type": "개인 프로젝트 | AI 협업",
     "title": "햄포차",
     "summary": "포차 경영 시스템 설계부터 AI 협업과 실기기 검수까지.",
