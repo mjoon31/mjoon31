@@ -165,7 +165,7 @@ function detail(p, index) {
   const prefix='../../';
   const other=projects.filter(x=>x.slug!==p.slug);
   const hasGameplayContent = Boolean(p.gameplayContent?.length);
-  const detailCopy = hasGameplayContent ? value => e(value).replaceAll('\n', '<br>') : e;
+  const detailCopy = value => e(value).replaceAll('\n', '<br>');
   const flow = `<div class="flow-diagram" role="group" aria-label="${e(p.architectureLabel)}"><p class="mono">${e(p.architectureLabel)}</p><ol>${p.flow.map(t=>`<li>${e(t)}</li>`).join('')}</ol></div>`;
   const articles = items => `<div class="system-list">${items.map(({title,text,links})=>`<article><h3>${e(title)}</h3><p>${detailCopy(text)}</p>${evidence(links)}</article>`).join('')}</div>`;
   const contributions = {
