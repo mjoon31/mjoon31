@@ -213,58 +213,58 @@ export const projects = [
     "placeholder": false,
     "screenshots": [
       {
-        "src": "assets/media/ham-pocha/01-open-for-business.png",
+        "src": "assets/media/ham-pocha/01_OpenForBusiness.png",
         "alt": "햄스터가 마을 포차에서 영업을 준비하는 화면",
         "caption": "포차 개점",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/02-cook-to-order.png",
+        "src": "assets/media/ham-pocha/02_CookToOrder.png",
         "alt": "실내 조리대에서 음식 재료와 조리 진행을 확인하는 화면",
         "caption": "주문에 맞춰 조리",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/04-forest-harvest.png",
+        "src": "assets/media/ham-pocha/03_ForestHarvest.png",
         "alt": "계절 숲에서 채집 대상을 찾아 재료를 모으는 화면",
         "caption": "숲에서 재료 수집",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/05-night-hunt.png",
+        "src": "assets/media/ham-pocha/04_NightHunt.png",
         "alt": "밤 숲에서 공격을 예고하는 몬스터와 햄스터가 마주한 화면",
         "caption": "야간 몬스터 사냥",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/07-outdoor-grill.png",
+        "src": "assets/media/ham-pocha/05_OutdoorGrill.png",
         "alt": "야시장 화로와 꼬치 진열대, 테이블이 보이는 화면",
         "caption": "야시장 꼬치 조리",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/06-recipe-growth.png",
-        "alt": "성장 화면에서 음식을 강화하고 새 레시피를 확인하는 화면",
-        "caption": "레시피 강화",
+        "src": "assets/media/ham-pocha/06_HamsterWardrobe.png",
+        "alt": "전신거울 옷장에서 햄스터의 착용 모습을 확인하는 화면",
+        "caption": "햄스터 외형 꾸미기",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/09-home-decor.png",
+        "src": "assets/media/ham-pocha/07_HomeDecor.png",
         "alt": "햄스터의 집에서 가구를 배치하는 화면",
         "caption": "집 꾸미기",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/10-end-of-day.png",
-        "alt": "영업을 마감하고 그날 판매 결과를 확인하는 화면",
-        "caption": "자정 마감과 결산",
+        "src": "assets/media/ham-pocha/08_RecipeGrowth.png",
+        "alt": "성장 화면에서 음식을 강화하고 새 레시피를 확인하는 화면",
+        "caption": "레시피 강화",
         "width": 1920,
         "height": 1080
       }
@@ -273,6 +273,15 @@ export const projects = [
       {
         "title": "대표 사례",
         "cases": [
+          {
+            "title": "직원과 플레이어의 조리 작업 충돌 해결",
+            "links": [["관련 작업 기록","https://github.com/mjoon31/ham-pocha/wiki/Staff-Cooking-Conflict"]],
+            "paragraphs": [
+              "플레이어가 메뉴만 선택한 조리대를 직원이 사용하지 못하거나, 보관대에 완성된 음식이 있는데도 작업을 멈추는 경우가 있었습니다.",
+              "플레이 중 발견한 상황을 영상과 함께 전달하고, 직접 진행 중인 주문은 보호하되 남겨 둔 조리와 완성 음식은 직원이 활용하도록 기준을 정했습니다.",
+              "AI는 주문을 맡은 주체와 음식의 보관 위치를 구분하도록 수정했습니다. 격리된 Unity Play 환경에서 직원의 조리와 서빙 도중 플레이어가 개입하거나 저장과 마감이 겹치는 상황도 검사했습니다."
+            ]
+          },
           {
             "title": "비공개 개발과 공개 동기화 설계",
             "links": [["관련 작업 기록","https://github.com/mjoon31/ham-pocha/wiki/AI-Automation"]],
@@ -341,39 +350,47 @@ export const projects = [
     "galleryTitle": "하이라이트 영상과 스크린샷",
     "highlightVideo": {
       "title": "45초 하이라이트",
-      "src": "assets/media/ham-pocha/store-45sec-full-frame.mp4?v=f86a071c2d69",
-      "poster": "assets/media/ham-pocha/store-45sec-full-frame.jpg?v=e33633d55556"
+      "src": "assets/media/ham-pocha/store-45sec-full-frame-dec10.mp4",
+      "poster": "assets/media/ham-pocha/store-45sec-full-frame-dec10.jpg"
     },
     "featureVideo": {
       "title": "플레이 소개 영상",
-      "src": "assets/media/ham-pocha/overview-5min.mp4",
-      "poster": "assets/media/ham-pocha/overview-5min.jpg"
+      "src": "assets/media/ham-pocha/overview-5min-dec10.mp4",
+      "poster": "assets/media/ham-pocha/overview-5min-dec10.jpg"
     },
     "technicalVideo": {
       "title": "기술 설명 영상",
-      "src": "assets/media/ham-pocha/techniques-5min.mp4",
-      "poster": "assets/media/ham-pocha/techniques-5min.jpg"
+      "src": "assets/media/ham-pocha/techniques-5min-dec10.mp4",
+      "poster": "assets/media/ham-pocha/techniques-5min-dec10.jpg"
     },
     "cardDescription": "숲에서 재료를 모으고, 직접 요리하고 서빙하며 나만의 포차를 키우는 3D 경영 게임.",
     "description": "햄스터가 숲에서 모은 재료로 음식을 만들고 손님에게 서빙하며 포차를 키우는 3D 경영 게임입니다.",
-    "overview": "낮에는 숲에 들어가 저녁 장사에 쓸 재료를 모읍니다.\n정오부터 포차를 열어 주문을 받고, 자정이 되면 남은 주문을 마무리합니다.\n장사로 번 골드와 경험치로 메뉴를 강화하고, 더 넓은 숲과 야시장을 엽니다.\n밤에는 더 많은 재료를 수집하기 위해 추가로 탐험하거나, 집에서 취침할 수 있습니다.",
+    "overview": "숲에서 재료를 모으고, 준비한 재료로 포차를 운영합니다.\n영업으로 얻은 골드와 경험치로 메뉴를 강화하고 새로운 숲과 야시장을 엽니다.\n직원을 고용하거나 양손으로 재료를 운반하는 능력을 배워 운영 방식을 바꿀 수 있습니다.\n밤에는 더 많은 재료를 수집하기 위해 추가로 탐험하거나, 집에서 취침할 수 있습니다.",
     "features": [],
     "gameplayContent": [
       {
         "title": "계절 숲 탐험과 재료 수집",
-        "text": "봄부터 겨울까지 숲마다 수집할 수 있는 재료가 다릅니다. 미니맵으로 채집 대상과 출구를 확인합니다.\n낮에는 몬스터가 배회하거나 도망갑니다. 밤에는 몬스터가 햄스터를 쫓아와 공격합니다."
+        "text": "봄부터 겨울까지 숲마다 수집할 수 있는 재료가 다릅니다. 미니맵으로 채집 대상과 출구를 확인합니다.\n낮에는 몬스터가 배회하거나 도망갑니다. 밤에는 몬스터가 햄스터를 쫓아와 공격합니다.\n낮보다 많은 재료를 얻을 수 있어, 위험을 감수하고 야간 탐험을 선택할 수 있습니다."
       },
       {
         "title": "실내에서 주문받고 서빙하기",
-        "text": "냉장고에 모아 둔 재료를 주문에 맞춰 조리대에 하나씩 넣습니다.\n여러 조리대의 진행 상황과 손님이 기다리는 시간을 보고 어떤 주문부터 완성할지 정합니다.\n완성한 음식은 한 접시씩 들고 손님에게 전달합니다."
+        "text": "가방에 모은 재료를 냉장고에 보관하고, 주문에 맞춰 조리대에 넣습니다.\n양손 사용을 해금하면 재료 두 개를 한 번에 운반할 수 있습니다.\n완성한 음식은 손님에게 직접 전달하거나 보관대에 올려둘 수 있습니다."
       },
       {
         "title": "메뉴 강화와 야시장 영업",
-        "text": "골드를 써서 레시피를 강화하고 새 메뉴를 배웁니다.\n야시장을 열면 화로에서 꼬치를 예약할 수 있습니다.\n완성된 꼬치는 자동으로 진열되고, 손님은 구매한 뒤 배정된 자리에서 식사합니다."
+        "text": "영업으로 번 골드를 써서 레시피를 강화하고 새로운 메뉴를 배웁니다.\n야시장을 열면 화로에서 꼬치를 조리하고, 자동으로 진열됩니다.\n손님은 진열대에서 구매한 뒤 테이블에서 식사합니다."
+      },
+      {
+        "title": "직원 고용과 포차 운영",
+        "text": "성장 화면에서 직원을 해금하고 영업 메뉴에서 고용합니다.\n포차 직원은 주문을 받고 재료를 옮겨 조리와 서빙을 합니다.\n야시장 직원은 담당 화로에서 꼬치를 굽습니다.\n직원이 일하는 중에도 직접 조리하거나 서빙할 수 있습니다.\n판매 수익과 직원 수당은 마감 때 정산합니다."
       },
       {
         "title": "마을 산책과 집 꾸미기",
-        "text": "마을에서 집과 포차, 계절 숲을 오갑니다.\n밤이 되면 주민이 집으로 돌아가고, 햄스터도 침대에서 쉬며 피로를 회복합니다.\n가구 창고에서 가구를 꺼내 옮기거나 회전합니다. 벽 마감과 현관 카페트도 바꿀 수 있습니다."
+        "text": "마을에서 집과 포차, 계절 숲을 오갑니다.\n밤이 되면 주민이 집으로 돌아가고, 햄스터도 침대에서 쉬며 피로를 회복합니다.\n가구 창고에 있는 가구를 배치하여 집을 꾸밀 수 있습니다."
+      },
+      {
+        "title": "햄스터 외형 꾸미기",
+        "text": "집에 있는 전신거울을 통해 햄스터의 외형을 꾸밀 수 있습니다.\n햄스터 스킨과 의상을 착용한 모습을 미리 보고 골드로 구매할 수 있습니다.\n같은 패션 아이템도 여러 색상으로 바꿔 입을 수 있습니다."
       }
     ],
     "technologies": [
@@ -399,25 +416,41 @@ export const projects = [
     "architectureLabel": "햄포차의 하루",
     "flow": [
       "숲에서 재료 수집",
-      "냉장고에 보관",
+      "재료 보관과 영업 준비",
       "주문, 조리와 서빙",
-      "판매와 성장",
-      "마감과 취침"
+      "마감과 정산",
+      "성장과 다음 영업 준비"
     ],
     "systems": [
       {
         "title": "씬이 바뀌어도 이어지는 진행",
-        "links": [["씬을 유지하는 구조","https://github.com/mjoon31/ham-pocha/wiki/System-Architecture"],["첫 영업일의 플레이 흐름","https://github.com/mjoon31/ham-pocha/wiki/First-Business-Day"]],
-        "text": "공통 시스템은 Main 씬에 두고, 집과 마을, 숲을 필요에 따라 불러옵니다.\n영업 중에는 마을과 포차 실내를 함께 유지합니다.\n카메라와 조작 대상을 바꿔도 기존 조리와 손님 행동이 이어집니다."
+        "links": [
+          [
+            "씬을 유지하는 구조",
+            "https://github.com/mjoon31/ham-pocha/wiki/System-Architecture"
+          ],
+          [
+            "첫 영업일의 플레이 흐름",
+            "https://github.com/mjoon31/ham-pocha/wiki/First-Business-Day"
+          ]
+        ],
+        "text": "공통 시스템은 Main 씬에 두고, 집과 마을, 숲을 필요에 따라 불러옵니다.\n영업 중에는 마을과 포차 실내를 함께 유지합니다.\n카메라와 조작 대상을 바꿔도 조리 진행 상황과 손님, 직원의 행동이 이어집니다."
       },
       {
         "title": "공용 시계와 조리대별 상태",
-        "text": "경과 시간을 누적해 게임 시각을 계산하고, 야간 전투와 영업 마감에 같은 시계를 사용했습니다.\n조리대마다 선택 메뉴, 넣은 재료, 남은 시간을 따로 보관합니다.\n실내외는 냉장고 재고를 공유하고, 야외 화로는 시작과 예약 시 재료를 차감합니다."
+        "text": "경과 시간을 누적해 게임 시각을 계산하고, 야간 전투와 영업 마감에 같은 시계를 사용했습니다.\n조리대마다 선택 메뉴, 넣은 재료, 남은 시간을 따로 보관합니다.\n실내외는 냉장고 재고를 공유하고, 야외 화로는 시작과 예약 시 재료를 차감합니다.\n영업 회차마다 매출과 직원 수당을 따로 기록합니다.\n마감하면 수당을 뺀 금액을 한 번만 반영하고, 같은 날 다시 영업해도 새 회차로 구분합니다."
       },
       {
         "title": "레시피와 성장 데이터 연결",
-
-        "text": "재료, 조리 시간, 가격과 아이콘을 ScriptableObject로 관리합니다.\n조리 화면과 성장 화면은 같은 콘텐츠 정의를 참조합니다.\n실내 서빙 때 주문과 전달한 음식의 ID를 비교하고 정상 판매와 오배송을 구분합니다."
+        "text": "재료, 조리 시간, 가격과 아이콘을 ScriptableObject로 관리합니다.\n조리 화면과 성장 화면은 같은 콘텐츠 정의를 참조합니다.\n새로운 메뉴와 숲, 야시장, 직원 고용과 양손 사용을 해금하도록 연결했습니다.\n실내 서빙 때 주문과 전달한 음식의 ID를 비교하고 정상 판매와 오배송을 구분합니다."
+      },
+      {
+        "title": "직원의 작업 판단과 플레이어 개입",
+        "text": "직원은 주문을 받으면 보관대에 완성된 음식이 있는지, 이어서 조리할 음식이 있는지 확인합니다.\n필요한 재료는 보관대에서 먼저 찾고 부족하면 냉장고에서 가져옵니다.\n플레이어가 직접 재료를 넣고 진행 중인 주문은 보호하고, 도중에 음식을 가져가거나 메뉴를 바꾸면 바뀐 상태에서 다음 작업을 정합니다."
+      },
+      {
+        "title": "재료와 음식의 이동 관리",
+        "text": "가방, 냉장고, 조리대, 보관대와 캐릭터의 손을 서로 다른 보관 위치로 관리합니다.\n직원이 완성된 음식을 집는 순간 조리대를 비우고 음식은 직원의 운반품으로 옮깁니다.\n이동 중 저장하거나 마감해도 같은 음식이 두 곳에 남지 않도록 했습니다."
       },
       {
         "title": "숲 배치와 미니맵 좌표",
@@ -428,8 +461,12 @@ export const projects = [
         "text": "가구를 격자 좌표로 변환해 회전 뒤 점유할 칸이 비어 있는지 검사합니다.\n너비 우선 탐색으로 입구와 침대까지 길이 이어지는지 확인한 뒤 배치를 확정합니다."
       },
       {
+        "title": "햄스터 외형과 장착 관리",
+        "text": "털 색상과 무늬, 의상과 소품을 나누고 함께 착용할 수 없는 조합을 관리합니다.\n옷장 미리보기와 플레이 중인 햄스터는 같은 착용 정보를 사용합니다."
+      },
+      {
         "title": "계정별 저장과 위치 복원",
-        "text": "로컬 JSON 저장을 Firebase Authentication과 Cloud Firestore에 연결해 계정별 진행을 관리합니다.\n저장 ID로 씬에 배치된 대상을 찾아 주문, 숲의 수집 상태, 가구 위치와 회전을 복원합니다."
+        "text": "로컬 JSON 저장을 Firebase Authentication과 Cloud Firestore에 연결해 계정별 진행을 관리합니다.\n저장 ID로 씬에 배치된 대상을 찾아 주문, 숲의 수집 상태, 가구 위치와 회전을 복원합니다.\n직원의 고용 및 상태, 영업 정산 정보와 햄스터의 구매 및 착용 정보도 저장합니다."
       }
     ],
     "cardTags": [
@@ -584,7 +621,7 @@ export const skills = [
 
 export const experience = [
   {
-    "time": "2026.03 — 2026.09",
+    "time": "2026.03 ~ 2026.09",
     "type": "개인 프로젝트",
     "title": "슬라임키우기",
     "summary": "기획부터 전투, 성장, 게임 진행까지 단독 개발.",
