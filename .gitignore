@@ -1,8 +1,6 @@
 # 로컬 의존성·임시 검증 자료
 node_modules/
 .preview/
-.wrangler/
-.dev.vars*
 *.log
 coverage/
 playwright-report/

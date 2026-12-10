@@ -7,13 +7,8 @@ import { site } from '../content/portfolio.mjs';
 const root = fileURLToPath(new URL('../docs/', import.meta.url));
 const base = new URL(site.url).pathname;
 const port = Number(process.env.PORT || 4173);
-const mode = process.argv[2];
-const visits = ['--owner-preview', '--guest-preview'].includes(mode)
-  ? (await import('./visits-preview.mjs')).createPreview(port, mode === '--owner-preview')
-  : null;
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.pdf':'application/pdf','.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation','.mp4':'video/mp4','.webm':'video/webm','.xml':'application/xml','.txt':'text/plain; charset=utf-8'};
 const server=http.createServer(async(req,res)=>{
-  if (visits && req.url.startsWith('/visits/')) return visits(req, res);
   if (!['GET','HEAD'].includes(req.method)) {res.writeHead(405);res.end();return;}
   const send = async(file, code=200)=>{
     if(extname(file)==='.mp4'&&code===200){
@@ -34,9 +29,6 @@ const server=http.createServer(async(req,res)=>{
       return;
     }
     let bytes=await readFile(file);
-    if (visits && extname(file) === '.html') {
-      bytes = Buffer.from(bytes.toString('utf8').replace(/data-api="[^"]*"/, 'data-api="/visits"'));
-    }
     // 로컬 미리보기에서만 사용하는 JavaScript 없는 HTML 검증 모드.
     if(extname(file)==='.html' && new URL(req.url,'http://localhost').searchParams.has('nojs'))bytes=Buffer.from(bytes.toString('utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,''));
     res.writeHead(code,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});

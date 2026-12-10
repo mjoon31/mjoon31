@@ -272,16 +272,3 @@ button,input,select,textarea{font-family:var(--font)}
   font-weight: 600;
   word-break: keep-all;
 }
-
-#visit-counts:not([hidden]) {
-  display: block;
-  width: 100%;
-  max-width: var(--max);
-  margin: -38px auto 12px;
-  text-align: right;
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-  line-height: 26px;
-  color: var(--muted);
-}
-#visit-counts strong { color: var(--accent); font-weight: 650; }
