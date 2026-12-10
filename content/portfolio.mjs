@@ -350,17 +350,17 @@ export const projects = [
     "galleryTitle": "하이라이트 영상과 스크린샷",
     "highlightVideo": {
       "title": "45초 하이라이트",
-      "src": "assets/media/ham-pocha/store-45sec-full-frame-dec10.mp4",
+      "src": "assets/media/ham-pocha/store-45sec-web39-dec10.mp4",
       "poster": "assets/media/ham-pocha/store-45sec-full-frame-dec10.jpg"
     },
     "featureVideo": {
       "title": "플레이 소개 영상",
-      "src": "assets/media/ham-pocha/overview-5min-dec10.mp4",
+      "src": "assets/media/ham-pocha/overview-5min-web20-dec10.mp4",
       "poster": "assets/media/ham-pocha/overview-5min-dec10.jpg"
     },
     "technicalVideo": {
       "title": "기술 설명 영상",
-      "src": "assets/media/ham-pocha/techniques-5min-dec10.mp4",
+      "src": "assets/media/ham-pocha/techniques-5min-web20-dec10.mp4",
       "poster": "assets/media/ham-pocha/techniques-5min-dec10.jpg"
     },
     "cardDescription": "숲에서 재료를 모으고, 직접 요리하고 서빙하며 나만의 포차를 키우는 3D 경영 게임.",
