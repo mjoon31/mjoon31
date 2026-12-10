@@ -35,7 +35,7 @@ export const projects = [
     "platform": "Android",
     "engine": "Unity 2022.3.60f1",
     "language": "C#",
-    "developmentPeriod": "2026.03.18 — 2026.09.30",
+    "developmentPeriod": "2026.03.18 ~ 2026.09.30",
     "teamSize": "1명 | 개인 프로젝트",
     "cardTeamSize": "1인 개발 | 기획과 클라이언트 직접 구현",
     "role": "기획 | 게임플레이 시스템 | 클라이언트 개발",
