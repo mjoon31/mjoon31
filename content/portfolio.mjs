@@ -241,14 +241,14 @@ export const projects = [
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/05_OutdoorGrill-dec12.png",
+        "src": "assets/media/ham-pocha/05_OutdoorGrill-dec12-v2.png",
         "alt": "야시장 화로와 꼬치 진열대, 테이블이 보이는 화면",
         "caption": "야시장 꼬치 조리",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/06_HamsterWardrobe-dec12.png",
+        "src": "assets/media/ham-pocha/06_HamsterWardrobe-dec12-v2.png",
         "alt": "전신거울 옷장에서 햄스터의 착용 모습을 확인하는 화면",
         "caption": "햄스터 외형 꾸미기",
         "width": 1920,
