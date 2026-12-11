@@ -200,7 +200,7 @@ export const projects = [
       "Firebase",
       "URP"
     ],
-    "developmentPeriod": "2026.11.05 ~ 2026.12.10\n(스토어 출시 준비 중)",
+    "developmentPeriod": "2026.11.05 ~ 2026.12.12\n(스토어 출시 준비 중)",
     "teamSize": "개인 프로젝트 | AI 협업",
     "cardTeamSize": "1인 개발 | 게임 설계와 AI 협업 검수",
     "role": "게임 설계 | AI 작업 지시와 검수 | Android 실기기 테스트",
