@@ -213,56 +213,56 @@ export const projects = [
     "placeholder": false,
     "screenshots": [
       {
-        "src": "assets/media/ham-pocha/01_OpenForBusiness.png",
+        "src": "assets/media/ham-pocha/01_OpenForBusiness-dec12.png",
         "alt": "햄스터가 마을 포차에서 영업을 준비하는 화면",
         "caption": "포차 개점",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/02_CookToOrder.png",
+        "src": "assets/media/ham-pocha/02_CookToOrder-dec12.png",
         "alt": "실내 조리대에서 음식 재료와 조리 진행을 확인하는 화면",
         "caption": "주문에 맞춰 조리",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/03_ForestHarvest.png",
+        "src": "assets/media/ham-pocha/03_ForestHarvest-dec12.png",
         "alt": "계절 숲에서 채집 대상을 찾아 재료를 모으는 화면",
         "caption": "숲에서 재료 수집",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/04_NightHunt.png",
+        "src": "assets/media/ham-pocha/04_NightHunt-dec12.png",
         "alt": "밤 숲에서 공격을 예고하는 몬스터와 햄스터가 마주한 화면",
         "caption": "야간 몬스터 사냥",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/05_OutdoorGrill.png",
+        "src": "assets/media/ham-pocha/05_OutdoorGrill-dec12.png",
         "alt": "야시장 화로와 꼬치 진열대, 테이블이 보이는 화면",
         "caption": "야시장 꼬치 조리",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/06_HamsterWardrobe.png",
+        "src": "assets/media/ham-pocha/06_HamsterWardrobe-dec12.png",
         "alt": "전신거울 옷장에서 햄스터의 착용 모습을 확인하는 화면",
         "caption": "햄스터 외형 꾸미기",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/07_HomeDecor.png",
+        "src": "assets/media/ham-pocha/07_HomeDecor-dec12.png",
         "alt": "햄스터의 집에서 가구를 배치하는 화면",
         "caption": "집 꾸미기",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/media/ham-pocha/08_RecipeGrowth.png",
+        "src": "assets/media/ham-pocha/08_RecipeGrowth-dec12.png",
         "alt": "성장 화면에서 음식을 강화하고 새 레시피를 확인하는 화면",
         "caption": "레시피 강화",
         "width": 1920,
@@ -350,17 +350,17 @@ export const projects = [
     "galleryTitle": "하이라이트 영상과 스크린샷",
     "highlightVideo": {
       "title": "45초 하이라이트",
-      "src": "assets/media/ham-pocha/store-45sec-web39-dec10.mp4",
+      "src": "assets/media/ham-pocha/store-45sec-web-dec12.mp4",
       "poster": "assets/media/ham-pocha/store-45sec-full-frame-dec10.jpg"
     },
     "featureVideo": {
       "title": "플레이 소개 영상",
-      "src": "assets/media/ham-pocha/overview-5min-web20-dec10.mp4",
+      "src": "assets/media/ham-pocha/overview-5min-web-dec12.mp4",
       "poster": "assets/media/ham-pocha/overview-5min-dec10.jpg"
     },
     "technicalVideo": {
       "title": "기술 설명 영상",
-      "src": "assets/media/ham-pocha/techniques-5min-web20-dec10.mp4",
+      "src": "assets/media/ham-pocha/techniques-5min-web-dec12.mp4",
       "poster": "assets/media/ham-pocha/techniques-5min-dec10.jpg"
     },
     "cardDescription": "숲에서 재료를 모으고, 직접 요리하고 서빙하며 나만의 포차를 키우는 3D 경영 게임.",
