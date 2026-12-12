@@ -14,7 +14,7 @@ const out = resolve(root, 'docs');
 const assetVersion = {};
 const visitsApi = (process.env.VISITS_API || 'https://mjoon31-visits.mjoon31-website.workers.dev').replace(/\/$/, '');
 if (visitsApi && new URL(visitsApi).protocol !== 'https:') throw Error('VISITS_API must use HTTPS');
-for (const name of ['game-production-pipeline.css', 'site.css', 'site.js', 'visits.js', 'player.js', 'ham-pocha.css', 'ham-pocha.js']) assetVersion[name] = createHash('sha256').update(await readFile(resolve(out, 'assets', name))).digest('hex').slice(0,12);
+for (const name of ['ham-pocha-detail.css', 'game-production-pipeline.css', 'site.css', 'site.js', 'visits.js', 'player.js', 'ham-pocha.css', 'ham-pocha.js']) assetVersion[name] = createHash('sha256').update(await readFile(resolve(out, 'assets', name))).digest('hex').slice(0,12);
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines = value => e(value).replace(/(?<=[.!?])\s+/g, '<br>');
 const arrow = '<span aria-hidden="true">→</span>';
@@ -65,10 +65,10 @@ function header(prefix, detail) {
   return `${skip}<header class="site-header"><button class="menu-toggle" aria-label="메뉴 열기" aria-controls="primary-nav" aria-expanded="false" hidden><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="주 메뉴">${navItems.map(([id,title])=>`<a href="${prefix}#${id}">${title}</a>`).join('')}</nav></header>`;
 }
 
-function shell({title, description, route='', body, prefix='./', detail=false, image='assets/images/og-profile-dark.png', notFound=false, hamPochaAssets=false, pipelineAssets=false}) {
+function shell({title, description, route='', body, prefix='./', detail=false, image='assets/images/og-profile-dark.png', notFound=false, hamPochaAssets=false, pipelineAssets=false, hamDetail=false}) {
   const url = new URL(route, site.url).href;
   return `<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>${e(title)}</title><meta name="description" content="${e(description)}"><meta name="theme-color" content="#222831">${notFound?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${new URL(image, site.url).href}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg"><link rel="stylesheet" href="${prefix}assets/site.css?v=${assetVersion['site.css']}"><script src="${prefix}assets/site.js?v=${assetVersion['site.js']}" defer></script><script src="${prefix}assets/player.js?v=${assetVersion['player.js']}" defer></script>${hamPochaAssets ? `<link rel="stylesheet" href="${prefix}assets/ham-pocha.css?v=${assetVersion['ham-pocha.css']}"><script src="${prefix}assets/ham-pocha.js?v=${assetVersion['ham-pocha.js']}" defer></script>` : ''}${notFound ? '' : `<script src="${prefix}assets/visits.js?v=${assetVersion['visits.js']}" data-api="${e(visitsApi)}" defer></script>`}${detail ? '' : homeStyle}${pipelineAssets ? `<link rel="stylesheet" href="${prefix}assets/game-production-pipeline.css?v=${assetVersion['game-production-pipeline.css']}">` : ''}</head><body id="top" class="${detail ? 'detail-page' : 'home-page'}">${header(prefix,detail)}${body}</body></html>\n`;
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>${e(title)}</title><meta name="description" content="${e(description)}"><meta name="theme-color" content="#222831">${notFound?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${new URL(image, site.url).href}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg"><link rel="stylesheet" href="${prefix}assets/site.css?v=${assetVersion['site.css']}"><script src="${prefix}assets/site.js?v=${assetVersion['site.js']}" defer></script><script src="${prefix}assets/player.js?v=${assetVersion['player.js']}" defer></script>${hamPochaAssets ? `<link rel="stylesheet" href="${prefix}assets/ham-pocha.css?v=${assetVersion['ham-pocha.css']}"><script src="${prefix}assets/ham-pocha.js?v=${assetVersion['ham-pocha.js']}" defer></script>` : ''}${notFound ? '' : `<script src="${prefix}assets/visits.js?v=${assetVersion['visits.js']}" data-api="${e(visitsApi)}" defer></script>`}${detail ? '' : homeStyle}${pipelineAssets ? `<link rel="stylesheet" href="${prefix}assets/game-production-pipeline.css?v=${assetVersion['game-production-pipeline.css']}">` : ''}${hamDetail ? `<link rel="stylesheet" href="${prefix}assets/ham-pocha-detail.css?v=${assetVersion['ham-pocha-detail.css']}">` : ''}</head><body id="top" class="${detail ? 'detail-page' : 'home-page'}">${header(prefix,detail)}${body}</body></html>\n`;
 }
 
 function artwork(p,prefix){
@@ -165,10 +165,47 @@ function evidence(links) {
   return '<p class="case-links">' + items.join('') + '</p>';
 }
 
+function descriptionRows(entries, className = 'pp-rows') {
+  return `<dl class="${className}">${entries.map(([term, definition]) =>
+    `<div><dt>${e(term)}</dt><dd>${e(definition)}</dd></div>`
+  ).join('')}</dl>`;
+}
+
+function workflow(title, steps) {
+  return `<figure class="pp-flow"><figcaption>${e(title)}</figcaption><ol>${
+    steps.map(step => `<li>${e(step)}</li>`).join('')
+  }</ol></figure>`;
+}
+
+function gameplayTiles(project, prefix) {
+  const cards = project.gameplayContent.map(({ screenshot, title, text }) => {
+    const shot = project.screenshots[screenshot];
+    const src = prefix + e(shot.src);
+    return `<article>
+      <a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="${e(shot.caption)} 원본 보기">
+        <img src="${src}" width="1920" height="1080" alt="${e(shot.alt)}" loading="lazy" decoding="async">
+      </a>
+      <div><h3>${e(title)}</h3><p>${e(text)}</p></div>
+    </article>`;
+  });
+  return `<div class="tiles">${cards.join('')}</div>`;
+}
+
+function systemCards(systems, detailCopy) {
+  const [scene, ...others] = systems;
+  const cards = others.map(({title,text}, index) =>
+    `<div><dt><span>${String(index+2).padStart(2,'0')}</span>${e(title)}</dt><dd>${detailCopy(text)}</dd></div>`
+  );
+  return `<h3 class="scene-title"><span class="pp-label">01</span> ${e(scene.title)}</h3>
+    <p>${detailCopy(scene.text)}</p>${workflow(scene.flowTitle, scene.steps)}${evidence(scene.links)}
+    <dl class="pp-systems">${cards.join('')}</dl>`;
+}
+
+
 function caseExamples(groups, detailCopy) {
   const paragraphs = texts => texts.map(text => `<p>${detailCopy(text)}</p>`).join('');
   return groups.map(group => {
-    const cases = group.cases.map(item => {
+    const cases = group.cases.map((item, index) => {
       const table = item.table;
       const comparison = table ? `<div class="ai-case-table-wrap" role="region" aria-label="${e(table.caption)}" tabindex="0">
         <table class="ai-case-table">
@@ -177,7 +214,10 @@ function caseExamples(groups, detailCopy) {
           <tbody>${table.rows.map(([label, ...values]) => `<tr><th scope="row">${e(label)}</th>${values.map(value => `<td>${e(value)}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       </div>` : '';
-      return `<article><h4>${e(item.title)}</h4>${paragraphs(item.paragraphs)}${comparison}${paragraphs(item.after ?? [])}${evidence(item.links)}</article>`;
+      const content = item.comparison
+        ? paragraphs(item.paragraphs.slice(0,1)) + descriptionRows(item.comparison, 'pp-compare') + paragraphs(item.paragraphs.slice(1))
+        : workflow(item.flowTitle, item.steps) + paragraphs(item.paragraphs);
+      return `<article class="pp-case"><span class="pp-label">사례 ${index+1}</span><h4>${e(item.title)}</h4>${content}${comparison}${paragraphs(item.after ?? [])}${evidence(item.links)}</article>`;
     }).join('');
     return `<div class="ai-case-group"><h3>${e(group.title)}</h3>${cases}</div>`;
   }).join('');
@@ -193,14 +233,14 @@ function gameSections(p, prefix) {
     label: p.contributionsTocLabel ?? (p.caseGroups ? p.contributionsTitle : hasGameplayContent ? 'AI 협업과 작업 관리' : '담당 작업'),
     eyebrow: hasGameplayContent ? 'AI DEVELOPMENT WORKFLOW' : 'MY CONTRIBUTIONS',
     title: p.contributionsTitle,
-    body: p.caseGroups ? `<p>${detailCopy(p.contributionsNote)}</p>${caseExamples(p.caseGroups, detailCopy)}` : `<p>${detailCopy(p.contributionsNote)}</p><div class="contribution-list">${p.contributions.map((c,i)=>`<article><span class="contribution-index mono">0${i+1}</span><div>${c.stage&&c.stage!=='구현 이력'?`<span class="quiet-label">${e(c.stage)}</span>`:''}<h3>${e(c.title)}</h3><p>${detailCopy(c.text)}</p>${evidence(c.links)}</div></article>`).join('')}</div>`,
+    body: p.caseGroups ? `${descriptionRows(p.contributionsNote)}${caseExamples(p.caseGroups, detailCopy)}` : `<p>${detailCopy(p.contributionsNote)}</p><div class="contribution-list">${p.contributions.map((c,i)=>`<article><span class="contribution-index mono">0${i+1}</span><div>${c.stage&&c.stage!=='구현 이력'?`<span class="quiet-label">${e(c.stage)}</span>`:''}<h3>${e(c.title)}</h3><p>${detailCopy(c.text)}</p>${evidence(c.links)}</div></article>`).join('')}</div>`,
   };
   const systems = {
     id: 'systems',
-    label: hasGameplayContent ? '시스템 설계' : '핵심 시스템',
+    label: hasGameplayContent ? p.systemsTitle : '핵심 시스템',
     eyebrow: 'CORE SYSTEMS',
     title: p.systemsTitle ?? '플레이를 받치는 구조',
-    body: (hasGameplayContent ? '' : flow) + articles(p.systems) + optionalVideo(p.technicalVideo, prefix),
+    body: (hasGameplayContent ? systemCards(p.systems, detailCopy) : flow + articles(p.systems)) + optionalVideo(p.technicalVideo, prefix),
   };
   return [
     {
@@ -208,7 +248,7 @@ function gameSections(p, prefix) {
       label: hasGameplayContent ? '핵심 플레이' : '게임 개요',
       eyebrow: 'GAME OVERVIEW',
       title: hasGameplayContent ? '숲에서 포차까지, 햄스터의 하루' : '어떤 게임인가요?',
-      body: `<p class="lead">${hasGameplayContent ? detailCopy(p.overview) : lines(p.overview)}</p>${hasGameplayContent ? flow : `<ul class="feature-list">${p.features.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`}${hasGameplayContent ? '' : badges(p.tags)}${p.developmentFocus ? `<div class="development-focus"><h3>제작 시 가장 공들인 부분</h3><p>${p.developmentFocus.map(e).join('<br>')}</p></div>` : ''}`,
+      body: `<p class="lead">${hasGameplayContent ? detailCopy(p.overview) : lines(p.overview)}</p>${hasGameplayContent ? workflow(p.architectureLabel, p.flow) : `<ul class="feature-list">${p.features.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`}${hasGameplayContent ? '' : badges(p.tags)}${p.developmentFocus ? `<h3 class="pp-subhead">제작 시 가장 공들인 부분</h3>${descriptionRows(p.developmentFocus)}` : ''}`,
     },
     ...(p.highlightVideo || p.screenshots.length || p.videos?.length || p.fullVideo ? [{
       id: 'gameplay',
@@ -222,8 +262,14 @@ function gameSections(p, prefix) {
       label: '플레이 콘텐츠',
       eyebrow: 'GAMEPLAY CONTENT',
       title: '플레이 콘텐츠',
-      body: articles(p.gameplayContent),
-    }, systems, contributions] : [contributions, systems]),
+      body: gameplayTiles(p, prefix),
+    }, systems, {
+      id: 'sdk',
+      label: p.sdk.title,
+      eyebrow: 'EXTERNAL SERVICES',
+      title: p.sdk.title,
+      body: workflow(p.sdk.flowTitle, p.sdk.steps) + descriptionRows(p.sdk.rows),
+    }, contributions] : [contributions, systems]),
     ...(p.problem ? [{
       id: 'problem-solving',
       label: '개발과 문제 해결',
@@ -244,13 +290,14 @@ function gameSections(p, prefix) {
 function detail(p, index) {
   const prefix='../../';
   const isPipeline = p === pipeline;
-  const divider = isPipeline ? '|' : '/';
+  const hamDetail = p.slug === 'ham-pocha';
+  const divider = isPipeline || hamDetail ? '|' : '/';
   const other=projects.filter(x=>x.slug!==p.slug);
   const detailCopy = value => e(value).replaceAll('\n', '<br>');
   const sections = isPipeline ? pipelineSections(p, pathway, {e, ext, lines}) : gameSections(p, prefix);
   const sectionNumber = index => String(index + 1).padStart(2, '0');
   const iconCover = isPipeline || p.cardArtwork || p.cardIllustration;
-  return shell({title:`${p.title} - 김명준의 게임 개발 포트폴리오`,description:p.description,route:`projects/${p.slug}/`,prefix,detail:true,pipelineAssets:isPipeline,image:p.thumbnail,hamPochaAssets:Boolean(p.screenshots.length || p.videos?.length),body:`<main id="main" class="detail-main"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="../../#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">${e(p.title)}</span></nav><section class="project-hero" aria-labelledby="detail-title"><div class="detail-title-row hero-entry"><div><p class="eyebrow">PROJECT ${p.id} <span>${divider} ${e(p.subtitle)}</span></p><h1 id="detail-title">${e(p.title)}</h1><p class="detail-subtitle">${lines(p.description)}</p>${p.highlightVideo ? '<a class="detail-button ham-pocha-case-link" href="#contributions">AI 협업 사례 바로 보기 <span aria-hidden="true">↓</span></a>' : ''}</div>${p.showDetailStatus===false||p.statusKind==='history'?'':`<span class="status ${p.statusKind}"><i aria-hidden="true"></i>${e(p.status)}</span>`}</div><figure class="detail-cover hero-entry${iconCover?' detail-app-icon':''}${p.placeholder?' detail-placeholder':''}">${iconCover?`<img src="${prefix}${p.thumbnail}" alt="${e(p.thumbnailAlt)}" width="1254" height="1254">`:artwork(p,prefix)}<figcaption>${p.placeholder?e(p.title)+' 콘셉트 이미지':isPipeline?'파이프라인 아이콘':iconCover?'앱 아이콘':'게임 대표 화면'}</figcaption></figure><dl class="project-facts">${[[isPipeline?'분야':'장르',p.genre],['플랫폼',p.platform],['개발 기간',p.developmentPeriod],['개발 인원',p.teamSize],['담당 역할',p.role],['기술',[p.engine,p.language,...(p.additionalTechnologies||[])].join(' | ')]].map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${detailCopy(v)}</dd></div>`).join('')}</dl></section></div>
+  return shell({title:`${p.title} - 김명준의 게임 개발 포트폴리오`,description:p.description,route:`projects/${p.slug}/`,prefix,detail:true,pipelineAssets:isPipeline || hamDetail,hamDetail,image:p.thumbnail,hamPochaAssets:Boolean(p.screenshots.length || p.videos?.length),body:`<main id="main" class="detail-main"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="../../#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">${e(p.title)}</span></nav><section class="project-hero" aria-labelledby="detail-title"><div class="detail-title-row hero-entry"><div><p class="eyebrow">PROJECT ${p.id} <span>${divider} ${e(p.subtitle)}</span></p><h1 id="detail-title">${e(p.title)}</h1><p class="detail-subtitle">${lines(p.description)}</p>${p.highlightVideo ? '<a class="detail-button ham-pocha-case-link" href="#contributions">AI 협업 사례 바로 보기 <span aria-hidden="true">↓</span></a>' : ''}${p.storeUrl ? ' ' + ext(p.storeUrl, 'Google Play ↗', 'detail-button ham-pocha-case-link', false) : ''}</div>${p.showDetailStatus===false||p.statusKind==='history'?'':`<span class="status ${p.statusKind}"><i aria-hidden="true"></i>${e(p.status)}</span>`}</div><figure class="detail-cover hero-entry${iconCover?' detail-app-icon':''}${p.placeholder?' detail-placeholder':''}">${iconCover?`<img src="${prefix}${p.thumbnail}" alt="${e(p.thumbnailAlt)}" width="1254" height="1254">`:artwork(p,prefix)}<figcaption>${p.placeholder?e(p.title)+' 콘셉트 이미지':isPipeline?'파이프라인 아이콘':iconCover?'앱 아이콘':'게임 대표 화면'}</figcaption></figure><dl class="project-facts">${[[isPipeline?'분야':'장르',p.genre],['플랫폼',p.platform],['개발 기간',p.developmentPeriod],['개발 인원',p.teamSize],['담당 역할',p.role],['기술',[p.engine,p.language,...(p.additionalTechnologies||[])].join(' | ')]].map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${detailCopy(v)}</dd></div>`).join('')}</dl></section></div>
 <div class="detail-body container"><aside class="detail-toc"><p class="mono">IN THIS PROJECT</p><nav aria-label="프로젝트 목차">${sections.map(({id,label},i)=>`<a href="#${id}"><span>${sectionNumber(i)}</span>${label.includes('\n') ? `<div>${e(label).replaceAll('\n','<br>')}</div>` : e(label)}</a>`).join('')}</nav><a class="detail-button" href="../../#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a></aside><div class="detail-content">
 ${sections.map(({id,eyebrow,title,body},i) =>
   `<section id="${id}" class="detail-section reveal"><p class="eyebrow">${sectionNumber(i)} ${divider} ${eyebrow}</p><h2>${e(title)}</h2>${body}</section>`
