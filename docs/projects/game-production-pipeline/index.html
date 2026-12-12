@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>게임 제작 파이프라인 - 김명준의 게임 개발 포트폴리오</title><meta name="description" content="Codex와 기획, 구현, 검증을 나눠 진행하고 Unity에서 직접 플레이해 채택할 기능을 정합니다. 반복 작업은 공용 도구로 만들어 다음 게임에도 적용합니다."><meta name="theme-color" content="#222831"><link rel="canonical" href="https://mjoon31.github.io/mjoon31/projects/game-production-pipeline/"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="게임 제작 파이프라인 - 김명준의 게임 개발 포트폴리오"><meta property="og:description" content="Codex와 기획, 구현, 검증을 나눠 진행하고 Unity에서 직접 플레이해 채택할 기능을 정합니다. 반복 작업은 공용 도구로 만들어 다음 게임에도 적용합니다."><meta property="og:url" content="https://mjoon31.github.io/mjoon31/projects/game-production-pipeline/"><meta property="og:image" content="https://mjoon31.github.io/mjoon31/assets/images/game-production-pipeline.svg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg"><link rel="stylesheet" href="../../assets/site.css?v=df4279487c50"><script src="../../assets/site.js?v=6d684faa7cb9" defer></script><script src="../../assets/player.js?v=0b2a389abeb9" defer></script><script src="../../assets/visits.js?v=54f2856cfda8" data-api="https://mjoon31-visits.mjoon31-website.workers.dev" defer></script><link rel="stylesheet" href="../../assets/game-production-pipeline.css?v=6ef5c2c48698"></head><body id="top" class="detail-page"><a class="skip-link" href="#main">본문으로 바로 가기</a><header class="site-header"><button class="menu-toggle" aria-label="메뉴 열기" aria-controls="primary-nav" aria-expanded="false" hidden><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="주 메뉴"><a href="../../#about">소개</a><a href="../../#projects">프로젝트</a><a href="../../#skills">기술 역량</a><a href="../../#experience">개발 경험</a></nav></header><main id="main" class="detail-main"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="../../#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">게임 제작 파이프라인</span></nav><section class="project-hero" aria-labelledby="detail-title"><div class="detail-title-row hero-entry"><div><p class="eyebrow">PROJECT 04 <span>| Game Production Pipeline</span></p><h1 id="detail-title">게임 제작 파이프라인</h1><p class="detail-subtitle">Codex와 기획, 구현, 검증을 나눠 진행하고 Unity에서 직접 플레이해 채택할 기능을 정합니다.<br>반복 작업은 공용 도구로 만들어 다음 게임에도 적용합니다.</p></div></div><figure class="detail-cover hero-entry detail-app-icon"><img src="../../assets/images/game-production-pipeline.svg" alt="제작과 검증 경로를 연결한 게임 제작 파이프라인 아이콘" width="1254" height="1254"><figcaption>파이프라인 아이콘</figcaption></figure><dl class="project-facts"><div><dt>분야</dt><dd>AI 협업 | 개발 자동화</dd></div><div><dt>플랫폼</dt><dd>Windows | Unity Editor</dd></div><div><dt>개발 기간</dt><dd>2026.12</dd></div><div><dt>개발 인원</dt><dd>1명 | 개인 프로젝트</dd></div><div><dt>담당 역할</dt><dd>구조 설계 | AI 협업 관리 | Unity 검증</dd></div><div><dt>기술</dt><dd>Unity 2022.3.62f3 | C# | Codex</dd></div></dl></section></div>
+<div class="detail-body container"><aside class="detail-toc"><p class="mono">IN THIS PROJECT</p><nav aria-label="프로젝트 목차"><a href="#overview"><span>01</span>프로젝트 개요</a><a href="#workflow"><span>02</span>제작 과정</a><a href="#contributions"><span>03</span>담당 작업</a><a href="#systems"><span>04</span>핵심 시스템</a><a href="#problem-solving"><span>05</span>개발과 문제 해결</a><a href="#resources"><span>06</span>교육 및 자료</a></nav><a class="detail-button" href="../../#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a></aside><div class="detail-content">
+<section id="overview" class="detail-section reveal"><p class="eyebrow">01 | PROJECT OVERVIEW</p><h2>대화가 바뀌어도 이어지는 개발 절차</h2><p>햄포차를 만들 때 기능마다 별도 대화에서 Codex와 작업했습니다.<br>대화를 옮길 때마다 결정한 규칙과 남은 테스트를 다시 찾아야 했습니다.</p>
+        <p>그래서 작업을 맡기고, 이어받고, 다시 쓰는 기준을 정했습니다.</p>
+        <dl class="pp-rows pp-decisions"><div><dt>작업을 맡길 때</dt><dd>목표, 수정 범위, 완료 조건을 먼저 지정</dd></div><div><dt>다시 시작할 때</dt><dd>변경 파일과 테스트 결과를 대조해 남은 작업부터 재개</dd></div><div><dt>새 게임을 만들 때</dt><dd>이전 작품에서 만든 도구와 검증 절차를 골라 적용</dd></div></dl></section>
+<section id="workflow" class="detail-section reveal"><p class="eyebrow">02 | PRODUCTION WORKFLOW</p><h2>게임 리뷰에서 작품별 Unity 프로젝트까지</h2><figure class="pp-flow">
+    <figcaption>게임 제작 흐름</figcaption>
+    <ol><li>리뷰와 조사</li><li>초기 기획</li><li>Unity PoC</li><li>확장 기획</li><li>본 제작</li></ol>
+  </figure>
+        <dl class="pp-rows pp-production"><div><dt>리뷰 데이터</dt><dd>게임 구조와 콘텐츠, 재미를 느낀 순간을 기록합니다.<br>수익 모델과 이용자 평가를 분석해 블로그에 리뷰를 씁니다.<br>시장 조사와 아이디어도 출처별로 정리합니다.</dd></div><div><dt>PoC 검증</dt><dd>“언제 어떤 지점에서 더 재미있을까?”처럼 검증할 질문을 정합니다.<br>공용 Unity 프로젝트의 작품별 씬에서 한 판을 구현해 시험합니다.</dd></div><div><dt>작품별 개발</dt><dd>채택한 규칙을 데이터, UI 상태, 예외 처리와 테스트 조건으로 나눕니다.<br>별도 Unity 프로젝트에서 첫 콘텐츠를 만들고 변경한 규칙을 다시 시험합니다.</dd></div></dl>
+        <div class="case-links"><a class="small-link" href="https://mjoon31.tistory.com" target="_blank" rel="noopener noreferrer">게임 리뷰 블로그 보기 <span aria-hidden="true">→</span><span class="sr-only"> (새 탭)</span></a></div>
+        <figure class="pp-flow">
+    <figcaption>병행 작업 | 캐릭터 에셋 제작</figcaption>
+    <ol><li>ChatGPT 설정화</li><li>Blender 모델링</li><li>Unity 프리팹</li></ol>
+  </figure>
+        <p>캐릭터는 기획과 병행해 제작합니다.<br>설정화의 비율과 색상을 기준으로 메시를 만들고 Unity에서 머티리얼을 적용합니다.<br>일곱 방향의 프리뷰로 외형을 비교합니다.</p></section>
+<section id="contributions" class="detail-section reveal"><p class="eyebrow">03 | MY CONTRIBUTIONS</p><h2>Codex에 맡기는 일과 직접 결정하는 일</h2><p>작은 수정은 한 대화에서 마칩니다.<br>기획과 실제 동작을 대조할 때는 Codex에 세 가지 검토 역할을 맡깁니다.</p>
+        <figure class="pp-roles" aria-label="한 기능을 검토하는 과정">
+          <div class="pp-gate"><strong>개발자</strong>목표, 수정 권한, 완료 조건 지정</div>
+          <div class="pp-fork" aria-hidden="true"></div>
+          <dl><div><dt>기획</dt><dd>제안과 확정 규칙 구분</dd></div><div><dt>개발</dt><dd>실제 코드와 연결 상태 확인</dd></div><div><dt>QA</dt><dd>테스트에서 빠진 조건 확인</dd></div></dl>
+          <div class="pp-fork" aria-hidden="true"></div>
+          <div class="pp-gate"><strong>개발자</strong>결과 대조, 직접 플레이 후 채택 여부 결정</div>
+        </figure>
+        <p>직접 개발하는 작품에서는 제가 C# 코드와 씬을 구현합니다.<br>Codex에는 읽기 전용 검토와 테스트 제안만 맡깁니다.</p>
+        <h3 class="pp-subhead">프로젝트마다 Codex 스킬을 나눈 이유</h3>
+        <p>리뷰를 쓸 때는 출처를, Unity에서 기능을 만들 때는 실제 동작을 확인해야 합니다.<br>작업을 맡길 때마다 이 기준을 다시 설명하지 않도록 반복 절차를 스킬로 묶었습니다.</p>
+        <p>변경 사항 점검과 작업 인계는 공통으로 두고, 각 프로젝트에는 필요한 스킬만 추가했습니다.</p>
+        <dl class="pp-rows pp-skills"><div><dt>파이프라인 총괄</dt><dd>프로젝트별 역할 배정, 스킬 누락과 배포 상태 점검</dd></div><div><dt>게임 리뷰</dt><dd>플레이 기록과 조사 출처 대조, 블로그 원고 작성과 검수</dd></div><div><dt>게임 기획</dt><dd>핵심 선택과 한 판의 흐름 설계, 검증 조건 정리</dd></div><div><dt>Unity PoC</dt><dd>시제품 구현, 자동 플레이와 회귀 검사, 빌드 실행</dd></div><div><dt>캐릭터 에셋</dt><dd>설정화와 모델의 일관성 검수, Unity 등록 전 확인</dd></div><div><dt>에디터 도구</dt><dd>기존 기능 검색, 재사용할 도구 선택과 패키지 제작</dd></div></dl></section>
+<section id="systems" class="detail-section reveal"><p class="eyebrow">04 | CORE SYSTEMS</p><h2>여러 게임에 공통으로 쓰는 네 가지 시스템</h2><dl class="pp-systems"><div><dt><span>01</span>프로젝트 연동</dt><dd>선별한 리뷰와 조사 자료를 기획에 넘깁니다.<br>블로그 운영과 캐릭터 제작은 각각 독립적으로 진행합니다.</dd></div><div><dt><span>02</span>AI 작업 배정</dt><dd>총괄 에이전트가 선행 작업과 수정 권한을 확인합니다.<br>서로 독립적인 조사만 동시에 진행합니다.</dd></div><div><dt><span>03</span>검증과 인계</dt><dd>Unity의 에셋 검사, 플레이 모드, 빌드, 실행 결과를 남깁니다.<br>기획이 바뀌면 관련 기능을 다시 시험합니다.</dd></div><div><dt><span>04</span>공용 도구 관리</dt><dd>게임마다 다른 데이터와 프리팹은 각 작품에서 지정합니다.<br>공용 도구를 갱신해도 기존 게임에는 선택한 버전만 적용합니다.</dd></div></dl>
+        <h3 class="pp-subhead">공용 에디터 도구로 줄인 반복 작업</h3>
+        <p>햄포차에서 만든 도구를 따로 관리하고 새 게임에 필요한 기능만 골라 씁니다.</p>
+        <dl class="pp-rows pp-tools"><div><dt>씬 초기 구성</dt><dd>기존 배치를 유지하고 빠진 프리팹만 추가</dd></div><div><dt>콘텐츠 데이터</dt><dd>기준값과 다른 필드만 일괄 수정하고 오류 시 되돌리기</dd></div><div><dt>저장 ID</dt><dd>기존 ID는 유지하고 빈 항목과 선택한 복제본에만 발급</dd></div><div><dt>UI 편집</dt><dd>역할별 글꼴과 줄바꿈을 미리 보고 선택한 항목에만 적용</dd></div><div><dt>소품 그림자</dt><dd>수정한 대상만 다시 굽고 나머지 그림자는 유지</dd></div></dl></section>
+<section id="problem-solving" class="detail-section reveal"><p class="eyebrow">05 | DEVELOPMENT & PROBLEM SOLVING</p><h2>기획 변경, 중복 배치, 작업 중단에 대응한 방법</h2><article class="pp-case">
+    <div class="pp-label">01 | 변경 관리</div>
+    <h3>기획이 바뀌면 이전 검증 결과는 어떻게 처리할까?</h3>
+    <p>게임 규칙을 수정하면 이전 규칙으로 통과한 테스트를 그대로 믿기 어렵습니다.<br>기획, 구현, 검증을 순서대로 연결해 첫 단계를 다시 열었을 때의 상태를 확인했습니다.</p>
+    <dl class="pp-compare"><div><dt>변경 전</dt><dd>기존 규칙으로 검증 완료</dd><dd>세 단계 모두 완료</dd></div><div><dt>기획 재검토 시작</dt><dd>이전 결과는 이력에 보존</dd><dd>구현과 검증 모두 대기</dd></div></dl>
+    <p class="pp-verdict">기획에 직접 연결된 구현과 그 뒤의 검증까지 자동으로 대기 상태로 바뀌었습니다.<br>이전 테스트 기록은 남겨 두되 새 기획의 완료 근거에서는 제외했습니다.</p>
+    <small>2026.12.12 - 세 작업의 의존 관계를 확인한 격리 시험을 게임 제작 단계로 재구성</small>
+  </article><article class="pp-case">
+    <div class="pp-label">02 | 도구 재사용</div>
+    <h3>씬 배치 도구를 두 번 실행해도 소품은 한 개</h3>
+    <p>소품을 매번 새로 배치하면 중복이 생깁니다.<br>같은 씬과 부모 아래에 프리팹이 있는지 먼저 확인하고, 없을 때만 추가하도록 만들었습니다.</p>
+    <dl class="pp-compare"><div><dt>첫 실행</dt><dd>빠진 프리팹 1개</dd><dd>1개 배치</dd></div><div><dt>같은 조건으로 재실행</dt><dd>이미 배치된 프리팹 1개</dd><dd>추가 배치 0개</dd></div></dl>
+    <p class="pp-verdict">원본 게임 없이 새 Unity 프로젝트에서 확인했습니다.<br>씬을 저장하고 다시 열어도 직접 조정한 위치와 참조가 유지됐습니다.</p>
+    <small>2026.12.11 - Windows, Unity 2022.3.62f3에서 배포본과 개발본 각각 시험</small>
+  </article><article class="pp-case">
+    <div class="pp-label">03 | 작업 인계</div>
+    <h3>대화가 끊겨도 남은 테스트부터 재개</h3>
+    <p>기획 검토만 끝낸 상태에서 작업을 중단했습니다.<br>새 에이전트가 작업 기록만 보고 다음 할 일을 찾을 수 있는지 시험했습니다.</p>
+    <dl class="pp-compare"><div><dt>재개 직후</dt><dd>QA 결과 누락</dd><dd>인계 대기</dd></div><div><dt>테스트 완료 후</dt><dd>실행 근거 확인</dd><dd>인계 준비 완료</dd></div></dl>
+    <p class="pp-verdict">새 대화에서 남은 QA를 찾아 먼저 마쳤습니다.<br>테스트 결과를 기록하자 다음 작업이 준비 상태로 바뀌었습니다.</p>
+    <small>2026.12.12 - 작업 복원, 동시 저장, 기록 손상 등을 포함한 격리 시험 10건 통과</small>
+  </article><h3 class="pp-subhead">팀 프로젝트로 확장할 때</h3><p>현재 개인 프로젝트에서 사용하고 있습니다.<br>팀과 사내 환경은 가상 자료로만 시험했습니다.<br>실제 도입 시에는 허용된 AI 도구와 코드 리뷰 절차에 맞춰 한 기능부터 적용할 계획입니다.</p></section>
+<section id="resources" class="detail-section reveal"><p class="eyebrow">06 | PROJECT RESOURCES</p><h2>OpenAI Academy | Codex Pathway</h2><p>개발과 작업 인계를 효율적으로 관리하기 위해 Codex 트랙을 수료했습니다.</p>
+        <ol class="pp-courses"><li><h3 lang="en">Get Started with Codex</h3><p><time datetime="2026-12-10">2026.12.10 수료</time> - 코드 구조 파악, 버그 수정, 기능 구현</p></li><li><h3 lang="en">Extend Codex Workflows</h3><p><time datetime="2026-12-11">2026.12.11 수료</time> - 프로젝트별 Codex 설정과 반복 작업 자동화</p></li><li><h3 lang="en">Scale Codex Across Teams and Systems</h3><p><time datetime="2026-12-12">2026.12.12 수료</time> - 팀과 시스템 간 작업 조율, 권한 설정과 검토</p></li></ol>
+        <div class="resource-list"><a class="resource-link" href="https://oaiacademy.credential.net/4f9a2788-a271-4d18-aa24-e113ba09553d#acc.cxQ8UmaC" target="_blank" rel="noopener noreferrer">Build with AI - Codex Pathway 수료증 보기 <span aria-hidden="true">→</span><span class="sr-only"> (새 탭)</span></a></div></section>
+<section class="other-projects section"><div class="container"><div class="section-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>다른 게임 보러가기</h2></div><a class="small-link" href="../../#projects">전체 프로젝트</a></div><a class="next-project" href="../slime-raising/"><span class="mono">PREVIOUS PROJECT | 01</span><strong>슬라임키우기</strong><span aria-hidden="true">→</span></a><a class="next-project" href="../ham-pocha/"><span class="mono">PREVIOUS PROJECT | 02</span><strong>햄포차</strong><span aria-hidden="true">→</span></a><a class="next-project" href="../house-haulers/"><span class="mono">PREVIOUS PROJECT | 03</span><strong>하우스 홀러스</strong><span aria-hidden="true">→</span></a></div></section></div></div></main></body></html>

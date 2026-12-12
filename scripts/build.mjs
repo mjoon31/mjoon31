@@ -1,15 +1,20 @@
+import { pipelineSections } from './pipeline-sections.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { site, projects, skills, experience } from '../content/portfolio.mjs';
+import { pipeline, pipelineExperience, pathway } from '../content/game-production-pipeline.mjs';
+
+// 게임 목록과 하단의 다른 게임 링크에는 제작 도구를 포함하지 않습니다.
+const detailProjects = [...projects, pipeline];
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = resolve(root, 'docs');
 const assetVersion = {};
 const visitsApi = (process.env.VISITS_API || 'https://mjoon31-visits.mjoon31-website.workers.dev').replace(/\/$/, '');
 if (visitsApi && new URL(visitsApi).protocol !== 'https:') throw Error('VISITS_API must use HTTPS');
-for (const name of ['site.css', 'site.js', 'visits.js', 'player.js', 'ham-pocha.css', 'ham-pocha.js']) assetVersion[name] = createHash('sha256').update(await readFile(resolve(out, 'assets', name))).digest('hex').slice(0,12);
+for (const name of ['game-production-pipeline.css', 'site.css', 'site.js', 'visits.js', 'player.js', 'ham-pocha.css', 'ham-pocha.js']) assetVersion[name] = createHash('sha256').update(await readFile(resolve(out, 'assets', name))).digest('hex').slice(0,12);
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines = value => e(value).replace(/(?<=[.!?])\s+/g, '<br>');
 const arrow = '<span aria-hidden="true">→</span>';
@@ -32,6 +37,21 @@ const icon = (name, label = '', cls = '') => {
 const badges = values => values.length ? `<ul class="tags" aria-label="기술과 프로젝트 정보">${values.map(t=>`<li>${e(t)}</li>`).join('')}</ul>` : '';
 const tools = p => `<ul class="tool-icons" aria-label="개발 도구">${p.technologies.filter(name=>name!=='C#').map(name => {const label=name+((p.plannedTechnologies||[]).includes(name)?' | 도입 예정':'');return `<li title="${e(label)}">${icon(({Unity:'unity','C#':'csharp','Visual Studio':'visualstudio',Firebase:'firebase'})[name] || 'systems', label)}</li>`;}).join('')}</ul>`;
 const sectionHeading = (no, eyebrow, title, description = '') => `<div class="section-heading reveal"><div><p class="eyebrow"><span>${no}</span> ${eyebrow}</p><h2>${title}</h2></div>${description ? `<p class="section-description">${description}</p>` : ''}</div>`;
+// Match detail navigation type sizes while keeping the mobile home menu on one row.
+const homeStyle = `<style>
+.pipeline-card{display:flex;align-items:center;gap:18px;width:60%;margin:22px auto 0;padding:18px 22px;border:1px solid #44727b;border-radius:16px;background:#2a3843;color:var(--text)}
+.pipeline-card:is(:hover,:focus-visible){background:#304650;border-color:var(--accent)}
+.pipeline-card img{flex:none;width:60px;height:60px}
+.pipeline-card .mono{display:block;color:#83dbda;font-size:12px;line-height:1.5;letter-spacing:.075em}
+.pipeline-card strong{display:block;margin-top:3px;font-size:23px;line-height:1.35;letter-spacing:-.04em}
+.pipeline-card .pipeline-arrow{display:grid;place-items:center;margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;background:#1d303a;color:#83dbda;font-size:23px;line-height:1}
+@media(max-width:740px){.pipeline-card{width:100%;max-width:440px;gap:12px;padding:15px 16px}.pipeline-card img{width:46px;height:46px}.pipeline-card .mono{font-size:10px}.pipeline-card strong{font-size:clamp(16px,5vw,21px)}.pipeline-card .pipeline-arrow{width:30px;height:30px;font-size:18px}}
+.home-toc.detail-toc>.mono{font-size:15.18px}
+.home-toc.detail-toc nav a{font-size:15.4px}
+.home-toc.detail-toc nav a>span{font-size:13.2px}
+@media(max-width:600px){.home-toc.detail-toc nav a{font-size:14.3px}}
+@media(max-width:420px){.home-page .home-toc{padding-inline:3px}.home-toc nav a{padding-inline:clamp(1px,calc(10vw - 32px),8px);gap:3px}}
+</style>`;
 const navItems = [['about','소개'],['projects','프로젝트'],['skills','기술 역량'],['experience','개발 경험']];
 
 function header(prefix, detail) {
@@ -45,10 +65,10 @@ function header(prefix, detail) {
   return `${skip}<header class="site-header"><button class="menu-toggle" aria-label="메뉴 열기" aria-controls="primary-nav" aria-expanded="false" hidden><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="주 메뉴">${navItems.map(([id,title])=>`<a href="${prefix}#${id}">${title}</a>`).join('')}</nav></header>`;
 }
 
-function shell({title, description, route='', body, prefix='./', detail=false, image='assets/images/og-profile-dark.png', notFound=false, hamPochaAssets=false}) {
+function shell({title, description, route='', body, prefix='./', detail=false, image='assets/images/og-profile-dark.png', notFound=false, hamPochaAssets=false, pipelineAssets=false}) {
   const url = new URL(route, site.url).href;
   return `<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>${e(title)}</title><meta name="description" content="${e(description)}"><meta name="theme-color" content="#222831">${notFound?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${new URL(image, site.url).href}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg"><link rel="stylesheet" href="${prefix}assets/site.css?v=${assetVersion['site.css']}"><script src="${prefix}assets/site.js?v=${assetVersion['site.js']}" defer></script><script src="${prefix}assets/player.js?v=${assetVersion['player.js']}" defer></script>${hamPochaAssets ? `<link rel="stylesheet" href="${prefix}assets/ham-pocha.css?v=${assetVersion['ham-pocha.css']}"><script src="${prefix}assets/ham-pocha.js?v=${assetVersion['ham-pocha.js']}" defer></script>` : ''}${notFound ? '' : `<script src="${prefix}assets/visits.js?v=${assetVersion['visits.js']}" data-api="${e(visitsApi)}" defer></script>`}</head><body id="top" class="${detail ? 'detail-page' : 'home-page'}">${header(prefix,detail)}${body}</body></html>\n`;
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>${e(title)}</title><meta name="description" content="${e(description)}"><meta name="theme-color" content="#222831">${notFound?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${new URL(image, site.url).href}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg"><link rel="stylesheet" href="${prefix}assets/site.css?v=${assetVersion['site.css']}"><script src="${prefix}assets/site.js?v=${assetVersion['site.js']}" defer></script><script src="${prefix}assets/player.js?v=${assetVersion['player.js']}" defer></script>${hamPochaAssets ? `<link rel="stylesheet" href="${prefix}assets/ham-pocha.css?v=${assetVersion['ham-pocha.css']}"><script src="${prefix}assets/ham-pocha.js?v=${assetVersion['ham-pocha.js']}" defer></script>` : ''}${notFound ? '' : `<script src="${prefix}assets/visits.js?v=${assetVersion['visits.js']}" data-api="${e(visitsApi)}" defer></script>`}${detail ? '' : homeStyle}${pipelineAssets ? `<link rel="stylesheet" href="${prefix}assets/game-production-pipeline.css?v=${assetVersion['game-production-pipeline.css']}">` : ''}</head><body id="top" class="${detail ? 'detail-page' : 'home-page'}">${header(prefix,detail)}${body}</body></html>\n`;
 }
 
 function artwork(p,prefix){
@@ -65,9 +85,11 @@ function card(p, prefix='./') {
 
 function home() {
   return shell({title: `${site.name} - ${site.role}`, description: 'Unity와 C#으로 게임플레이 시스템을 설계하고 구현하는 김명준의 개인 포트폴리오.', body:`<main id="main"><section id="about" class="about-section" aria-labelledby="hero-title"><output id="visit-counts" hidden aria-label="방문 통계"></output><div class="about-panel"><h1 id="hero-title" class="hero-entry">${e(site.role)}</h1><div class="profile-row"><figure class="profile-picture hero-entry"><button type="button" class="profile-toggle" aria-label="${e(site.name)} 프로필 정보" aria-controls="profile-identity" aria-expanded="false"><img src="./${site.portrait}" alt="${e(site.portraitAlt)}" width="240" height="240"><span id="profile-identity" class="profile-overlay"><strong>${e(site.name)}</strong><span>${e(site.birthDate)}</span></span></button>${site.portraitPlaceholder ? '<figcaption>프로필 사진 준비 중</figcaption>' : ''}</figure><div class="profile-links hero-entry"><div class="profile-name">${e(site.name)} ${e(site.englishName)}</div><button type="button" class="email-copy" data-email="${e(site.email)}" aria-label="이메일 주소 복사: ${e(site.email)}"><span class="email-value">${e(site.email)}</span></button><a href="${e(site.github)}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (새 탭)</span></a><a href="${e(site.blog)}" target="_blank" rel="noopener noreferrer">Blog<span class="sr-only"> (새 탭)</span></a><a href="#projects">대표 프로젝트 보기</a><p id="email-copy-status" class="copy-status" role="status" aria-live="polite"></p></div></div><div class="about-copy hero-entry"><p><strong>${e(site.introduction)}</strong></p>${site.introductionDetails.map(text=>`<p>${e(text)}</p>`).join('')}</div></div></section>
-<section id="projects" class="section container" aria-labelledby="projects-heading"><h2 id="projects-heading" class="section-title reveal">프로젝트</h2><div class="project-grid">${projects.map(p=>card(p)).join('')}</div></section>
-<section id="skills" class="section container" aria-labelledby="skills-heading"><h2 id="skills-heading" class="section-title reveal">기술 역량</h2><div class="skills-grid">${skills.map(s=>`<article class="skill-item reveal${s.title.includes('Netcode for GameObjects')?' skill-expanded-title':''}"><h3>${icon(s.icon)}${e(s.title)}</h3><p>${s.text.split('\n').map(sentence=>`<span class="skill-sentence">${e(sentence)}</span>`).join('')}</p><a class="small-link" href="${e(s.url)}">적용 사례 보기 →</a></article>`).join('')}</div></section>
-<section id="experience" class="section experience-section container" aria-labelledby="experience-heading"><h2 id="experience-heading" class="section-title reveal">개발 경험</h2><div class="experience-list">${experience.map(x=>{const inner=`<span class="experience-time">${e(x.time)}</span><div><h3>${e(x.title)}<span>${e(x.type)}</span></h3><p>${e(x.summary || x.text).replaceAll('\n', '<br>')}</p></div><span class="experience-arrow" aria-hidden="true">→</span>`;return x.url?ext(x.url,inner,'experience-item reveal'):`<a class="experience-item reveal" href="./projects/${x.slug}/">${inner}</a>`;}).join('')}</div></section></main>`});
+<section id="projects" class="section container" aria-labelledby="projects-heading"><h2 id="projects-heading" class="section-title reveal">프로젝트</h2><div class="project-grid">${projects.map(p=>card(p)).join('')}</div>
+<a class="pipeline-card reveal" href="./projects/${pipeline.slug}/"><img src="./${e(pipeline.thumbnail)}" alt="" width="60" height="60"><span><span class="mono">DEVELOPMENT | ${pipeline.id}</span><strong>${e(pipeline.title)}</strong></span><span class="pipeline-arrow" aria-hidden="true">→</span></a></section>
+<section id="skills" class="section container" aria-labelledby="skills-heading"><h2 id="skills-heading" class="section-title reveal">기술 역량</h2><div class="skills-grid">${skills.map(s=>`<article class="skill-item reveal${s.title.includes('Netcode for GameObjects')?' skill-expanded-title':''}"><h3>${icon(s.icon)}${e(s.title)}</h3><p>${s.text.split('\n').map(sentence=>`<span class="skill-sentence">${e(sentence)}</span>`).join('')}</p><a class="small-link" href="${e(s.url)}">적용 사례 보기 →</a></article>`).join('')}
+<article class="skill-item reveal" style="grid-column:1/-1"><h3>${icon('systems')}Codex | Unity</h3><p><span class="skill-sentence">Codex와 Unity를 연동한 게임 제작 파이프라인 설계</span><span class="skill-sentence">게임 기획부터 기능 구현, 플레이 검증까지 연결</span><span class="skill-sentence">공용 에디터 도구로 반복 작업 자동화</span></p><a class="small-link" href="./projects/${pipeline.slug}/#systems">적용 사례 보기 →</a></article></div></section>
+<section id="experience" class="section experience-section container" aria-labelledby="experience-heading"><h2 id="experience-heading" class="section-title reveal">개발 경험</h2><div class="experience-list">${[...experience, pipelineExperience, pathway].map(x=>{const inner=`<span class="experience-time">${e(x.time)}</span><div><h3>${e(x.title)}<span>${e(x.type)}</span></h3><p>${e(x.summary || x.text).replaceAll('\n', '<br>')}</p></div><span class="experience-arrow" aria-hidden="true">→</span>`;return x.url?ext(x.url,inner,'experience-item reveal'):`<a class="experience-item reveal" href="./projects/${x.slug}/">${inner}</a>`;}).join('')}</div></section></main>`});
 }
 
 
@@ -161,9 +183,7 @@ function caseExamples(groups, detailCopy) {
   }).join('');
 }
 
-function detail(p, index) {
-  const prefix='../../';
-  const other=projects.filter(x=>x.slug!==p.slug);
+function gameSections(p, prefix) {
   const hasGameplayContent = Boolean(p.gameplayContent?.length);
   const detailCopy = value => e(value).replaceAll('\n', '<br>');
   const flow = `<div class="flow-diagram" role="group" aria-label="${e(p.architectureLabel)}"><p class="mono">${e(p.architectureLabel)}</p><ol>${p.flow.map(t=>`<li>${e(t)}</li>`).join('')}</ol></div>`;
@@ -182,7 +202,7 @@ function detail(p, index) {
     title: p.systemsTitle ?? '플레이를 받치는 구조',
     body: (hasGameplayContent ? '' : flow) + articles(p.systems) + optionalVideo(p.technicalVideo, prefix),
   };
-  const sections = [
+  return [
     {
       id: 'overview',
       label: hasGameplayContent ? '핵심 플레이' : '게임 개요',
@@ -219,19 +239,28 @@ function detail(p, index) {
       body: `<div class="resource-list">${p.githubUrl?`<a class="resource-link" href="${e(p.githubUrl)}" target="_blank" rel="noopener noreferrer">${icon('github')} GitHub Repository<span class="sr-only"> (새 탭)</span></a>`:'<p>게임 코드 비공개</p>'}${projectResources(p,prefix)}`,
     },
   ];
+}
+
+function detail(p, index) {
+  const prefix='../../';
+  const isPipeline = p === pipeline;
+  const divider = isPipeline ? '|' : '/';
+  const other=projects.filter(x=>x.slug!==p.slug);
+  const detailCopy = value => e(value).replaceAll('\n', '<br>');
+  const sections = isPipeline ? pipelineSections(p, pathway, {e, ext, lines}) : gameSections(p, prefix);
   const sectionNumber = index => String(index + 1).padStart(2, '0');
-  const iconCover = p.cardArtwork || p.cardIllustration;
-  return shell({title:`${p.title} - 김명준의 게임 개발 포트폴리오`,description:p.description,route:`projects/${p.slug}/`,prefix,detail:true,image:p.thumbnail,hamPochaAssets:Boolean(p.screenshots.length || p.videos?.length),body:`<main id="main" class="detail-main"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="../../#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">${e(p.title)}</span></nav><section class="project-hero" aria-labelledby="detail-title"><div class="detail-title-row hero-entry"><div><p class="eyebrow">PROJECT ${p.id} <span>/ ${e(p.subtitle)}</span></p><h1 id="detail-title">${e(p.title)}</h1><p class="detail-subtitle">${lines(p.description)}</p>${p.highlightVideo ? '<a class="detail-button ham-pocha-case-link" href="#contributions">AI 협업 사례 바로 보기 <span aria-hidden="true">↓</span></a>' : ''}</div>${p.showDetailStatus===false||p.statusKind==='history'?'':`<span class="status ${p.statusKind}"><i aria-hidden="true"></i>${e(p.status)}</span>`}</div><figure class="detail-cover hero-entry${iconCover?' detail-app-icon':''}${p.placeholder?' detail-placeholder':''}">${iconCover?`<img src="${prefix}${p.thumbnail}" alt="${e(p.thumbnailAlt)}" width="1254" height="1254">`:artwork(p,prefix)}<figcaption>${p.placeholder?e(p.title)+' 콘셉트 이미지':iconCover?'앱 아이콘':'게임 대표 화면'}</figcaption></figure><dl class="project-facts">${[['장르',p.genre],['플랫폼',p.platform],['개발 기간',p.developmentPeriod],['개발 인원',p.teamSize],['담당 역할',p.role],['기술',[p.engine,p.language,...(p.additionalTechnologies||[])].join(' | ')]].map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${detailCopy(v)}</dd></div>`).join('')}</dl></section></div>
+  const iconCover = isPipeline || p.cardArtwork || p.cardIllustration;
+  return shell({title:`${p.title} - 김명준의 게임 개발 포트폴리오`,description:p.description,route:`projects/${p.slug}/`,prefix,detail:true,pipelineAssets:isPipeline,image:p.thumbnail,hamPochaAssets:Boolean(p.screenshots.length || p.videos?.length),body:`<main id="main" class="detail-main"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="../../#projects">프로젝트</a><span aria-hidden="true">/</span><span aria-current="page">${e(p.title)}</span></nav><section class="project-hero" aria-labelledby="detail-title"><div class="detail-title-row hero-entry"><div><p class="eyebrow">PROJECT ${p.id} <span>${divider} ${e(p.subtitle)}</span></p><h1 id="detail-title">${e(p.title)}</h1><p class="detail-subtitle">${lines(p.description)}</p>${p.highlightVideo ? '<a class="detail-button ham-pocha-case-link" href="#contributions">AI 협업 사례 바로 보기 <span aria-hidden="true">↓</span></a>' : ''}</div>${p.showDetailStatus===false||p.statusKind==='history'?'':`<span class="status ${p.statusKind}"><i aria-hidden="true"></i>${e(p.status)}</span>`}</div><figure class="detail-cover hero-entry${iconCover?' detail-app-icon':''}${p.placeholder?' detail-placeholder':''}">${iconCover?`<img src="${prefix}${p.thumbnail}" alt="${e(p.thumbnailAlt)}" width="1254" height="1254">`:artwork(p,prefix)}<figcaption>${p.placeholder?e(p.title)+' 콘셉트 이미지':isPipeline?'파이프라인 아이콘':iconCover?'앱 아이콘':'게임 대표 화면'}</figcaption></figure><dl class="project-facts">${[[isPipeline?'분야':'장르',p.genre],['플랫폼',p.platform],['개발 기간',p.developmentPeriod],['개발 인원',p.teamSize],['담당 역할',p.role],['기술',[p.engine,p.language,...(p.additionalTechnologies||[])].join(' | ')]].map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${detailCopy(v)}</dd></div>`).join('')}</dl></section></div>
 <div class="detail-body container"><aside class="detail-toc"><p class="mono">IN THIS PROJECT</p><nav aria-label="프로젝트 목차">${sections.map(({id,label},i)=>`<a href="#${id}"><span>${sectionNumber(i)}</span>${label.includes('\n') ? `<div>${e(label).replaceAll('\n','<br>')}</div>` : e(label)}</a>`).join('')}</nav><a class="detail-button" href="../../#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a></aside><div class="detail-content">
 ${sections.map(({id,eyebrow,title,body},i) =>
-  `<section id="${id}" class="detail-section reveal"><p class="eyebrow">${sectionNumber(i)} / ${eyebrow}</p><h2>${e(title)}</h2>${body}</section>`
+  `<section id="${id}" class="detail-section reveal"><p class="eyebrow">${sectionNumber(i)} ${divider} ${eyebrow}</p><h2>${e(title)}</h2>${body}</section>`
 ).join('\n')}
-<section class="other-projects section"><div class="container"><div class="section-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>다른 게임 보러가기</h2></div><a class="small-link" href="../../#projects">전체 프로젝트</a></div>${other.map(x=>`<a class="next-project" href="../${x.slug}/"><span class="mono">${projects.indexOf(x)>index?'NEXT':'PREVIOUS'} PROJECT / ${x.id}</span><strong>${e(x.title)}</strong><span aria-hidden="true">→</span></a>`).join('')}</div></section></div></div></main>`});
+<section class="other-projects section"><div class="container"><div class="section-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>다른 게임 보러가기</h2></div><a class="small-link" href="../../#projects">전체 프로젝트</a></div>${other.map(x=>`<a class="next-project" href="../${x.slug}/"><span class="mono">${projects.indexOf(x)>index?'NEXT':'PREVIOUS'} PROJECT ${divider} ${x.id}</span><strong>${e(x.title)}</strong><span aria-hidden="true">→</span></a>`).join('')}</div></section></div></div></main>`});
 }
 
 await mkdir(out, {recursive:true});
 await writeFile(resolve(out,'index.html'),home());
-for (const [i,p] of projects.entries()) {
+for (const [i,p] of detailProjects.entries()) {
   await mkdir(resolve(out,'projects',p.slug),{recursive:true});
   await writeFile(resolve(out,'projects',p.slug,'index.html'),detail(p,i));
 }
@@ -240,5 +269,5 @@ const notFoundPrefix = new URL(site.url).pathname;
 await writeFile(resolve(out,'404.html'),shell({title:'페이지를 찾을 수 없습니다 - 김명준',description:'요청한 페이지를 찾을 수 없습니다.',notFound:true,prefix:notFoundPrefix,detail:true,body:`<main id="main" class="not-found container"><p class="eyebrow">404 / LOST IN THE LEVEL</p><h1>잠시, 다른 길로<br>오셨네요<span class="period">.</span></h1><p>주소가 바뀌었거나 존재하지 않는 페이지입니다.</p><a class="button button-dark" href="${notFoundPrefix}#projects">프로젝트로 돌아가기 →</a></main>`}));
 await writeFile(resolve(out,'.nojekyll'),'');
 await writeFile(resolve(out,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
-await writeFile(resolve(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['',...projects.map(p=>`projects/${p.slug}/`)].map(p=>`<url><loc>${new URL(p,site.url).href}</loc></url>`).join('')}</urlset>\n`);
-console.log(`정적 HTML 생성 완료: 메인 + 프로젝트 ${projects.length}개 + 404`);
+await writeFile(resolve(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['',...detailProjects.map(p=>`projects/${p.slug}/`)].map(p=>`<url><loc>${new URL(p,site.url).href}</loc></url>`).join('')}</urlset>\n`);
+console.log(`정적 HTML 생성 완료: 메인 + 프로젝트 ${detailProjects.length}개 + 404`);
