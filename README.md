@@ -72,7 +72,9 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 
 `Unity` `C#` `Android` `URP` `Firebase`
 
-**개인 프로젝트 | AI 협업** | **개발 기간** 2026.11.05 ~ 2026.12.12 | **출시 준비 중**
+**개인 프로젝트 | AI 협업** | **개발 기간** 2026.11.05 ~ 2026.12.12 | **정식 출시**
+
+2026.12.12 Google Play 정식 출시 | [Google Play 스토어](https://play.google.com/store/apps/details?id=com.mjoon31.hampocha&hl=ko&gl=KR)
 
 <br clear="left" />
 
