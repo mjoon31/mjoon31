@@ -738,7 +738,7 @@ export const skills = [
     "text": "기능별 책임 분리와 게임 상태 관리\n이벤트 처리와 오브젝트 풀링 구현"
   },
   {
-    "title": "NGO (Netcode for GameObjects), Steam P2P",
+    "title": "NGO, Steam P2P",
     "icon": "network",
     "url": "./projects/house-haulers/#contributions",
     "text": "Steam 로비 연동과 멀티플레이 환경 구축\nPC 2대에서 캐릭터 동작 동기화 검증"
