@@ -111,8 +111,8 @@ button.pp-photos:is(:hover,:focus-visible) { outline:2px solid var(--mint); outl
   .pp-zoom { padding:12px; width:96vw; }
   .pp-zoom .pp-photos { gap:4px; }
 }
-.pp-production>div { align-items:center; }
-.pp-production dt { text-align:center; }
+.pp-production>div,.pp-extensions>div { align-items:center; }
+.pp-production dt,.pp-extensions dt { text-align:center; }
 .pp-case { scroll-margin-top:78px; }
 .pp-doc { color:inherit; }
 .pp-doc:is(:hover,:focus-visible) { text-decoration:underline; }
