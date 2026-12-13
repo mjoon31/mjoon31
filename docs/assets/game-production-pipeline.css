@@ -113,18 +113,10 @@ button.pp-photos:is(:hover,:focus-visible) { outline:2px solid var(--mint); outl
 }
 .pp-production>div { align-items:center; }
 .pp-production dt { text-align:center; }
-.pp-photos>.pp-id-chart { display:grid; grid-template-columns:auto 1fr 1fr; gap:3px; align-items:center; padding:7px 4px; border-radius:7px; background:#18202a; color:#e3eaf1; font-size:11px; line-height:1.8; }
-.pp-id-chart span:nth-child(-n+3) { color:#99b4c4; }
-.pp-id-chart code { font:11px/1.9 Consolas,monospace; background:#303d4a; border-radius:3px; }
-.pp-id-chart code:last-child { color:#91f6da; background:#1c504a; }
-.pp-id-zoom { width:min(96vw,600px); }
-.pp-id-zoom .pp-photos { flex-direction:column; }
-.pp-id-zoom .pp-photos>span { width:100%; }
-.pp-id-zoom .pp-photos img { height:auto; }
-@container (max-width:640px) {
-  .pp-production>div { gap:9px; }
-  .pp-photos>.pp-id-chart,.pp-id-chart code { font-size:13px; }
-}
+.pp-case { scroll-margin-top:78px; }
+.pp-doc { color:inherit; }
+.pp-doc:is(:hover,:focus-visible) { text-decoration:underline; }
+.pp-tools dt,.pp-case h3,.pp-case small,.pp-compare dd,.pp-zoom figcaption { word-break:keep-all; }
 @media(max-width:540px) {
-  .pp-zoom:not(.pp-id-zoom) .pp-photos>span:only-child { width:100%; }
+  .pp-zoom .pp-photos>span:only-child { width:100%; }
 }
