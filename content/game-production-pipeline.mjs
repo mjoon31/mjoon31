@@ -115,6 +115,6 @@ export const pipelineExperience = {
   time: pipeline.developmentPeriod,
   title: pipeline.title,
   type: '개인 개발 | 구조 설계',
-  summary: 'AI 작업 배정과 검증 절차 설계, 공용 에디터 도구로 반복 작업 자동화.',
+  summary: '프로젝트별 AI 작업 배정과 검증 절차 설계, 공용 에디터 도구로 반복 작업 자동화.',
   slug: pipeline.slug,
 };

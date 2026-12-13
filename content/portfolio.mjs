@@ -12,10 +12,10 @@ export const site = {
   "youtube": "https://www.youtube.com/@hipebbles",
   "url": "https://mjoon31.github.io/mjoon31/",
   "verifiedOn": "2026-11-06",
-  "introduction": "Unity와 C#을 기반으로 게임 개발 역량을 쌓아가고 있는 신입 개발자입니다.",
+  "introduction": "Unity와 C#으로 모바일 게임을 직접 설계하고 출시한 신입 클라이언트 개발자입니다.",
   "introductionDetails": [
-    "개인 모바일 게임 제작 경험을 바탕으로 현재는 온라인 협동 게임을 개발하고 있습니다.",
-    "문제를 분석하고 직접 해결하며 더 나은 코드와 게임플레이를 고민하는 개발을 지향합니다."
+    "1인 개발에 이어 현재는 2인 팀에서 Steam 협동 게임의 클라이언트와 네트워크를 담당합니다.",
+    "반복 작업은 에디터 도구로 자동화하고, AI와 함께 구현한 기능은 직접 플레이하며 검증합니다."
   ],
   "approach": "문제를 분석하고, 직접 구현하고, 검증하며 개선합니다. AI를 학습과 개발의 협업 도구로 활용하며 코드의 동작과 개선 이유를 이해하는 데 집중합니다.",
   "source": "https://github.com/mjoon31/mjoon31/blob/main/README.md"
@@ -729,25 +729,25 @@ export const skills = [
     "title": "Unity",
     "icon": "unity",
     "url": "https://github.com/mjoon31/slime-raising/blob/main/Assets/02_Scripts/Scene%20Manager/SceneLoading.cs",
-    "text": "캐릭터 제어, UI, 비동기 씬 전환\nScriptableObject, 오브젝트 풀링"
+    "text": "게임플레이 구현, 비동기 씬 전환\n프리팹 관리와 에디터 도구 제작"
   },
   {
     "title": "C#",
     "icon": "csharp",
     "url": "https://github.com/mjoon31/slime-raising/wiki/07-Patterns-and-Code#상태-변경과-자료구조",
-    "text": "객체지향 설계, 상태 관리, 이벤트 처리\n자료구조, 알고리즘"
+    "text": "기능별 책임 분리와 게임 상태 관리\n이벤트 처리와 오브젝트 풀링 구현"
   },
   {
     "title": "NGO (Netcode for GameObjects), Steam P2P",
     "icon": "network",
     "url": "./projects/house-haulers/#contributions",
-    "text": "Steamworks.NET 연동, 로비 관리\n캐릭터 이동과 애니메이션 동기화"
+    "text": "Steam 로비 연동과 멀티플레이 환경 구축\nPC 2대에서 캐릭터 동작 동기화 검증"
   },
   {
     "title": "이해와 검증",
     "icon": "spark",
     "url": "https://github.com/mjoon31/gamedev-lab/blob/main/09_%EC%B2%B4%EB%A0%A5%20%EC%83%81%ED%83%9C%EC%99%80%20%EB%B3%80%EA%B2%BD%20%EC%95%8C%EB%A6%BC%20%EC%8B%A4%EC%8A%B5%20(2026-11-20)/03_%EC%B2%B4%EB%A0%A5%EB%B3%80%EA%B2%BD%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%B0%9C%ED%96%89.md",
-    "text": "AI 협업, 코드 자동 채점\nUnity 프로파일링, Android 실기기 테스트"
+    "text": "문제 재현과 원인 분석, 수정 후 재검증\nUnity Profiler 활용, Android 실기기 테스트"
   }
 ];
 
@@ -756,7 +756,7 @@ export const experience = [
     "time": "2026.03 ~ 2026.09",
     "type": "개인 프로젝트",
     "title": "슬라임키우기",
-    "summary": "기획부터 전투, 성장, 게임 진행까지 단독 개발.",
+    "summary": "오브젝트 풀링으로 몬스터와 피해량 표시를 재사용해 전투 중 반복 생성 감소.",
     "text": "기획부터 게임플레이, UI, 사운드, 로컬라이제이션, 데이터 저장까지. 하나의 게임 흐름을 단독으로 연결한 경험입니다.",
     "slug": "slime-raising"
   },
@@ -764,7 +764,7 @@ export const experience = [
     "time": "2026.11 ~ 2026.12",
     "type": "개인 프로젝트 | AI 협업",
     "title": "햄포차",
-    "summary": "포차 경영 시스템 설계부터 AI 협업과 실기기 검수까지.",
+    "summary": "게임 기획과 경영 시스템 설계부터 AI 협업을 통한 구현, Android 실기기 검증과 정식 출시까지 전 과정 주도.",
     "text": "게임과 포차 운영 규칙을 설계하고 AI와 함께 구현했습니다. Android 실기기에서 플레이와 저장 복원을 확인하고 Unity Profiler로 지역 전환 구간을 측정했습니다.",
     "slug": "ham-pocha"
   },
@@ -772,7 +772,7 @@ export const experience = [
     "time": "개발 진행 중",
     "type": "팀 프로젝트",
     "title": "하우스 홀러스",
-    "summary": "2인 팀으로 만드는 3인 온라인 협동 게임.",
+    "summary": "Steam P2P 연동 후 PC 2대에서 로비 접속과 캐릭터 이동, 점프 동기화 확인.",
     "text": "2인 팀으로 3인 온라인 협동 게임을 개발하고 있습니다. 캐릭터 상호작용과 멀티플레이, 집의 협동 시스템을 담당 영역으로 두고 있습니다.",
     "slug": "house-haulers"
   },
@@ -780,7 +780,7 @@ export const experience = [
     "time": "지속 학습",
     "type": "개인 학습",
     "title": "GameDev Lab",
-    "summary": "직접 구현하고 검증하며 기록하는 게임 개발 학습.",
+    "summary": "Unity와 C#의 핵심 원리를 직접 구현하고 자동 채점으로 발견한 오류와 해결 과정을 기록.",
     "text": "AI를 활용한 로컬 학습 플랫폼을 구축하고, 문제 분석, 코드 구현, 자동 채점, 오류 분석, GitHub 기록으로 이어지는 학습 과정을 운영합니다.",
     "url": "https://github.com/mjoon31/gamedev-lab"
   }
