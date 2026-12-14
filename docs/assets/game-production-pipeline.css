@@ -120,3 +120,8 @@ button.pp-photos:is(:hover,:focus-visible) { outline:2px solid var(--mint); outl
 @media(max-width:540px) {
   .pp-zoom .pp-photos>span:only-child { width:100%; }
 }
+
+#shadow-regression p:is(.qa-role,.qa-step){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;line-height:1.7;margin-block:0}
+#shadow-regression p.qa-role{margin-top:1em}
+#shadow-regression p.qa-step{margin-top:.4em}
+#shadow-regression p.qa-step:last-of-type{margin-bottom:1em}

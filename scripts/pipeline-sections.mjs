@@ -17,7 +17,7 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
     const photos = tool.pictures.map(([file,label]) =>
       `<span><img src="../../assets/media/pipeline/${e(file)}.png" alt="${e(tool.name)} - ${e(label)}" width="${dimensions[file][0]}" height="${dimensions[file][1]}" loading="lazy">${tool.pictures.length>1?`<span>${e(label)}</span>`:''}</span>`
     ).join('');
-    return `<div><dt>${wiki('Unity-Editor-Tools#'+tool.anchor,tool.name,'pp-doc')}</dt><dd>${lines(tool.text)}</dd>
+    return `<div><dt>${wiki('Unity-Editor-Tools#'+tool.anchor,tool.name,'pp-doc')}</dt><dd>${lines(tool.text)}${tool.caseId ? `<br><a class="small-link" href="#${e(tool.caseId)}">그림자 변경 검증 보기 <span aria-hidden="true">↓</span></a>` : ""}</dd>
       <dd class="pp-media">
         <button class="pp-photos" popovertarget="${id}" aria-label="${e(tool.name)} 확대">${photos}</button>
         <figure id="${id}" class="pp-zoom" popover aria-label="${e(tool.name)}">
@@ -33,11 +33,12 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
   const cases = p.cases.map(item=>`<article class="pp-case" id="${e(item.id)}">
     <div class="pp-label">${e(item.label)}</div>
     <h3>${e(item.title)}</h3>
-    <p>${lines(item.issue)}</p>
+    ${Array.isArray(item.issue) ? item.issue.map(text => `<p>${e(text)}</p>`).join('') : `<p>${lines(item.issue)}</p>`}
     <dl class="pp-compare">${item.compare.map(([step,action,outcome])=>
       `<div><dt>${e(step)}</dt><dd>${e(action)}</dd><dd>${e(outcome)}</dd></div>`).join('')}</dl>
-    <p>${lines(item.result)}</p>
-    <small><strong>${e(item.scope)}</strong> - ${e(item.environment)}</small>${item.wiki ? `<div class="case-links">${wiki(item.wiki,"공용 PoC 시험 기록 보기")}</div>` : ""}
+    <p>${item.review ? e(item.result) : lines(item.result)}</p>${item.review ? `
+    <p class="qa-role"><strong>${e(item.review[0])}</strong></p>${item.review.slice(1).map(text => `<p class="qa-step">${e(text)}</p>`).join('')}` : ''}
+    <small><strong>${e(item.scope)}</strong>${item.review ? '　' : ' - '}${e(item.environment).replaceAll('\n','<br>')}</small>${item.wiki ? `<div class="case-links">${wiki(item.wiki,"공용 PoC 시험 기록 보기")}</div>` : ""}
   </article>`).join('');
   return [
     {
@@ -95,7 +96,9 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
         ${cases}
         <small class="pp-hint">병렬 작업과 모의 인계 - 검증 자료 연결 예정</small>
         <h3 class="pp-subhead">팀 프로젝트로 확장할 때</h3>
-        <p>팀의 AI 사용 권한과 코드 리뷰 절차에 맞춰 한 기능부터 적용할 계획입니다.<br>실제 팀에서의 작업 시간과 재작업 횟수는 아직 측정하지 않았습니다.</p>`,
+        <p>개발 초기에는 기본 동작을, 본 개발에서는 수정한 기능과 연결된 동작까지 확인합니다.<br>출시 준비 단계에는 공용 코드나 프로젝트 구조를 바꿀 때 별도 승인을 받도록 설계했습니다.</p>
+        <p>모의 시험에서는 필수 검사나 기기별 확인 기록이 빠지면 승인을 보류하고, 수정 후에도 같은 검사에 실패하면 작업을 중단하는 절차를 확인했습니다.</p>
+        <p>실제 팀에서는 AI 사용 권한과 코드 리뷰 절차에 맞춰 한 기능부터 적용할 계획입니다.<br>같은 문제가 다시 발생한 횟수와 재검수 시간을 적용 전후로 비교할 예정입니다.</p>`,
     },
     {
       id: 'resources', label: '교육 및 자료', eyebrow: 'PROJECT RESOURCES',

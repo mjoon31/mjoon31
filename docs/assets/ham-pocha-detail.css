@@ -48,3 +48,9 @@
 @media (max-width:600px) {
   .detail-section:has(+ .detail-section) { margin-bottom:96px; }
 }
+
+#token-handoff .token-sample{margin:16px 0;padding:12px 16px;border:1px solid #536674;border-radius:8px}
+#token-handoff summary{font-weight:650;cursor:pointer;word-break:keep-all}
+#token-handoff .token-sample p{margin-top:12px}
+#token-handoff .token-sample[open] .ai-case-table-wrap{margin-top:15px}
+#token-handoff{scroll-margin-top:90px}

@@ -162,13 +162,15 @@ function landscapeGameplay(p, prefix) {
 
 function evidence(links) {
   if (!links?.length) return '';
-  const items = links.map(([label,url]) => ext(url,e(label),'small-link'));
+  const items = links.map(([label,url]) => url.startsWith('../')
+    ? `<a class="small-link" href="${e(url)}">${e(label)} ${arrow}</a>`
+    : ext(url,e(label),'small-link'));
   return '<p class="case-links">' + items.join('') + '</p>';
 }
 
 function descriptionRows(entries, className = 'pp-rows') {
-  return `<dl class="${className}">${entries.map(([term, definition]) =>
-    `<div><dt>${e(term)}</dt><dd>${e(definition)}</dd></div>`
+  return `<dl class="${className}">${entries.map(([term, ...definitions]) =>
+    `<div><dt>${e(term)}</dt>${definitions.map(value => `<dd>${e(value)}</dd>`).join('')}</div>`
   ).join('')}</dl>`;
 }
 
@@ -204,7 +206,7 @@ function systemCards(systems, detailCopy) {
 
 
 function caseExamples(groups, detailCopy) {
-  const paragraphs = texts => texts.map(text => `<p>${detailCopy(text)}</p>`).join('');
+  const paragraphs = texts => texts.map(text => `<p>${detailCopy(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('');
   return groups.map(group => {
     const cases = group.cases.map((item, index) => {
       const table = item.table;
@@ -215,10 +217,14 @@ function caseExamples(groups, detailCopy) {
           <tbody>${table.rows.map(([label, ...values]) => `<tr><th scope="row">${e(label)}</th>${values.map(value => `<td>${e(value)}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       </div>` : '';
+      const split = item.comparisonAfter ?? 1;
       const content = item.comparison
-        ? paragraphs(item.paragraphs.slice(0,1)) + descriptionRows(item.comparison, 'pp-compare') + paragraphs(item.paragraphs.slice(1))
+        ? paragraphs(item.paragraphs.slice(0, split)) + descriptionRows(item.comparison, 'pp-compare') + paragraphs(item.paragraphs.slice(split))
         : workflow(item.flowTitle, item.steps) + paragraphs(item.paragraphs);
-      return `<article class="pp-case"><span class="pp-label">사례 ${index+1}</span><h4>${e(item.title)}</h4>${content}${comparison}${paragraphs(item.after ?? [])}${evidence(item.links)}</article>`;
+      const sample = item.summary
+        ? `<details class="token-sample"><summary>${e(item.summary)}</summary><p>${e(item.sample)}</p>${comparison}<p>${e(item.limits)}</p></details>`
+        : comparison;
+      return `<article class="pp-case"${item.id ? ` id="${e(item.id)}"` : ''}><span class="pp-label">사례 ${index+1}</span><h4>${e(item.title)}</h4>${content}${paragraphs(item.after ?? [])}${sample}${evidence(item.links)}</article>`;
     }).join('');
     return `<div class="ai-case-group"><h3>${e(group.title)}</h3>${cases}</div>`;
   }).join('');
