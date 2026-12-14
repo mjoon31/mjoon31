@@ -242,7 +242,5 @@ Unity와 C# 기반 게임 클라이언트 개발 역량을 강화하기 위해 �
 <p>
   <a href="mailto:xxmj96@gmail.com"><kbd>Email</kbd></a>
   <a href="https://mjoon31.github.io/mjoon31"><kbd>Website</kbd></a>
-  <a href="https://github.com/mjoon31"><kbd>GitHub</kbd></a>
   <a href="https://mjoon31.tistory.com"><kbd>Blog</kbd></a>
-  <a href="https://soyuverve.itch.io"><kbd>itch.io</kbd></a>
 </p>
