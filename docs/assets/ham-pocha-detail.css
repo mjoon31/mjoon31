@@ -9,6 +9,7 @@
 .detail-section .pp-rows { padding:0; }
 .detail-section .pp-rows > div { align-items:center; }
 .detail-section .pp-rows dd { text-wrap:pretty; }
+#overview .pp-subhead + .pp-rows dd { white-space:pre-line; }
 .detail-section#sdk .pp-rows > div { grid-template-columns:174px 1fr; }
 .detail-section .pp-systems dd { text-wrap:pretty; }
 .detail-section .pp-systems dt { color:#f4f7fa; line-height:1.5; }
