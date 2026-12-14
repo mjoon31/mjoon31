@@ -165,12 +165,6 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 - **공용 에디터 도구** | 반복 작업을 자동화하는 기능을 독립적인 도구로 분리하고 필요한 도구만 선택해 재사용
 - **작업 인계와 버전 관리** | 변경 파일과 검증 결과를 대조해 작업 재개 시 다시 시험할 항목을 구분
 
-**개발 및 검증 사례**
-
-- **병렬 작업** | 격리된 Unity 프로젝트에서 작업 범위를 분리하고 통합 후 기존 오브젝트와 데이터 연결 유지 확인
-- **공용 PoC** | 두 게임을 하나의 Windows 빌드에서 실행하고 Unity 플레이 모드에서 저장과 복원 검증
-- **공용 에디터 도구** | 햄포차에서 제작한 카메라 프리뷰, 그림자, 색상과 카툰화, 페이드, 격자 배치 기능을 공용 도구로 분리
-
 **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/game-production-pipeline/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/game-dev-pipeline-public)** | **[개발 위키](https://github.com/mjoon31/game-dev-pipeline-public/wiki)** | **[검증 기록](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Validation)** | **[공용 에디터 도구](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Unity-Editor-Tools)**
 
 ---
