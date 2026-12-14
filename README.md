@@ -1,28 +1,31 @@
 # 김명준 Myoungjoon Kim | Unity Client Developer
 
-### 👋 About Me
+### About Me
 
 Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니다.
 
 개인 모바일 게임 개발 경험을 바탕으로, 현재는 **NGO와 Steam P2P를 활용한 온라인 협동 게임**을 개발하고 있습니다.
 
-🌐 **[My Website](https://mjoon31.github.io/mjoon31/)** | **[대표 프로젝트 보기](https://mjoon31.github.io/mjoon31/#projects)**
+**Codex와 Unity를 연동한 게임 제작 파이프라인**을 구축하고, 프로젝트를 진행하며 반복되는 개발 작업을 공용 에디터 도구로 자동화하고 있습니다.
+
+**[My Website](https://mjoon31.github.io/mjoon31/)** | **[대표 프로젝트 보기](https://mjoon31.github.io/mjoon31/#projects)**
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Category | Technologies |
 |---|---|
 | Engine | Unity 2022.3 LTS |
 | Language | C# |
-| Networking | NGO(Netcode for GameObjects), Steamworks.NET |
+| Networking | NGO, Steamworks.NET |
 | Backend | Firebase |
-
+| AI Collaboration | OpenAI Codex, Unity MCP |
+| Development Tools | Unity Editor Scripting |
 
 ---
 
-## 🎮 Projects
+## Projects
 
 <img src="https://raw.githubusercontent.com/mjoon31/slime-raising/main/Assets/04_Images/Sprites/UI/Icon/AppIcon.png"
      alt="슬라임키우기 앱 아이콘"
@@ -132,23 +135,109 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 
 ---
 
-## 📚 Learning & Development Log
+<img src="docs/assets/images/game-production-pipeline.svg" alt="게임 제작 파이프라인 아이콘" width="140" align="left" />
 
-### GameDev Lab
+### 04. 게임 제작 파이프라인 | Game Production Pipeline
 
-**AI를 활용해 자체 구축한 로컬 학습 플랫폼**을 기반으로 Unity와 C# 게임 클라이언트 개발 역량을 강화하는 개인 학습 프로젝트입니다.
+**담당 역할** | 개인 개발 | 파이프라인 구조 설계, AI 협업 관리, 개발 자동화 및 검증
 
-게임 개발에 필요한 핵심 개념과 실무형 문제를 체계적으로 학습하기 위해 **문제 분석 → 코드 구현 → 자동 채점 → 오류 분석 및 개선 → GitHub 기록**으로 이어지는 학습 프로세스를 설계했습니다.
+**AI 기반 게임 제작 및 개발 자동화**
 
-**대표 학습 기록**
-- C# 객체지향 설계, 자료구조, 알고리즘 문제 풀이
-- 자동 채점에서 실패한 조건 분석, 코드 수정 및 재검증
+`Unity 2022.3.62f3` `C#` `Codex` `Unity MCP`
 
-**[GameDev Lab GitHub 저장소 보기](https://github.com/mjoon31/gamedev-lab)**
+**개인 프로젝트** | **개발 기간** 2026.12 ~
+
+<br clear="left" />
+
+게임 리뷰와 시장 조사에서 얻은 아이디어를 기획과 Unity 개발에 활용하고, 여러 프로젝트에서 만든 도구와 검증 절차를 재사용하기 위해 구축한 게임 제작 파이프라인입니다.
+
+프로젝트별로 Codex의 역할과 작업 절차를 정하고, 각 제작 단계를 독립적으로 운영하거나 하나의 흐름으로 연결할 수 있도록 설계했습니다.
+
+**게임 제작 흐름**
+
+게임 리뷰 및 조사 → 초기 기획 → Unity PoC 검증 → 확장 기획 → 작품별 Unity 프로젝트 제작
+
+**주요 구현**
+
+- **프로젝트 연동** | 게임 리뷰, 기획, 캐릭터와 공용 에셋 제작, PoC와 본 제작을 단계별로 연결
+- **AI 협업 관리** | 프로젝트별 Codex 스킬 구성, 작업 범위와 권한 지정, 역할별 독립 검토
+- **개발 자동화** | Unity 컴파일, 에셋, 플레이 모드, 빌드 및 실행 검증 절차 구성
+- **공용 에디터 도구** | 반복 작업을 자동화하는 기능을 독립적인 도구로 분리하고 필요한 도구만 선택해 재사용
+- **작업 인계와 버전 관리** | 변경 파일과 검증 결과를 대조해 작업 재개 시 다시 시험할 항목을 구분
+
+**개발 및 검증 사례**
+
+- **병렬 작업** | 격리된 Unity 프로젝트에서 작업 범위를 분리하고 통합 후 기존 오브젝트와 데이터 연결 유지 확인
+- **공용 PoC** | 두 게임을 하나의 Windows 빌드에서 실행하고 Unity 플레이 모드에서 저장과 복원 검증
+- **공용 에디터 도구** | 햄포차에서 제작한 카메라 프리뷰, 그림자, 색상과 카툰화, 페이드, 격자 배치 기능을 공용 도구로 분리
+
+**[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/game-production-pipeline/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/game-dev-pipeline-public)** | **[개발 위키](https://github.com/mjoon31/game-dev-pipeline-public/wiki)** | **[검증 기록](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Validation)** | **[공용 에디터 도구](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Unity-Editor-Tools)**
 
 ---
 
-## 📫 Contact
+## Learning & Development Log
+
+### GameDev Lab
+
+**AI를 활용해 자체 구축한 게임 개발 학습 플랫폼**
+
+Unity와 C# 기반 게임 클라이언트 개발 역량을 강화하기 위해 개인 학습 플랫폼을 구축하고 운영하고 있습니다.
+
+게임 개발에 필요한 개념을 학습하고, 실제 게임에서 쓰이는 기능을 난이도별로 직접 구현하며 문제 해결 능력을 기르고 있습니다.
+
+**학습 프로세스**
+
+개념 학습 → 문제 분석 → 직접 구현 → 자동 채점 → 오류 분석 및 개선 → GitHub 기록
+
+**주요 학습 영역**
+
+- C# 객체지향 설계, 자료구조 및 알고리즘
+- 캐릭터 상태, 인벤토리, 장비, 퀘스트 등 게임 시스템 구현
+- 이벤트 처리, 상태 전환 및 예외 상황 관리
+- 기존 코드 분석, 오류 원인 추적 및 리팩터링
+
+**[GameDev Lab 저장소](https://github.com/mjoon31/gamedev-lab)** | **[대표 풀이](https://github.com/mjoon31/gamedev-lab#대표-풀이)** | **[학습 플랫폼 화면](https://github.com/mjoon31/gamedev-lab#학습-화면)**
+
+---
+
+### OpenAI Academy | Codex Pathway
+
+**AI 기반 개발 자동화와 협업 프로세스 학습**
+
+효율적인 개발 환경을 구축하고 여러 프로젝트를 체계적으로 관리하기 위해 OpenAI Academy의 Codex 트랙을 수료했습니다.
+
+학습한 내용을 게임 제작 파이프라인에 적용해 프로젝트별 AI 작업 절차와 역할 분담, 자동 검증 및 작업 인계 구조를 설계했습니다.
+
+| 수료일 | 교육 과정 | 주요 학습 내용 |
+|---|---|---|
+| 2026.12.10 | Get Started with Codex | 코드 분석, 기능 구현, 오류 수정 |
+| 2026.12.11 | Extend Codex Workflows | 프로젝트별 설정, 반복 작업 자동화 |
+| 2026.12.12 | Scale Codex Across Teams and Systems | 역할 분담, 권한 관리, 협업 체계 |
+
+**[Codex Pathway 수료증](https://oaiacademy.credential.net/4f9a2788-a271-4d18-aa24-e113ba09553d#acc.cxQ8UmaC)** | **[학습 내용 적용 프로젝트](https://mjoon31.github.io/mjoon31/projects/game-production-pipeline/)**
+
+---
+
+### Game Research & Review
+
+**게임 플레이 경험을 기반으로 한 게임 분석과 기획 자료 축적**
+
+다양한 장르의 게임을 직접 플레이하며 게임의 핵심 구조와 재미 요소를 분석하고 블로그에 리뷰를 작성하고 있습니다.
+
+플레이 경험과 시장 조사, 이용자 평가를 함께 기록하고 새로운 게임을 기획할 때 참고할 수 있도록 자료를 정리하고 있습니다.
+
+**주요 분석 영역**
+
+- 핵심 게임 플레이와 반복 구조
+- 성장 시스템, 콘텐츠 구성 및 동기 부여 요소
+- 수익 모델과 이용자 평가
+- 게임별 차별점과 신규 기획 아이디어
+
+**[게임 리뷰 블로그](https://mjoon31.tistory.com/)** | **[게임 기획 및 제작 과정](https://mjoon31.github.io/mjoon31/projects/game-production-pipeline/#workflow)**
+
+---
+
+## Contact
 
 <p>
   <a href="mailto:xxmj96@gmail.com"><kbd>Email</kbd></a>
