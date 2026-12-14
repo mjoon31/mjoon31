@@ -93,12 +93,7 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
       id:'problem-solving', label:'개발과 문제 해결', eyebrow:'DEVELOPMENT & PROBLEM SOLVING',
       title:'Codex와 작업을 나누고 결과를 확인하는 방법',
       body:`<p>기능을 나눠 만들 때는 누가 어떤 파일을 수정할지 정합니다.<br>구현 후에는 게임별로 동작을 확인하고 다음 작업에 필요한 테스트 기록을 남깁니다.</p>
-        ${cases}
-        <small class="pp-hint">병렬 작업과 모의 인계 - 검증 자료 연결 예정</small>
-        <h3 class="pp-subhead">팀 프로젝트로 확장할 때</h3>
-        <p>개발 초기에는 기본 동작을, 본 개발에서는 수정한 기능과 연결된 동작까지 확인합니다.<br>출시 준비 단계에는 공용 코드나 프로젝트 구조를 바꿀 때 별도 승인을 받도록 설계했습니다.</p>
-        <p>모의 시험에서는 필수 검사나 기기별 확인 기록이 빠지면 승인을 보류하고, 수정 후에도 같은 검사에 실패하면 작업을 중단하는 절차를 확인했습니다.</p>
-        <p>실제 팀에서는 AI 사용 권한과 코드 리뷰 절차에 맞춰 한 기능부터 적용할 계획입니다.<br>같은 문제가 다시 발생한 횟수와 재검수 시간을 적용 전후로 비교할 예정입니다.</p>`,
+        ${cases}`,
     },
     {
       id: 'resources', label: '교육 및 자료', eyebrow: 'PROJECT RESOURCES',
