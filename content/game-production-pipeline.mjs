@@ -281,7 +281,7 @@ export const pipeline = {
     {
       "id": "shadow-regression",
       "wiki": "Shadow-Regression",
-      "wikiLabel": "그림자 변경 범위와 회귀 검증 근거 보기",
+      "wikiLabel": "수정 범위와 회귀 검증 보기",
       "label": "04 | 변경 범위 검증",
       "title": "AI의 수정 범위 통제와 기존 기능의 회귀 방지",
       "issue": [

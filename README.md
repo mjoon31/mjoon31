@@ -160,10 +160,14 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 **주요 구현**
 
 - **프로젝트 연동** | 게임 리뷰, 기획, 캐릭터와 공용 에셋 제작, PoC와 본 제작을 단계별로 연결
-- **AI 협업 관리** | 프로젝트별 Codex 스킬 구성, 작업 범위와 권한 지정, 역할별 독립 검토
+- **AI 협업 관리** | 프로젝트별 Codex 스킬 구성과 역할별 작업 권한 설정
+- **[변경 범위 통제](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Shadow-Regression)** | 공용 코드와 에셋의 참조 관계를 분석해 수정 범위와 보호 대상 지정
+- **[독립 QA](https://github.com/mjoon31/game-dev-pipeline-public/wiki/AI-Collaboration)** | 별도 대화에서 요청과 실행 기록을 대조하고 주요 기능은 격리 환경에서 재현
 - **개발 자동화** | Unity 컴파일, 에셋, 플레이 모드, 빌드 및 실행 검증 절차 구성
 - **공용 에디터 도구** | 반복 작업을 자동화하는 기능을 독립적인 도구로 분리하고 필요한 도구만 선택해 재사용
 - **작업 인계와 버전 관리** | 변경 파일과 검증 결과를 대조해 작업 재개 시 다시 시험할 항목을 구분
+
+팀 프로젝트에서는 기존 협업 방식을 먼저 익히고, 필요할 때 동료들과 상의해 일부 절차를 활용하려 합니다.
 
 **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/game-production-pipeline/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/game-dev-pipeline-public)** | **[개발 위키](https://github.com/mjoon31/game-dev-pipeline-public/wiki)** | **[검증 기록](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Validation)** | **[공용 에디터 도구](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Unity-Editor-Tools)**
 
