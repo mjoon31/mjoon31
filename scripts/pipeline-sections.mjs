@@ -38,7 +38,7 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
       `<div><dt>${e(step)}</dt><dd>${e(action)}</dd><dd>${e(outcome)}</dd></div>`).join('')}</dl>
     <p>${item.review ? e(item.result) : lines(item.result)}</p>${item.review ? `
     <p class="qa-role"><strong>${e(item.review[0])}</strong></p>${item.review.slice(1).map(text => `<p class="qa-step">${e(text)}</p>`).join('')}` : ''}
-    <small><strong>${e(item.scope)}</strong>${item.review ? '　' : ' - '}${e(item.environment).replaceAll('\n','<br>')}</small>${item.wiki ? `<div class="case-links">${wiki(item.wiki,"공용 PoC 시험 기록 보기")}</div>` : ""}
+    <small><strong>${e(item.scope)}</strong>${item.review ? '　' : ' - '}${e(item.environment).replaceAll('\n','<br>')}</small>${item.wiki ? `<div class="case-links">${wiki(item.wiki,item.wikiLabel ?? "공용 PoC 시험 기록 보기")}</div>` : ""}
   </article>`).join('');
   return [
     {

@@ -442,6 +442,10 @@ export const projects = [
             ],
             "links": [
               [
+                "햄포차 그림자 오류와 해결 과정 보기",
+                "https://github.com/mjoon31/ham-pocha/wiki/Tree-Shadow-Fix"
+              ],
+              [
                 "파이프라인 검증 사례 보기",
                 "../game-production-pipeline/#shadow-regression"
               ]
