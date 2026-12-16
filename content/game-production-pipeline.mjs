@@ -22,7 +22,7 @@ export const pipeline = {
   description: "Codex와 기획, 구현, 검증을 나눠 진행하고 Unity에서 직접 플레이해 채택할 기능을 정합니다. 반복 작업은 공용 도구로 만들어 다음 게임에도 적용합니다.",
   genre: 'AI 협업 | 개발 자동화',
   platform: 'Windows | Unity Editor',
-  developmentPeriod: '2026.12',
+  developmentPeriod: '2026.12.12 ~ 2026.12.16',
   teamSize: '1명 | 개인 프로젝트',
   role: '구조 설계 | AI 협업 관리 | Unity 검증',
   engine: 'Unity 2022.3.62f3',
