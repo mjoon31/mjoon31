@@ -775,9 +775,11 @@ export const skills = [
   }
 ];
 
+const projectPeriod = slug => projects.find(project => project.slug === slug).developmentPeriod.split('\n')[0];
+
 export const experience = [
   {
-    "time": "2026.03 ~ 2026.09",
+    "time": projectPeriod("slime-raising"),
     "type": "개인 프로젝트",
     "title": "슬라임키우기",
     "summary": "모바일 RPG 기획부터 전투, 성장, 저장 시스템 구현까지 단독 개발.",
@@ -785,7 +787,7 @@ export const experience = [
     "slug": "slime-raising"
   },
   {
-    "time": "2026.11 ~ 2026.12",
+    "time": projectPeriod("ham-pocha"),
     "type": "개인 프로젝트 | AI 협업",
     "title": "햄포차",
     "summary": "게임 기획과 시스템 설계부터 AI 활용을 통한 구현, Android 검증과 정식 출시까지 전 과정 주도.",
