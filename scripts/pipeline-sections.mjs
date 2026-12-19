@@ -12,12 +12,12 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
     'truck-before': [512,512], 'truck-after': [512,512],
     covered: [1008,720], fade: [1008,720], grid: [810,615], shadow: [966,700],
   };
-  const editorTools = p.tools.map(tool=>{
+  const examples = (items, page, diagram=false) => items.map(tool=>{
     const id = 'tool-photo-'+tool.anchor;
     const photos = tool.pictures.map(([file,label]) =>
-      `<span><img src="../../assets/media/pipeline/${e(file)}.png" alt="${e(tool.name)} - ${e(label)}" width="${dimensions[file][0]}" height="${dimensions[file][1]}" loading="lazy">${tool.pictures.length>1?`<span>${e(label)}</span>`:''}</span>`
+      `<span><img src="../../assets/media/pipeline/${e(file)}.${diagram ? "svg" : "png"}" alt="${e(tool.name)} - ${e(label)}" width="${diagram ? 480 : dimensions[file][0]}" height="${diagram ? 210 : dimensions[file][1]}" loading="lazy">${tool.pictures.length>1?`<span>${e(label)}</span>`:''}</span>`
     ).join('');
-    return `<div><dt>${wiki('Unity-Editor-Tools#'+tool.anchor,tool.name,'pp-doc')}</dt><dd>${lines(tool.text)}${tool.caseId ? `<br><a class="small-link" href="#${e(tool.caseId)}">그림자 변경 검증 보기 <span aria-hidden="true">↓</span></a>` : ""}</dd>
+    return `<div><dt>${wiki(page+'#'+tool.anchor,tool.name,'pp-doc')}</dt><dd>${lines(tool.text)}${tool.caseId ? `<br><a class="small-link" href="#${e(tool.caseId)}">그림자 변경 검증 보기 <span aria-hidden="true">↓</span></a>` : ""}</dd>
       <dd class="pp-media">
         <button class="pp-photos" popovertarget="${id}" aria-label="${e(tool.name)} 확대">${photos}</button>
         <figure id="${id}" class="pp-zoom" popover aria-label="${e(tool.name)}">
@@ -84,10 +84,13 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
         <h3 class="pp-subhead">공용 에디터 도구로 줄인 반복 작업</h3>
         <p>${lines(p.toolOrigin)}</p>
         <small class="pp-hint">도구 이름을 누르면 설명을, 사진을 누르면 확대 화면을 볼 수 있습니다.</small>
-        <dl class="pp-rows pp-tools">${editorTools}</dl>
+        <dl class="pp-rows pp-tools">${examples(p.tools,'Unity-Editor-Tools')}</dl>
         <h3 class="pp-subhead">공용 도구 확장</h3>
         ${rows(p.extensions,'pp-extensions')}
-        <small class="pp-hint">공용 도구 확장 - 검증 자료 연결 예정</small>`,
+        <small class="pp-hint">공용 도구 확장 - 검증 자료 연결 예정</small>
+        <h3 id="shared-game-systems" class="pp-subhead">다른 게임에서도 쓰는 핵심 기능</h3>
+        <p>${lines(p.sharedOrigin)}</p>
+        <dl class="pp-rows pp-tools">${examples(p.sharedSystems,'Shared-Game-Systems',true)}</dl>`,
     },
     {
       id:'problem-solving', label:'개발과 문제 해결', eyebrow:'DEVELOPMENT & PROBLEM SOLVING',
