@@ -12,10 +12,10 @@ export const site = {
   "youtube": "https://www.youtube.com/@hipebbles",
   "url": "https://mjoon31.github.io/mjoon31/",
   "verifiedOn": "2026-11-06",
-  "introduction": "Unity와 C#으로 모바일 게임을 직접 설계하고 출시한 신입 클라이언트 개발자입니다.",
+  "introduction": "Unity와 C#으로 모바일 게임 두 편을 개발하고 햄포차를 Google Play에 출시한 신입 클라이언트 개발자입니다.",
   "introductionDetails": [
-    "1인 개발에 이어 현재는 2인 팀에서 Steam 협동 게임의 클라이언트와 네트워크를 담당합니다.",
-    "반복 작업은 에디터 도구로 자동화하고, AI와 함께 구현한 기능은 직접 플레이하며 검증합니다."
+    "현재는 2인 팀에서 협동 게임의 Unity 클라이언트와 Steam P2P 연동, 캐릭터 동기화를 담당합니다.",
+    "반복 작업은 Unity 에디터 도구로 자동화하고, AI와 함께 구현한 기능은 직접 플레이하며 의도한 대로 동작하는지 검증합니다."
   ],
   "approach": "문제를 분석하고, 직접 구현하고, 검증하며 개선합니다. AI를 학습과 개발의 협업 도구로 활용하며 코드의 동작과 개선 이유를 이해하는 데 집중합니다.",
   "source": "https://github.com/mjoon31/mjoon31/blob/main/README.md"
@@ -101,7 +101,7 @@ export const projects = [
       {
         "title": "오브젝트 풀링",
         "links": [["몬스터, 경험치 잼, 피해량 표시의 풀링 구조","https://github.com/mjoon31/slime-raising/wiki/12-Memory-and-Pooling"]],
-        "text": "몬스터는 ID별 풀에서 가져오고, 경험치 잼은 종류별 큐에서 꺼냅니다.\n피해량을 표시하는 텍스트도 회수해 다음 타격에 다시 사용합니다."
+        "text": "몬스터는 ID별 풀에서, 경험치 잼은 종류별 큐에서 재사용합니다. 마지막 몬스터를 반환한 다음 프레임에 풀을 정리해 두 작업이 겹치지 않도록 했습니다.\n피해량을 표시하는 텍스트도 회수해 다음 타격에 다시 사용합니다."
       }
     ],
     "architectureLabel": "플레이 흐름",
@@ -206,11 +206,11 @@ export const projects = [
     "developmentFocus": [
       [
         "플레이 설계",
-        "직접 모은 재료로 요리해 손님에게 파는 성취감을 주고 싶었습니다.\n새 메뉴와 다음 탐험 지역을 기대할 수 있도록 성장 보상을 연결했습니다."
+        "직접 모은 재료로 요리해 손님에게 파는 성취감을 주고 싶었습니다.\n비공개 플레이 테스트 의견을 반영해 영업 시작 시점을 자유롭게 정하고 손님의 주문을 직접 받도록 바꿨습니다."
       ],
       [
         "구현과 검수",
-        "기능별 동작 조건과 서로 영향을 주는 부분을 정리해 AI에 구현을 맡겼습니다.\n직접 플레이하면서 탐험부터 다음 영업까지의 흐름을 다듬었습니다."
+        "탐험과 영업, 수면을 직접 플레이한 뒤 본 제작을 결정했습니다.\n기능별 완료 조건을 정해 AI에 구현을 맡기고 Android 기기에서 조작과 진행 흐름을 확인했습니다."
       ]
     ],
     "title": "햄포차",
@@ -782,7 +782,7 @@ export const experience = [
     "time": projectPeriod("slime-raising"),
     "type": "개인 프로젝트",
     "title": "슬라임키우기",
-    "summary": "모바일 RPG 기획부터 전투, 성장, 저장 시스템 구현까지 단독 개발.",
+    "summary": "모바일 RPG를 기획하고 C#으로 전투와 성장, 저장 시스템 및 몬스터 풀링을 직접 구현.",
     "text": "기획부터 게임플레이, UI, 사운드, 로컬라이제이션, 데이터 저장까지. 하나의 게임 흐름을 단독으로 연결한 경험입니다.",
     "slug": "slime-raising"
   },
@@ -790,7 +790,7 @@ export const experience = [
     "time": projectPeriod("ham-pocha"),
     "type": "개인 프로젝트 | AI 협업",
     "title": "햄포차",
-    "summary": "게임 기획과 시스템 설계부터 AI 활용을 통한 구현, Android 검증과 정식 출시까지 전 과정 주도.",
+    "summary": "개발 시작 3주 후 비공개 테스트를 진행하고 참여자 피드백을 반영해 총 5주 만에 Google Play 정식 출시.",
     "text": "게임과 포차 운영 규칙을 설계하고 AI와 함께 구현했습니다. Android 실기기에서 플레이와 저장 복원을 확인하고 Unity Profiler로 지역 전환 구간을 측정했습니다.",
     "slug": "ham-pocha"
   },

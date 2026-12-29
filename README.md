@@ -2,9 +2,9 @@
 
 ### About Me
 
-Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니다.
+Unity와 C#으로 모바일 게임 두 편을 개발하고 햄포차를 Google Play에 출시한 신입 클라이언트 개발자입니다.
 
-개인 모바일 게임 개발 경험을 바탕으로, 현재는 **NGO와 Steam P2P를 활용한 온라인 협동 게임**을 개발하고 있습니다.
+현재는 2인 팀에서 **온라인 협동 게임의 Unity 클라이언트**를 맡아 Steam P2P를 연동하고 NGO로 캐릭터 동작을 동기화하고 있습니다.
 
 **Codex와 Unity를 연동한 게임 제작 파이프라인**을 구축하고, 프로젝트를 진행하며 반복되는 개발 작업을 공용 에디터 도구로 자동화하고 있습니다.
 
@@ -56,7 +56,7 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 - 웨이브, 라운드, 보스 전투 및 게임 진행 관리
 - UI, 사운드, 로컬라이제이션 및 유저 데이터 관리
 - ScriptableObject 기반 스킬, 전투 데이터 관리
-- 몬스터 ID별 오브젝트 풀 관리, 마지막 몬스터 반환 후 풀 정리. [몬스터 생성 코드](https://github.com/mjoon31/slime-raising/blob/main/Assets/02_Scripts/Manager/SpawnManager.cs) | [풀링 구조](https://github.com/mjoon31/slime-raising/wiki/12-Memory-and-Pooling)
+- 몬스터 ID별 오브젝트 풀 관리, 마지막 몬스터를 반환한 다음 프레임에 풀 정리. [몬스터 생성 코드](https://github.com/mjoon31/slime-raising/blob/main/Assets/02_Scripts/Manager/SpawnManager.cs) | [풀링 구조](https://github.com/mjoon31/slime-raising/wiki/12-Memory-and-Pooling)
 
 **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/slime-raising/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/slime-raising)** | **[프로젝트 자료](https://mjoon31.github.io/mjoon31/projects/slime-raising/#resources)** | **[개발 위키](https://github.com/mjoon31/slime-raising/wiki)** | **[수정 기록](https://github.com/mjoon31/slime-raising/wiki/19-Troubleshooting)** | [첫 실행 이슈](https://github.com/mjoon31/slime-raising/issues/4)
 
@@ -89,7 +89,7 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 숲 탐험과 재료 수집 → 실내 조리와 서빙, 야시장 판매 → 레시피 강화와 지역 해금 → 마감과 휴식
 
 **주요 구현**
-- **실내 주문과 조리**는 손님 머리 위에 접수한 메뉴와 남은 시간을, 조리대 위에 필요한 재료와 수량을 표시되며, 넣을 때마다 갱신됩니다.
+- **실내 주문과 조리**는 플레이 피드백을 바탕으로 개편했습니다. 플레이어가 직접 주문을 받으면 손님 머리 위에 메뉴와 남은 시간을 표시하고, 조리대에는 재료를 넣을 때마다 더 필요한 수량을 표시합니다.
 - **야시장 직원과 화로**는 굽는 꼬치와 진열 대기 중인 꼬치를 따로 표시합니다.
 - **씬 전환과 영업 상태:** 실내와 마을 씬을 함께 유지해 화면을 오가는 동안에도 조리와 손님 행동이 이어집니다. [씬 연결과 영업 흐름](https://github.com/mjoon31/ham-pocha/wiki/First-Business-Day)
 - **집 꾸미기와 저장:** 격자 점유와 접근 경로를 검사해 가구를 배치하고, Firebase와 로컬 JSON으로 계정별 진행을 저장합니다.
@@ -98,7 +98,7 @@ Unity와 C#으로 게임을 개발하는 신입 클라이언트 개발자입니�
 
 Codex와 Unity를 MCP로 연결하고, `AGENTS.md`에 참고 문서와 코드 규칙, 수정 범위를 정리했습니다.  
 기능을 따로 검수할 수 있는 단위로 나눠 역할별 대화에 기대 동작과 완료 기준을 전달하고, 결정 사항과 변경 파일, 검사 결과는 공용 메모에 남겨 중복 작업을 줄였습니다.  
-AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서 첫날 안내와 숲 탐험을 직접 플레이해 검수한 뒤 변경 내역과 이슈를 대조해 승인된 파일만 GitHub Actions로 공개했습니다.
+AI에 구현과 컴파일 검사를 맡기고, 저는 Android 실기기에서 직접 플레이하며 게임 전반의 조작과 진행 흐름을 검수했습니다. 변경 내역을 이슈와 대조한 뒤 승인한 파일만 GitHub Actions로 공개했습니다.
 
 **[프로젝트 상세 소개](https://mjoon31.github.io/mjoon31/projects/ham-pocha/)** | **[프로젝트 GitHub 저장소 보기](https://github.com/mjoon31/ham-pocha)** | **[프로젝트 자료](https://mjoon31.github.io/mjoon31/projects/ham-pocha/#resources)** | **[개발 위키](https://github.com/mjoon31/ham-pocha/wiki)** | **[공개 코드](https://github.com/mjoon31/ham-pocha/tree/main/Assets/02_Scripts)**
 
@@ -124,7 +124,7 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 
 **주요 구현**
 - **멀티플레이:** NGO와 Steam P2P를 연동하고, 서로 다른 PC 2대에서 Steam 로비 생성, 참가, 친구 초대를 확인했습니다.
-- **캐릭터 조작:** 2인 테스트에서 캐릭터 중복 선택 차단과 이동, 점프, 애니메이션 전환을 확인했습니다.
+- **캐릭터 조작:** 개발자 2인 테스트에서 캐릭터 중복 선택 차단과 이동, 점프, 애니메이션 전환을 확인했습니다.
 - **아이템 데이터:** 도구와 재료의 공통 데이터를 구성했습니다.
 
 **구현 예정**
@@ -149,7 +149,7 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 
 <br clear="left" />
 
-게임 리뷰와 시장 조사에서 얻은 아이디어를 기획과 Unity 개발에 활용하고, 여러 프로젝트에서 만든 도구와 검증 절차를 재사용하기 위해 구축한 게임 제작 파이프라인입니다.
+게임 리뷰와 시장 조사에서 얻은 아이디어를 기획과 Unity 프로토타입 제작에 활용하고, 여러 프로젝트에서 만든 도구와 검증 절차를 다음 게임에서도 재사용하기 위해 구축한 게임 제작 파이프라인입니다.
 
 프로젝트별로 Codex의 역할과 작업 절차를 정하고, 각 제작 단계를 독립적으로 운영하거나 하나의 흐름으로 연결할 수 있도록 설계했습니다.
 
@@ -165,7 +165,7 @@ AI는 구현과 컴파일 검사를 맡았고, 개발자 본인은 Android에서
 - **[독립 QA](https://github.com/mjoon31/game-dev-pipeline-public/wiki/AI-Collaboration)** | 별도 대화에서 요청과 실행 기록을 대조하고 주요 기능은 격리 환경에서 재현
 - **개발 자동화** | Unity 컴파일, 에셋, 플레이 모드, 빌드 및 실행 검증 절차 구성
 - **공용 에디터 도구** | 반복 작업을 자동화하는 기능을 독립적인 도구로 분리하고 필요한 도구만 선택해 재사용
-- **[공용 게임 시스템](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Shared-Game-Systems)** | 조리와 지역 이동 등 여러 게임에 쓰는 기능을 분리하고 작품별 데이터와 연결해 재사용
+- **[공용 게임 시스템](https://github.com/mjoon31/game-dev-pipeline-public/wiki/Shared-Game-Systems)** | 조리와 지역 이동 등 여러 게임에 쓰는 기능을 공용으로 분리하고 작품별 데이터와 연결해 재사용
 - **작업 인계와 버전 관리** | 변경 파일과 검증 결과를 대조해 작업 재개 시 다시 시험할 항목을 구분
 
 팀 프로젝트에서는 기존 협업 방식을 먼저 익히고, 필요할 때 동료들과 상의해 일부 절차를 활용하려 합니다.
