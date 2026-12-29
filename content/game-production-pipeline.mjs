@@ -19,16 +19,18 @@ export const pipeline = {
   slug: 'game-production-pipeline',
   title: '게임 제작 파이프라인',
   subtitle: 'Game Production Pipeline',
-  description: "Codex와 기획, 구현, 검증을 나눠 진행하고 Unity에서 직접 플레이해 채택할 기능을 정합니다. 공용 에디터 도구로 반복 작업을 줄이고, 공용 게임 시스템은 다음 게임 제작 시 활용합니다.",
+  description: "게임 기획부터 Unity 개발과 검증까지 Codex와 함께 진행합니다. 여러 게임에서 공용 도구와 기능을 재사용하고, 반복 검사는 원본을 보호하기 위해 사본에서 실행합니다.",
   genre: 'AI 협업 | 개발 자동화',
   platform: 'Windows | Unity Editor',
-  developmentPeriod: '2026.12.12 ~ 2026.12.17',
+  developmentPeriod: '2026.12.12 ~ 진행 중',
   teamSize: '1명 | 개인 프로젝트',
-  role: '구조 설계 | AI 협업 관리 | Unity 검증',
+  role: '구조 설계 | AI 협업 관리 | 개발 자동화 및 검증',
   engine: 'Unity 2022.3.62f3',
   language: 'C#',
   additionalTechnologies: [
-    "Codex"
+    "Codex",
+    "Unity MCP",
+    "CLI"
   ],
   status: '개발 이력',
   statusKind: 'history',
@@ -37,8 +39,9 @@ export const pipeline = {
   wiki: "https://github.com/mjoon31/game-dev-pipeline-public/wiki/",
   heading: "대화가 바뀌어도 이어지는 개발 절차",
   overview: [
-    "기능마다 대화를 나눠 작업하다 보니 결정한 규칙과 남은 테스트를 매번 다시 찾아야 했습니다.",
-    "작업별로 진행 상황과 남은 과제를 기록해 다음 대화에서 바로 이어갈 수 있도록 했습니다."
+    "기능별로 대화를 나눠 작업하다 보니 앞서 정한 규칙과 남은 테스트를 매번 다시 찾아야 했습니다.",
+    "작업별 진행 상황과 결정 사항을 기록해 다음 대화에서 바로 이어갈 수 있도록 했습니다.",
+    "프로젝트별 검증 절차를 연계해 작업을 이어갈 때 이전 결과도 함께 확인할 수 있도록 했습니다."
   ],
   decisions: [
     [
@@ -76,7 +79,7 @@ export const pipeline = {
   roles: [
     [
       "개발자",
-      "변경할 대상과 속성을 정하고, 수정 후에도 유지해야 할 기능과 참조를 함께 지정합니다."
+      "수정할 대상과 통과 조건을 정하고, 수동으로 배치한 오브젝트와 유지할 참조를 지정합니다."
     ],
     [
       "기획",
@@ -84,11 +87,11 @@ export const pipeline = {
     ],
     [
       "개발",
-      "코드와 씬에서 기능이 어떻게 연결되는지 확인합니다."
+      "프로젝트에 등록된 검사를 확인하고 허용된 사본에서 실행합니다."
     ],
     [
       "QA",
-      "대상 버전과 실행 조건을 대조하고 실패하거나 시험하지 않은 항목을 기록합니다."
+      "시험 대상과 원본 로그, 종료 코드, 변경 파일을 대조해 실패하거나 빠진 검사를 기록합니다."
     ],
     [
       "개발자",
@@ -118,7 +121,7 @@ export const pipeline = {
     ],
     [
       "검증과 인계",
-      "승인한 상태와 수정본을 비교합니다. 다음 담당자에게 달라진 부분과 다시 확인할 시험을 전달합니다."
+      "프로젝트별 검사를 사본에서 실행하고 변경 파일과 결과를 대조합니다. 다음 담당자에게 변경 내용과 다시 확인할 항목을 전달합니다."
     ],
     [
       "공용 도구와 게임 시스템",
@@ -357,6 +360,6 @@ export const pipelineExperience = {
   time: pipeline.developmentPeriod,
   title: pipeline.title,
   type: '개인 개발 | 구조 설계',
-  summary: '프로젝트별 AI 작업 배정과 검증 절차 설계, 에디터 도구와 게임 기능 공용화.',
+  summary: 'AI 역할과 작업 인계 절차 설계, Unity 프로젝트별 자동 검증과 격리 사본 복구 환경 구축.',
   slug: pipeline.slug,
 };
