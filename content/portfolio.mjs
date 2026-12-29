@@ -15,7 +15,7 @@ export const site = {
   "introduction": "Unity와 C#으로 모바일 게임 두 편을 개발하고 햄포차를 Google Play에 출시한 신입 클라이언트 개발자입니다.",
   "introductionDetails": [
     "현재는 2인 팀에서 협동 게임의 Unity 클라이언트와 Steam P2P 연동, 캐릭터 동기화를 담당합니다.",
-    "반복 작업은 Unity 에디터 도구로 자동화하고, AI와 함께 구현한 기능은 직접 플레이하며 의도한 대로 동작하는지 검증합니다."
+    "반복 작업은 Unity 에디터 도구로 자동화하고, AI와 함께 구현한 기능은 직접 플레이하며 동작을 검증합니다."
   ],
   "approach": "문제를 분석하고, 직접 구현하고, 검증하며 개선합니다. AI를 학습과 개발의 협업 도구로 활용하며 코드의 동작과 개선 이유를 이해하는 데 집중합니다.",
   "source": "https://github.com/mjoon31/mjoon31/blob/main/README.md"
