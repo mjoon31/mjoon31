@@ -17,7 +17,7 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
     const photos = tool.pictures.map(([file,label]) =>
       `<span><img src="../../assets/media/pipeline/${e(file)}.${diagram ? "svg" : "png"}" alt="${e(tool.name)} - ${e(label)}" width="${diagram ? 480 : dimensions[file][0]}" height="${diagram ? 210 : dimensions[file][1]}" loading="lazy">${tool.pictures.length>1?`<span>${e(label)}</span>`:''}</span>`
     ).join('');
-    return `<div><dt>${wiki(page+'#'+tool.anchor,tool.name,'pp-doc')}</dt><dd>${lines(tool.text)}${tool.caseId ? `<br><a class="small-link" href="#${e(tool.caseId)}">그림자 변경 검증 보기 <span aria-hidden="true">↓</span></a>` : ""}</dd>
+    return `<div><dt>${wiki(page+'#'+tool.anchor,tool.name,'pp-doc')}</dt><dd>${lines(tool.text)}</dd>
       <dd class="pp-media">
         <button class="pp-photos" popovertarget="${id}" aria-label="${e(tool.name)} 확대">${photos}</button>
         <figure id="${id}" class="pp-zoom" popover aria-label="${e(tool.name)}">

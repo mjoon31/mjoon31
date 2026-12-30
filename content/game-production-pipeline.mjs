@@ -148,8 +148,7 @@ export const pipeline = {
     {
       "name": "소품 그림자",
       "anchor": "shadow",
-      "caseId": "shadow-regression",
-      "text": "수정한 소품의 그림자만 다시 굽습니다. 다른 소품의 그림자가 유지됐는지 확인한 과정은 아래 사례에서 볼 수 있습니다.",
+      "text": "소품의 형태와 배치 방향에 맞춰 그림자를 굽습니다. 소품을 수정하면 해당 소품의 그림자만 다시 구울 수 있습니다.",
       "pictures": [
         [
           "shadow",
