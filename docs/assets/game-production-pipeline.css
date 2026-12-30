@@ -57,6 +57,7 @@
   .pp-flow li+li:before { content:'↓'; right:auto; bottom:100%; line-height:20px; }
   .pp-roles dl { grid-template-columns:1fr; gap:6px; }
   .pp-roles dl>div { display:grid; grid-template-columns:55px 1fr; align-items:baseline; padding:10px; text-align:left; gap:8px; }
+  .pp-roles dl>div:last-child { align-items:center; }
   .pp-roles dt { margin:0; text-align:center; }
   .pp-fork { height:20px; }
   .pp-fork:before { display:none; }
