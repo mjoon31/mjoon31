@@ -50,7 +50,7 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
     },
     {
       id:'workflow', label:'제작 과정', eyebrow:'PRODUCTION WORKFLOW',
-      title:'게임 리뷰에서 작품별 Unity 프로젝트까지',
+      title:'게임 리뷰부터 기획과 본 제작까지',
       body:`${sequence('게임 제작 흐름',p.flow)}
         ${rows(p.workflow,'pp-production')}
         <div class="case-links">${ext(p.blog,'게임 리뷰 블로그 보기','small-link')}${ext(p.wiki+"Production-Workflow","게임 제작 흐름 자세히 보기","small-link")}</div>
@@ -60,7 +60,7 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
     },
     {
       id:'contributions', label:'담당 작업', eyebrow:'MY CONTRIBUTIONS',
-      title:'Codex에 맡기는 일과 직접 결정하는 일',
+      title:'AI와의 역할 분담 및 검증 과정',
       body:`<p>${lines(p.assignment)}</p>
         <figure class="pp-roles" aria-label="한 기능을 검토하는 과정">
           <div class="pp-gate"><strong>개발자</strong>${e(p.roles[0][1])}</div>
@@ -72,14 +72,14 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
         <p>${lines(p.direct)}</p>
         <p>${lines(p.qa)}</p>
         <h3 class="pp-subhead">프로젝트마다 Codex 스킬을 나눈 이유</h3>
-        <p>리뷰를 쓸 때는 출처를, Unity에서 기능을 만들 때는 실제 동작을 확인해야 합니다.<br>작업을 맡길 때마다 이 기준을 다시 설명하지 않도록 반복 절차를 스킬로 묶었습니다.</p>
+        <p>리뷰를 쓸 때는 출처를, Unity에서 기능을 만들 때는 실제 동작을 확인해야 합니다.<br>반복되는 작업 절차와 검증 기준을 프로젝트별 Codex 스킬로 정리했습니다.</p>
         <p>변경 사항 점검과 작업 인계는 공통으로 두고, 각 프로젝트에는 필요한 스킬만 추가했습니다.</p>
         ${rows(p.projectSkills,'pp-skills')}
         <div class="case-links">${wiki('AI-Collaboration','AI 역할 분담과 검토 절차 보기')}</div>`,
     },
     {
       id:'systems', label:'핵심 시스템', eyebrow:'CORE SYSTEMS',
-      title:'여러 게임에 공통으로 쓰는 여섯 가지 시스템',
+      title:'게임 제작에 활용하는 공용 시스템',
       body:`<dl class="pp-systems">${systems}</dl>
         <h3 class="pp-subhead">공용 에디터 도구로 줄인 반복 작업</h3>
         <p>${lines(p.toolOrigin)}</p>
@@ -94,8 +94,8 @@ export function pipelineSections(p, pathway, { e, ext, lines }) {
     },
     {
       id:'problem-solving', label:'개발과 문제 해결', eyebrow:'DEVELOPMENT & PROBLEM SOLVING',
-      title:'Codex와 작업을 나누고 결과를 확인하는 방법',
-      body:`<p>기능을 나눠 만들 때는 누가 어떤 파일을 수정할지 정합니다.<br>구현 후에는 게임별로 동작을 확인하고 다음 작업에 필요한 테스트 기록을 남깁니다.</p>
+      title:'AI 협업 과정에서 발생한 문제와 해결 방법',
+      body:`<p>기능별로 작업을 분담할 때 수정할 파일과 작업 범위를 미리 정합니다.<br>구현 후에는 게임별로 동작을 확인하고 다음 작업에 필요한 테스트 기록을 남깁니다.</p>
         ${cases}`,
     },
     {
